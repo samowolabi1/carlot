@@ -261,9 +261,9 @@ components; run `php artisan optimize:clear` and `php artisan filament:optimize-
 - **Add a car**: Seller dashboard → Stock → Add car. Try VIN `4T1B11HK8JU654821` (a 2018 Toyota Camry SE).
   Photos are processed straight away because `.env.example` uses `QUEUE_CONNECTION=sync`.
 
-- **Sign in** at `/login` with a WhatsApp number or an email address. With `WHATSAPP_DRIVER=log` the WhatsApp
-  code is written to `storage/logs/laravel.log` (search for "login_code"); with `MAIL_MAILER=log` the email code is
-  in the same log (search for "Your CarYard code").
+- **Sign in** at `/login` with an email address: with `MAIL_MAILER=log` the code is written to `storage/logs/laravel.log`
+  (search for "Your CarYard code"). WhatsApp codes are off by default (`OTP_WHATSAPP=false`); turn them on in /admin →
+  Settings → Sign-in, and with `WHATSAPP_DRIVER=log` those codes go to the same log (search for "login_code").
   After signing in you can add a password in Account → Sign-in and security. For **Continue with Google**, create an
   OAuth client (Google Cloud console → APIs & Services → Credentials → OAuth client ID, type "Web application"),
   add `http://carlot.test/auth/google/callback` (your `APP_URL` + `/auth/google/callback`) as an authorised redirect
