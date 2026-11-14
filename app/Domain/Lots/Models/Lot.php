@@ -14,10 +14,15 @@ use App\Domain\Deals\Models\TradeIn;
 use App\Domain\Helpdesk\Models\SupportTicket;
 use App\Domain\Inventory\Models\Vehicle;
 use App\Domain\Leads\Models\Lead;
+use App\Domain\LotManager\Models\Commission;
+use App\Domain\LotManager\Models\Consignment;
 use App\Domain\LotManager\Models\FollowUpTask;
 use App\Domain\LotManager\Models\LotCustomer;
+use App\Domain\LotManager\Models\LotExpense;
 use App\Domain\LotManager\Models\OrderPayment;
 use App\Domain\LotManager\Models\SalesOrder;
+use App\Domain\LotManager\Models\Supplier;
+use App\Domain\LotManager\Models\SupplierPayment;
 use App\Domain\Lots\Enums\LotStatus;
 use App\Domain\Marketplace\Jobs\SyncLotVehiclesToSearch;
 use App\Domain\Sharing\Jobs\RenderShareCard;
@@ -409,6 +414,40 @@ class Lot extends Model
     public function tasks(): HasMany
     {
         return $this->hasMany(FollowUpTask::class);
+    }
+
+    /**
+     * The seller's books (Pro); these also scope the {supplier}, {supplierPayment}, {expense}, {commission} and {consignment} route bindings.
+     *
+     * @return HasMany<Supplier, $this>
+     */
+    public function suppliers(): HasMany
+    {
+        return $this->hasMany(Supplier::class);
+    }
+
+    /** @return HasMany<SupplierPayment, $this> */
+    public function supplierPayments(): HasMany
+    {
+        return $this->hasMany(SupplierPayment::class);
+    }
+
+    /** @return HasMany<LotExpense, $this> */
+    public function expenses(): HasMany
+    {
+        return $this->hasMany(LotExpense::class);
+    }
+
+    /** @return HasMany<Commission, $this> */
+    public function commissions(): HasMany
+    {
+        return $this->hasMany(Commission::class);
+    }
+
+    /** @return HasMany<Consignment, $this> */
+    public function consignments(): HasMany
+    {
+        return $this->hasMany(Consignment::class);
     }
 
     /** @param Builder<Lot> $query */

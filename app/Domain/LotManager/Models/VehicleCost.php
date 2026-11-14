@@ -24,7 +24,9 @@ use Illuminate\Support\Carbon;
  * @property CostType $type
  * @property int $amount
  * @property string $currency
- * @property string|null $supplier
+ * @property string|null $supplier free text "paid to"
+ * @property int|null $supplier_id
+ * @property int $owed still owed to the supplier when recorded (minor units)
  * @property string|null $note
  * @property Carbon $incurred_at
  * @property string|null $receipt_path
@@ -36,15 +38,16 @@ class VehicleCost extends Model
 
     public const DISK = 'local';
 
-    protected $fillable = ['lot_id', 'vehicle_id', 'type', 'amount', 'currency', 'supplier', 'note', 'incurred_at', 'receipt_path', 'created_by'];
+    protected $fillable = ['lot_id', 'vehicle_id', 'type', 'amount', 'currency', 'supplier', 'supplier_id', 'owed', 'note', 'incurred_at', 'receipt_path', 'created_by'];
 
-    protected $hidden = ['id', 'lot_id', 'vehicle_id', 'receipt_path', 'created_by'];
+    protected $hidden = ['id', 'lot_id', 'vehicle_id', 'supplier_id', 'receipt_path', 'created_by'];
 
     protected function casts(): array
     {
         return [
             'type' => CostType::class,
             'amount' => 'integer',
+            'owed' => 'integer',
             'incurred_at' => 'date',
         ];
     }
@@ -63,6 +66,12 @@ class VehicleCost extends Model
     public function vehicle(): BelongsTo
     {
         return $this->belongsTo(Vehicle::class)->withoutGlobalScope('lot')->withTrashed();
+    }
+
+    /** The supplier record (the `supplier` column is the free-text "paid to"). @return BelongsTo<Supplier, $this> */
+    public function fromSupplier(): BelongsTo
+    {
+        return $this->belongsTo(Supplier::class, 'supplier_id')->withoutGlobalScope('lot');
     }
 
     /** @return BelongsTo<User, $this> */

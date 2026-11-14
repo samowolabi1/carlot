@@ -111,3 +111,18 @@ export const interestBadge: Record<string, string> = {
     serious: 'bg-blush text-clay-dark',
     ready_to_buy: 'bg-[#E3F1E8] text-success',
 };
+
+/** A car sold on behalf of its owner (Books → Consignments). */
+export type ConsignmentRow = {
+    ulid: string;
+    owner: string;
+    owner_phone: string | null;
+    owner_whatsapp: string | null;
+    car: string;
+    terms: string;
+    status: 'active' | 'sold' | 'paid_out' | 'returned';
+    status_label: string;
+    sale: string | null;
+    payout: string | null;
+    url: string;
+};

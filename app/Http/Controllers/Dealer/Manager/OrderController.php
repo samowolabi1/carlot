@@ -10,6 +10,7 @@ use App\Domain\LotManager\Enums\DocumentStatus;
 use App\Domain\LotManager\Enums\DocumentType;
 use App\Domain\LotManager\Enums\OrderStatus;
 use App\Domain\LotManager\Enums\PaymentMethod;
+use App\Domain\LotManager\Models\Commission;
 use App\Domain\LotManager\Models\Instalment;
 use App\Domain\LotManager\Models\LotCustomer;
 use App\Domain\LotManager\Models\OrderDocument;
@@ -166,6 +167,22 @@ class OrderController extends Controller
                 ...collect(Profit::forOrder($order))->map(fn ($v, $k) => $k === 'margin' ? $v : $order->money(abs((int) $v)))->all(),
                 'negative' => Profit::forOrder($order)['profit'] < 0,
                 'costs_url' => route('dealer.vehicles.costs.index', [$lot, $order->vehicle]),
+            ] : null,
+            // The outside agent and commissions on this sale: owners and managers on Pro only.
+            'agent' => $user->can('viewCosts', $lot) ? [
+                'name' => $order->agent_name,
+                'phone' => $order->agent_phone ? PhoneNumber::display($order->agent_phone) : null,
+                'phone_raw' => $order->agent_phone,
+                'commission' => $order->agent_commission > 0 ? intdiv($order->agent_commission, 100) : null,
+                'commission_label' => $order->agent_commission > 0 ? $order->money($order->agent_commission) : null,
+                'editable' => $order->status !== OrderStatus::Cancelled,
+                'commissions' => Commission::withoutGlobalScopes()->where('sales_order_id', $order->id)->get()->map(fn (Commission $c) => [
+                    'payee' => $c->payee_name,
+                    'kind' => $c->payee_type === Commission::AGENT ? 'Agent' : 'Staff',
+                    'amount' => $c->money(),
+                    'status' => $c->status->label(),
+                ]),
+                'commissions_url' => route('dealer.books.commissions.index', $lot),
             ] : null,
             'methods' => array_values(array_filter(PaymentMethod::options(), fn ($o) => $o['value'] !== PaymentMethod::Paystack->value)),
             'share' => $order->customer?->phone ? 'https://wa.me/'.ltrim($order->customer->phone, '+').'?text='.rawurlencode("Hi {$order->customer->name}, you can track your order {$order->order_no} with {$lot->name} here: {$track}") : null,

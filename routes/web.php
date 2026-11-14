@@ -24,6 +24,11 @@ use App\Http\Controllers\Dealer\AdvertController;
 use App\Http\Controllers\Dealer\AnalyticsController;
 use App\Http\Controllers\Dealer\BankAccountController;
 use App\Http\Controllers\Dealer\BillingController;
+use App\Http\Controllers\Dealer\Books\CommissionController;
+use App\Http\Controllers\Dealer\Books\ConsignmentController;
+use App\Http\Controllers\Dealer\Books\ExpenseController;
+use App\Http\Controllers\Dealer\Books\OrderAgentController;
+use App\Http\Controllers\Dealer\Books\SupplierController;
 use App\Http\Controllers\Dealer\CalendarController;
 use App\Http\Controllers\Dealer\DashboardController;
 use App\Http\Controllers\Dealer\DealController;
@@ -393,6 +398,29 @@ Route::middleware(['auth', 'profile.complete', 'terms.accepted'])->group(functio
             Route::post('/vehicles/{vehicle}/costs', [VehicleCostController::class, 'store'])->name('vehicles.costs.store');
             Route::delete('/vehicles/{vehicle}/costs/{cost}', [VehicleCostController::class, 'destroy'])->name('vehicles.costs.destroy');
             Route::get('/vehicles/{vehicle}/costs/{cost}/receipt', [VehicleCostController::class, 'receipt'])->name('vehicles.costs.receipt');
+            Route::post('/vehicles/{vehicle}/consignment', [ConsignmentController::class, 'store'])->name('vehicles.consignment.store');
+
+            // The seller's books (Pro, owners and managers): suppliers, shop expenses, commissions, consignments
+            Route::prefix('/books')->name('books.')->group(function () {
+                Route::get('/suppliers', [SupplierController::class, 'index'])->name('suppliers.index');
+                Route::post('/suppliers', [SupplierController::class, 'store'])->name('suppliers.store');
+                Route::get('/suppliers/{supplier}', [SupplierController::class, 'show'])->name('suppliers.show');
+                Route::put('/suppliers/{supplier}', [SupplierController::class, 'update'])->name('suppliers.update');
+                Route::delete('/suppliers/{supplier}', [SupplierController::class, 'destroy'])->name('suppliers.destroy');
+                Route::post('/suppliers/{supplier}/payments', [SupplierController::class, 'pay'])->name('suppliers.payments.store');
+                Route::post('/supplier-payments/{supplierPayment}/void', [SupplierController::class, 'void'])->name('supplier-payments.void');
+                Route::get('/expenses', [ExpenseController::class, 'index'])->name('expenses.index');
+                Route::post('/expenses', [ExpenseController::class, 'store'])->name('expenses.store');
+                Route::delete('/expenses/{expense}', [ExpenseController::class, 'destroy'])->name('expenses.destroy');
+                Route::get('/expenses/{expense}/receipt', [ExpenseController::class, 'receipt'])->name('expenses.receipt');
+                Route::get('/commissions', [CommissionController::class, 'index'])->name('commissions.index');
+                Route::put('/commissions/rule', [CommissionController::class, 'rule'])->name('commissions.rule');
+                Route::post('/commissions/{commission}/pay', [CommissionController::class, 'pay'])->name('commissions.pay');
+                Route::get('/consignments', [ConsignmentController::class, 'index'])->name('consignments.index');
+                Route::get('/consignments/{consignment}', [ConsignmentController::class, 'show'])->name('consignments.show');
+                Route::post('/consignments/{consignment}/return', [ConsignmentController::class, 'end'])->name('consignments.return');
+                Route::post('/consignments/{consignment}/pay', [ConsignmentController::class, 'pay'])->name('consignments.pay');
+            });
             Route::get('/referrals', ReferralController::class)->name('referrals');
 
             // Mini-site and QR printables (M6)
@@ -462,6 +490,7 @@ Route::middleware(['auth', 'profile.complete', 'terms.accepted'])->group(functio
                 Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
                 Route::patch('/orders/{order}', [OrderController::class, 'update'])->name('orders.update');
                 Route::post('/orders/{order}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
+                Route::put('/orders/{order}/agent', OrderAgentController::class)->name('orders.agent');
                 Route::post('/orders/{order}/payments', [PaymentController::class, 'store'])->name('orders.payments.store');
                 Route::get('/orders/{order}/payments/{payment}/receipt', [PaymentController::class, 'receipt'])->name('orders.receipt');
                 Route::post('/payments/{payment}/void', [PaymentController::class, 'void'])->name('payments.void');

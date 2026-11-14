@@ -45,6 +45,14 @@ const manager: NavItem[] = [
     { label: 'Reports', icon: 'receipt', route: 'dealer.manager.reports', match: 'dealer.manager.reports', managers: true },
 ];
 
+// The seller's books (Pro, owners and managers): who cars are bought from, shop expenses, commissions, consignments.
+const books: NavItem[] = [
+    { label: 'Suppliers', icon: 'file', route: 'dealer.books.suppliers.index', match: 'dealer.books.suppliers.*' },
+    { label: 'Expenses', icon: 'clipboard', route: 'dealer.books.expenses.index', match: 'dealer.books.expenses.*' },
+    { label: 'Commissions', icon: 'user', route: 'dealer.books.commissions.index', match: 'dealer.books.commissions.*' },
+    { label: 'Consignments', icon: 'swap', route: 'dealer.books.consignments.index', match: 'dealer.books.consignments.*' },
+];
+
 const queue = useOfflineQueue(() => currentLot.value?.slug);
 const install = usePwaInstall();
 
@@ -124,6 +132,20 @@ const showPendingBanner = computed(() => lot.value.status !== 'active' && !page.
                 <span class="px-2.5 pb-1 text-[11px] font-semibold tracking-wider text-sage uppercase">Sales Manager</span>
                 <Link
                     v-for="item in manager.filter(visible)"
+                    :key="item.label"
+                    :href="route(item.route!, lot.slug)"
+                    class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[14px] no-underline"
+                    :class="isActive(item) ? 'bg-forest-700 font-semibold text-white' : 'text-mist hover:text-white'"
+                    :aria-current="isActive(item) ? 'page' : undefined"
+                >
+                    <Icon :name="item.icon" :size="18" /><span class="truncate">{{ item.label }}</span>
+                </Link>
+            </div>
+
+            <div v-if="lot.can_costs" class="flex flex-col gap-0.5">
+                <span class="px-2.5 pb-1 text-[11px] font-semibold tracking-wider text-sage uppercase">Books</span>
+                <Link
+                    v-for="item in books"
                     :key="item.label"
                     :href="route(item.route!, lot.slug)"
                     class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[14px] no-underline"

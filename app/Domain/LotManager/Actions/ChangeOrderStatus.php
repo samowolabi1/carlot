@@ -19,7 +19,12 @@ use Illuminate\Validation\ValidationException;
 
 class ChangeOrderStatus
 {
-    public function __construct(private readonly OrderLedger $ledger, private readonly CloseLeadsForSale $closeLeads) {}
+    public function __construct(
+        private readonly OrderLedger $ledger,
+        private readonly CloseLeadsForSale $closeLeads,
+        private readonly SettleConsignment $consignments,
+        private readonly AccrueCommissions $commissions,
+    ) {}
 
     /**
      * The steps staff take by hand: papers ready, then delivered. Payments move the
@@ -73,6 +78,9 @@ class ChangeOrderStatus
             $this->ledger->syncVehicle($locked);
             if ($to === OrderStatus::Delivered) {
                 $this->closeLeads->run($locked);
+                // A consigned car's owner payout is fixed first, so "% of the profit" commissions see it.
+                $this->consignments->run($locked);
+                $this->commissions->run($locked);
             }
             AuditLog::record('order.status', $locked, ['from' => $from->value, 'to' => $to->value], $user);
 

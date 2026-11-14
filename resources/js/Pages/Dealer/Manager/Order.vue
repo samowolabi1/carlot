@@ -68,7 +68,17 @@ const props = defineProps<{
     instalments: InstalmentRow[];
     plan: { allowed: boolean; can: boolean; frequencies: Option[]; first_due: string };
     documents: DocumentRow[];
-    profit: { revenue: string; costs: string; profit: string; margin: number | null; negative: boolean; costs_url: string } | null;
+    profit: { revenue: string; costs: string; commissions: string; profit: string; margin: number | null; negative: boolean; costs_url: string } | null;
+    agent: {
+        name: string | null;
+        phone: string | null;
+        phone_raw: string | null;
+        commission: number | null;
+        commission_label: string | null;
+        editable: boolean;
+        commissions: { payee: string; kind: string; amount: string; status: string }[];
+        commissions_url: string;
+    } | null;
     methods: Option[];
     share: string | null;
     bank: { account: BankDetails; share_text: string; amount: string } | null;
@@ -79,6 +89,18 @@ const { currentLot } = useShared();
 const lot = computed(() => currentLot.value!);
 const queue = useOfflineQueue(() => currentLot.value?.slug);
 const isOwner = computed(() => lot.value.role === 'owner');
+
+// The outside agent (middleman) who brought the buyer: owners and managers on Pro.
+const editingAgent = ref(false);
+const agentForm = useForm({
+    agent_name: props.agent?.name ?? '',
+    agent_phone: props.agent?.phone ?? '',
+    agent_commission: props.agent?.commission ? formatNaira(props.agent.commission) : '',
+});
+
+function saveAgent() {
+    agentForm.put(route('dealer.manager.orders.agent', [lot.value.slug, props.order.ulid]), { preserveScroll: true, onSuccess: () => (editingAgent.value = false) });
+}
 
 const pay = useForm({ amount: props.order.balance_major ? formatNaira(props.order.balance_major) : '', method: 'transfer', reference: '', client_uuid: '' });
 const queued = ref('');
@@ -317,12 +339,44 @@ async function copyLink() {
                     <dl class="flex flex-col gap-2 text-[14px]">
                         <div class="flex justify-between"><dt class="text-muted">Sale (after discount)</dt><dd>{{ profit.revenue }}</dd></div>
                         <div class="flex justify-between"><dt class="text-muted">Car costs</dt><dd>{{ /^₦0$/.test(profit.costs) ? '' : '−' }}{{ profit.costs }}</dd></div>
+                        <div v-if="!/^₦0$/.test(profit.commissions)" class="flex justify-between"><dt class="text-muted">Commissions</dt><dd>−{{ profit.commissions }}</dd></div>
                         <div class="flex justify-between border-t border-divider pt-2 font-semibold">
                             <dt>{{ profit.negative ? 'Loss' : 'Profit' }}</dt>
                             <dd :class="profit.negative ? 'text-danger' : 'text-success'">{{ profit.negative ? '−' : '' }}{{ profit.profit }}<template v-if="profit.margin !== null"> ({{ profit.margin }}%)</template></dd>
                         </div>
                     </dl>
                     <p class="mt-2 text-[12px] text-muted">Only owners and managers see this.</p>
+                </section>
+
+                <section v-if="agent" class="card p-5" aria-labelledby="agent-heading">
+                    <div class="mb-2 flex items-center justify-between gap-3">
+                        <h2 id="agent-heading" class="font-sans text-[16px] font-bold">Agent and commissions</h2>
+                        <button v-if="agent.editable && !editingAgent" type="button" class="h-11 px-1 text-[14px] font-semibold text-forest hover:text-clay" @click="editingAgent = true">
+                            {{ agent.name ? 'Change agent' : 'Add an agent' }}
+                        </button>
+                    </div>
+                    <p v-if="!editingAgent" class="text-[14px]">
+                        <template v-if="agent.name">{{ agent.name }}<template v-if="agent.phone"> · {{ agent.phone }}</template> · promised {{ agent.commission_label ?? '₦0' }}</template>
+                        <span v-else class="text-muted">No outside agent on this sale.</span>
+                    </p>
+                    <form v-else class="flex flex-col gap-3" @submit.prevent="saveAgent">
+                        <label class="field-label"><span>Agent's name <span class="font-normal text-muted">(empty to remove)</span></span><input v-field="'person_name'" v-model="agentForm.agent_name" class="field" /><InputError :message="agentForm.errors.agent_name" /></label>
+                        <label class="field-label"><span>Phone <span class="font-normal text-muted">(optional)</span></span><input v-field="'phone'" v-model="agentForm.agent_phone" class="field" type="tel" /><InputError :message="agentForm.errors.agent_phone" /></label>
+                        <label class="field-label">Their commission<input v-field="'money'" v-model="agentForm.agent_commission" class="field" inputmode="numeric" placeholder="₦0" /><InputError :message="agentForm.errors.agent_commission" /></label>
+                        <div class="flex gap-2">
+                            <button type="submit" class="btn btn-primary h-11" :disabled="agentForm.processing">Save</button>
+                            <button type="button" class="btn btn-outline h-11" @click="editingAgent = false">Cancel</button>
+                        </div>
+                    </form>
+                    <ul v-if="agent.commissions.length" class="mt-3 flex flex-col gap-1.5 border-t border-divider pt-3 text-[14px]">
+                        <li v-for="c in agent.commissions" :key="c.kind" class="flex justify-between gap-3">
+                            <span>{{ c.payee }} <span class="text-muted">({{ c.kind }})</span></span>
+                            <span>{{ c.amount }} · {{ c.status }}</span>
+                        </li>
+                    </ul>
+                    <p class="mt-2 text-[12px] text-muted">
+                        Commissions are worked out when the car is delivered. <Link :href="agent.commissions_url">See all commissions</Link>
+                    </p>
                 </section>
             </div>
 

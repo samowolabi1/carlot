@@ -85,7 +85,13 @@ Run all four before pushing.
   items in; delivery marks received items handed over. Scans and cost receipts use the private `local` disk.
 - Costs and profit (`VehicleCost`, `Profit`) are gated by `LotPolicy::viewCosts` (owner/manager + Pro).
   Never add them to customer pages, receipts, presenters for buyers or API resources.
-- Reports come from `ManagerReports` (one shape for the page and `ReportExport` to Excel).
+- Reports come from `ManagerReports` (one shape for the page and `ReportExport` to Excel); `PRO_TYPES` (profit and loss, expenses, staff) need `viewCosts`.
+- Books (Pro, `viewCosts`, routes `dealer.books.*`): `Supplier` (what's owed = car costs' `owed` − `SupplierPayment`s not voided; payments are voided,
+  never deleted: `RecordSupplierPayment`), `LotExpense` (`RecordExpense`; shop running costs, receipts on `local`), `Commission` (worked out only by
+  `AccrueCommissions` on delivery: staff by `lot_members.commission_type/value` set with `SetCommissionRule` (owner), agents from the order's
+  `agent_*` via `SetOrderAgent`; idempotent, a paid one never changes; `PayCommission`), `Consignment` (`StartConsignment`, `SettleConsignment` on
+  delivery fixes `payout_amount`, `PayConsignor`, `EndConsignment` hides the car). `Profit` counts a consigned car's payout as a cost and subtracts
+  commissions. All are lot-owned with `Lot` relations for scoped bindings; none go to customers, receipts or the API.
 - Time-of-day jobs (reminders 09:00, summary 19:00) run hourly and check each seller's local time.
 
 ## Location and analytics (S11)

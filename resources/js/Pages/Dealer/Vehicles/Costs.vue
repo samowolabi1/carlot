@@ -1,30 +1,48 @@
 <script setup lang="ts">
 import Icon from '@/components/Icon.vue';
 import InputError from '@/components/InputError.vue';
-import type { Option } from '@/components/manager/types';
+import type { ConsignmentRow, Option } from '@/components/manager/types';
 import { useShared } from '@/composables/useShared';
 import DealerLayout from '@/layouts/DealerLayout.vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 
-type Cost = { ulid: string; type: string; amount: string; supplier: string | null; note: string | null; date: string; by: string | null; receipt_url: string | null };
+type Cost = {
+    ulid: string;
+    type: string;
+    amount: string;
+    supplier: string | null;
+    supplier_url: string | null;
+    owed: string | null;
+    note: string | null;
+    date: string;
+    by: string | null;
+    receipt_url: string | null;
+};
 
 const props = defineProps<{
     vehicle: { ulid: string; title: string; price: string | null; status: string };
     costs: Cost[];
     total: string;
-    profit: { revenue: string; costs: string; profit: string; margin: number | null; order_no: string | null; sold: boolean; negative: boolean } | null;
+    profit: { revenue: string; costs: string; commissions: string | null; profit: string; margin: number | null; order_no: string | null; sold: boolean; negative: boolean } | null;
     types: Option[];
+    suppliers: Option[];
+    consignment: (ConsignmentRow & { payout_label: string; expected: string | null }) | null;
+    consignable: boolean;
+    deals: Option[];
+    today: string;
 }>();
 
 const { currentLot } = useShared();
 const lot = computed(() => currentLot.value!);
 const today = new Date().toISOString().slice(0, 10);
 
-const form = useForm<{ type: string; amount: string; supplier: string; note: string; incurred_at: string; receipt: File | null }>({
+const form = useForm<{ type: string; amount: string; supplier: string; supplier_ulid: string; owed: string; note: string; incurred_at: string; receipt: File | null }>({
     type: props.costs.some((c) => c.type === 'Purchase') ? 'repair' : 'purchase',
     amount: '',
     supplier: '',
+    supplier_ulid: '',
+    owed: '',
     note: '',
     incurred_at: today,
     receipt: null,
@@ -34,8 +52,16 @@ function add() {
     form.post(route('dealer.vehicles.costs.store', [lot.value.slug, props.vehicle.ulid]), {
         preserveScroll: true,
         forceFormData: true,
-        onSuccess: () => form.reset('amount', 'supplier', 'note', 'receipt'),
+        onSuccess: () => form.reset('amount', 'supplier', 'owed', 'note', 'receipt'),
     });
+}
+
+// Selling the car for its owner (consignment).
+const consigning = ref(false);
+const consign = useForm({ owner_name: '', owner_phone: '', deal: 'fixed', owner_amount: '', commission_rate: '', agreed_on: props.today, note: '' });
+
+function startConsignment() {
+    consign.post(route('dealer.vehicles.consignment.store', [lot.value.slug, props.vehicle.ulid]));
 }
 
 function remove(c: Cost) {
@@ -64,7 +90,10 @@ function remove(c: Cost) {
                         <span class="text-[13px] text-muted">{{ profit.order_no ? (profit.sold ? `Sold on ${profit.order_no}` : `Agreed on ${profit.order_no}`) : 'At the list price' }}</span>
                         <span class="font-display text-[22px] font-bold">{{ profit.revenue }}</span>
                     </div>
-                    <div class="flex flex-col"><span class="text-[13px] text-muted">Costs</span><span class="font-display text-[22px] font-bold">{{ profit.costs }}</span></div>
+                    <div class="flex flex-col">
+                        <span class="text-[13px] text-muted">{{ consignment ? "Costs and owner's payout" : 'Costs' }}<template v-if="profit.commissions"> · commissions {{ profit.commissions }}</template></span>
+                        <span class="font-display text-[22px] font-bold">{{ profit.costs }}</span>
+                    </div>
                     <div class="flex flex-col">
                         <span class="text-[13px] text-muted">{{ profit.negative ? 'Loss' : profit.sold ? 'Profit' : 'Expected profit' }}</span>
                         <span class="font-display text-[22px] font-bold" :class="profit.negative ? 'text-danger' : 'text-success'">
@@ -84,7 +113,9 @@ function remove(c: Cost) {
                             <span class="flex min-w-0 grow flex-col">
                                 <span class="font-semibold">{{ c.type }} · {{ c.amount }}</span>
                                 <span class="text-[13px] text-muted">
-                                    {{ c.date }}<template v-if="c.supplier"> · {{ c.supplier }}</template><template v-if="c.note"> · {{ c.note }}</template><template v-if="c.by"> · {{ c.by }}</template>
+                                    {{ c.date }}<template v-if="c.supplier">
+                                        · <Link v-if="c.supplier_url" :href="c.supplier_url">{{ c.supplier }}</Link><template v-else>{{ c.supplier }}</template></template
+                                    ><template v-if="c.owed"> · {{ c.owed }} owed</template><template v-if="c.note"> · {{ c.note }}</template><template v-if="c.by"> · {{ c.by }}</template>
                                 </span>
                             </span>
                             <span class="flex shrink-0 items-center gap-3">
@@ -93,6 +124,55 @@ function remove(c: Cost) {
                             </span>
                         </li>
                     </ul>
+                </section>
+
+                <section v-if="consignment" class="card flex flex-wrap items-center justify-between gap-3 p-5" aria-label="Consignment">
+                    <span class="flex flex-col">
+                        <span class="text-[13px] text-muted">Selling it for {{ consignment.owner }} · {{ consignment.status_label }}</span>
+                        <span class="font-semibold">{{ consignment.terms }}</span>
+                        <span v-if="consignment.payout || consignment.expected" class="text-[13px] text-muted">{{ consignment.payout_label }} {{ consignment.payout ?? consignment.expected }}</span>
+                    </span>
+                    <Link :href="consignment.url" class="btn btn-outline h-11 text-[14px]">Owner's statement</Link>
+                </section>
+                <section v-else-if="consignable" class="card flex flex-col gap-3 p-5" aria-labelledby="consign-heading">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <span class="flex flex-col">
+                            <h2 id="consign-heading" class="font-sans text-[16px] font-bold">Selling it for its owner?</h2>
+                            <span class="text-[13px] text-muted">For a car you don't own. Its owner is paid from the sale; you keep the rest.</span>
+                        </span>
+                        <button v-if="!consigning" type="button" class="btn btn-outline h-11 text-[14px]" @click="consigning = true">It's a consignment</button>
+                    </div>
+                    <form v-if="consigning" class="grid gap-3 sm:grid-cols-2" @submit.prevent="startConsignment">
+                        <label class="field-label">Owner's name<input v-field="'person_name'" v-model="consign.owner_name" class="field" required /><InputError :message="consign.errors.owner_name" /></label>
+                        <label class="field-label"><span>Owner's phone <span class="font-normal text-muted">(optional)</span></span><input v-field="'phone'" v-model="consign.owner_phone" class="field" type="tel" /><InputError :message="consign.errors.owner_phone" /></label>
+                        <fieldset class="sm:col-span-2">
+                            <legend class="mb-1.5 text-[13px] font-semibold">The deal</legend>
+                            <div class="grid gap-1.5 sm:grid-cols-2">
+                                <label v-for="d in deals" :key="d.value" class="flex min-h-11 cursor-pointer items-center justify-center rounded-xl border border-line-strong px-3 text-center text-[14px] has-[:checked]:border-forest has-[:checked]:bg-forest has-[:checked]:font-semibold has-[:checked]:text-white">
+                                    <input v-model="consign.deal" type="radio" name="deal" :value="d.value" class="sr-only" />{{ d.label }}
+                                </label>
+                            </div>
+                        </fieldset>
+                        <label v-if="consign.deal === 'fixed'" class="field-label">
+                            Owner gets
+                            <input v-field="'money'" v-model="consign.owner_amount" class="field" inputmode="numeric" required placeholder="₦0" />
+                            <InputError :message="consign.errors.owner_amount" />
+                        </label>
+                        <label v-else class="field-label">
+                            You keep
+                            <span class="relative flex">
+                                <input v-model="consign.commission_rate" type="number" inputmode="decimal" step="0.01" min="0.01" max="90" class="field pr-10" required />
+                                <span class="absolute inset-y-0 right-3 flex items-center text-muted">%</span>
+                            </span>
+                            <InputError :message="consign.errors.commission_rate" />
+                        </label>
+                        <label class="field-label">Agreed on<input v-model="consign.agreed_on" type="date" :max="today" class="field" required /><InputError :message="consign.errors.agreed_on" /></label>
+                        <label class="field-label sm:col-span-2"><span>Note <span class="font-normal text-muted">(optional)</span></span><input v-field="{ kind: 'text', max: 500 }" v-model="consign.note" class="field" /></label>
+                        <div class="flex gap-2 sm:col-span-2">
+                            <button type="submit" class="btn btn-primary" :disabled="consign.processing">Save</button>
+                            <button type="button" class="btn btn-outline" @click="consigning = false">Cancel</button>
+                        </div>
+                    </form>
                 </section>
             </div>
 
@@ -106,7 +186,26 @@ function remove(c: Cost) {
                 </label>
                 <label class="field-label">Amount<input v-field="'money'" v-model="form.amount" class="field" inputmode="numeric" required placeholder="₦0" /><InputError :message="form.errors.amount" /></label>
                 <label class="field-label">Date<input v-model="form.incurred_at" type="date" :max="today" class="field" required /><InputError :message="form.errors.incurred_at" /></label>
-                <label class="field-label"><span>Paid to <span class="font-normal text-muted">(optional)</span></span><input v-field="'business_name'" v-model="form.supplier" class="field" placeholder="e.g. Apapa clearing agent" /></label>
+                <label v-if="suppliers.length" class="field-label">
+                    <span>Supplier <span class="font-normal text-muted">(optional)</span></span>
+                    <select v-model="form.supplier_ulid" class="field">
+                        <option value="">Not one of my suppliers</option>
+                        <option v-for="s in suppliers" :key="s.value" :value="s.value">{{ s.label }}</option>
+                    </select>
+                    <InputError :message="form.errors.supplier_ulid" />
+                </label>
+                <label v-if="form.supplier_ulid" class="field-label">
+                    <span>Still owed to them <span class="font-normal text-muted">(optional)</span></span>
+                    <input v-field="'money'" v-model="form.owed" class="field" inputmode="numeric" placeholder="₦0 if paid in full" />
+                    <InputError :message="form.errors.owed" />
+                </label>
+                <label v-else class="field-label">
+                    <span>Paid to <span class="font-normal text-muted">(optional)</span></span>
+                    <input v-field="'business_name'" v-model="form.supplier" class="field" placeholder="e.g. Apapa clearing agent" />
+                </label>
+                <p class="text-[13px] text-muted">
+                    Buying on credit? Add the seller in <Link :href="route('dealer.books.suppliers.index', lot.slug)">Suppliers</Link> to track what you owe.
+                </p>
                 <label class="field-label"><span>Note <span class="font-normal text-muted">(optional)</span></span><input v-field="{ kind: 'text', max: 500 }" v-model="form.note" class="field" /></label>
                 <div class="field-label">
                     <span>Receipt <span class="font-normal text-muted">(optional)</span></span>

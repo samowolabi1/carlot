@@ -44,6 +44,9 @@ use Illuminate\Support\Carbon;
  * @property string|null $client_uuid
  * @property string $payment_plan full or instalments
  * @property int|null $instalments_from_paid total_paid when the plan was set
+ * @property string|null $agent_name an outside agent (middleman) who brought the buyer
+ * @property string|null $agent_phone
+ * @property int $agent_commission what the agent is promised (minor units)
  */
 class SalesOrder extends Model
 {
@@ -51,7 +54,7 @@ class SalesOrder extends Model
 
     protected $fillable = [
         'lot_id', 'order_no', 'lot_customer_id', 'vehicle_id', 'staff_id', 'list_price', 'agreed_price', 'discount',
-        'trade_in_id', 'trade_in_value', 'reservation_id', 'deposit_required', 'total_paid', 'balance', 'currency', 'payment_plan', 'status', 'notes', 'client_uuid',
+        'trade_in_id', 'trade_in_value', 'reservation_id', 'deposit_required', 'total_paid', 'balance', 'currency', 'payment_plan', 'status', 'notes', 'client_uuid', 'agent_name', 'agent_phone', 'agent_commission',
     ];
 
     protected $hidden = ['id', 'lot_id', 'lot_customer_id', 'vehicle_id', 'staff_id'];
@@ -67,6 +70,7 @@ class SalesOrder extends Model
             'deposit_required' => 'integer',
             'total_paid' => 'integer',
             'balance' => 'integer',
+            'agent_commission' => 'integer',
             'delivered_at' => 'datetime',
             'cancelled_at' => 'datetime',
         ];
@@ -136,5 +140,11 @@ class SalesOrder extends Model
     public function money(?int $minor): string
     {
         return (string) Money::format($minor ?? 0, $this->currency);
+    }
+
+    /** @return HasMany<Commission, $this> */
+    public function commissions(): HasMany
+    {
+        return $this->hasMany(Commission::class)->withoutGlobalScope('lot');
     }
 }

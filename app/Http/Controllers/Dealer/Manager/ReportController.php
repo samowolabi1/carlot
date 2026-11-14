@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
  * GET /reports?type=…&period=… (TDD M19): sales, balances and walk-ins for owners and managers;
- * profit, the staff report and Excel export on plans with car costs (Pro).
+ * profit, profit and loss, expenses, the staff report and Excel export on plans with car costs (Pro).
  */
 class ReportController extends Controller
 {
@@ -27,12 +27,14 @@ class ReportController extends Controller
         $pro = $request->user()->can('viewCosts', $lot);
         $type = array_key_exists(Input::query($request, 'type'), ManagerReports::TYPES) ? Input::query($request, 'type') : 'sales';
         $period = array_key_exists(Input::query($request, 'period'), ManagerReports::PERIODS) ? Input::query($request, 'period') : 'year';
-        abort_if($type === 'staff' && ! $pro, 403, 'The staff report comes with the Pro plan.');
+        abort_if(in_array($type, ManagerReports::PRO_TYPES, true) && ! $pro, 403, 'This report comes with the Pro plan.');
 
         $report = match ($type) {
             'balances' => ManagerReports::balances($lot),
             'walk-ins' => ManagerReports::walkIns($lot, $period),
             'staff' => ManagerReports::staff($lot, $period),
+            'profit-loss' => ManagerReports::profitAndLoss($lot, $period),
+            'expenses' => ManagerReports::expenses($lot, $period),
             default => ManagerReports::sales($lot, $period, $pro),
         };
 
@@ -45,7 +47,7 @@ class ReportController extends Controller
         return Inertia::render('Dealer/Manager/Reports', [
             'type' => $type,
             'period' => $period,
-            'types' => collect(ManagerReports::TYPES)->map(fn ($label, $key) => ['value' => $key, 'label' => $label, 'locked' => $key === 'staff' && ! $pro])->values(),
+            'types' => collect(ManagerReports::TYPES)->map(fn ($label, $key) => ['value' => $key, 'label' => $label, 'locked' => in_array($key, ManagerReports::PRO_TYPES, true) && ! $pro])->values(),
             'periods' => collect(ManagerReports::PERIODS)->map(fn ($label, $key) => ['value' => $key, 'label' => $label])->values(),
             'report' => $report,
             'pro' => $pro,
