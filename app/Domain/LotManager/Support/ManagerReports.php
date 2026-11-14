@@ -18,6 +18,8 @@ use App\Domain\LotManager\Models\WalkIn;
 use App\Domain\Lots\Models\Lot;
 use App\Domain\Lots\Models\LotMember;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 
 /**
  * Sales Manager reports (TDD M19): sales and profit by month, outstanding balances, walk-ins by
@@ -110,8 +112,8 @@ final class ManagerReports
     /**
      * Each delivered order's car costs, including a consigned car's owner payout, keyed by vehicle id.
      *
-     * @param  \Illuminate\Support\Collection<int, SalesOrder>  $orders
-     * @return \Illuminate\Support\Collection<int|string, int>
+     * @param  Collection<int, SalesOrder>  $orders
+     * @return Collection<int|string, int>
      */
     private static function carCosts($orders)
     {
@@ -231,7 +233,7 @@ final class ManagerReports
      * Expenses on the seller's local dates from..to. The end is exclusive of the next day, so a date stored with a
      * time (SQLite) still counts on its last day.
      *
-     * @return \Illuminate\Database\Eloquent\Builder<LotExpense>
+     * @return Builder<LotExpense>
      */
     public static function expensesBetween(CarbonImmutable $from, CarbonImmutable $to)
     {
