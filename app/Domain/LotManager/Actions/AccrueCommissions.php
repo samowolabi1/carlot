@@ -33,7 +33,7 @@ class AccrueCommissions
         $member = $order->staff_id
             ? LotMember::query()->where('lot_id', $order->lot_id)->where('user_id', $order->staff_id)->with('user')->first()
             : null;
-        $type = $member?->commission_type ?? CommissionType::None;
+        $type = $member->commission_type ?? CommissionType::None;
         $revenue = $order->agreed_price - $order->discount;
 
         [$amount, $basis] = match ($type) {
