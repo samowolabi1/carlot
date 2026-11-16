@@ -23,7 +23,7 @@ class OrderAgentController extends Controller
         $data = $request->validate([
             'agent_name' => Fields::personName(required: false),
             'agent_phone' => Fields::phone(required: false),
-            'agent_commission' => $named ? Fields::money(min: 0) : ['nullable'],
+            'agent_commission' => $named ? Fields::money(required: false, min: 0) : ['nullable'],
         ]);
 
         $set->run($order, $request->user(), [...$data, 'agent_commission' => $named ? Money::fromMajor((int) $data['agent_commission']) : 0]);
