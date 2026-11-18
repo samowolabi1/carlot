@@ -78,7 +78,7 @@ const status = computed(
                         <button
                             v-if="!d.current"
                             type="button"
-                            class="h-11 px-2 text-[14px] font-semibold text-danger"
+                            class="h-11 min-w-11 px-2 text-[14px] font-semibold text-danger"
                             @click="router.delete(route('push.forget', d.id), { preserveScroll: true })"
                         >
                             Remove

@@ -110,7 +110,7 @@ const shareText = computed(() => `${props.car.title}${props.car.price ? ` — ${
     <CustomerLayout active="search">
         <div v-if="preview" class="bg-cream px-5 py-3 text-center text-[14px] text-clay-dark" role="status">{{ preview }}</div>
 
-        <div class="mx-auto grid max-w-6xl gap-6 pb-32 md:px-5 md:pt-6 md:pb-12 lg:grid-cols-[1fr_380px]">
+        <div class="mx-auto grid grid-cols-1 max-w-6xl gap-6 pb-32 md:px-5 md:pt-6 md:pb-12 lg:grid-cols-[minmax(0,1fr)_380px]">
             <div class="flex min-w-0 flex-col gap-5">
                 <!-- Gallery -->
                 <div class="relative overflow-hidden bg-sand md:rounded-2xl">

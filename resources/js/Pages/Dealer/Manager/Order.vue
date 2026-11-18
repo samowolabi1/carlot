@@ -243,7 +243,7 @@ async function copyLink() {
         </ol>
         <p v-else class="rounded-xl bg-sand px-4 py-3 text-[14px]">Cancelled: {{ order.cancelled_reason }}</p>
 
-        <div class="grid gap-5 xl:grid-cols-[1fr_400px]">
+        <div class="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_400px]">
             <div class="flex flex-col gap-5">
                 <section class="card p-5" aria-labelledby="money-heading">
                     <h2 id="money-heading" class="mb-3 font-sans text-[16px] font-bold">Money</h2>
@@ -274,7 +274,7 @@ async function copyLink() {
                             </span>
                             <span class="flex shrink-0 items-center gap-3">
                                 <a :href="p.receipt_url" target="_blank" rel="noopener" class="inline-flex h-11 items-center gap-1.5 text-[14px] font-semibold"><Icon name="download" :size="16" /> {{ p.receipt_no }}</a>
-                                <button v-if="can.void && !p.void && !p.refund" type="button" class="h-11 px-1 text-[13px] font-semibold text-muted hover:text-danger" @click="voiding = p">Void</button>
+                                <button v-if="can.void && !p.void && !p.refund" type="button" class="h-11 min-w-11 px-1 text-[13px] font-semibold text-muted hover:text-danger" @click="voiding = p">Void</button>
                             </span>
                         </li>
                     </ul>
@@ -334,7 +334,7 @@ async function copyLink() {
                 <section v-if="profit" class="card p-5" aria-labelledby="profit-heading">
                     <div class="mb-3 flex items-center justify-between gap-3">
                         <h2 id="profit-heading" class="font-sans text-[16px] font-bold">Profit</h2>
-                        <Link :href="profit.costs_url" class="text-[14px] font-semibold">Car costs</Link>
+                        <Link :href="profit.costs_url" class="inline-flex min-h-11 items-center text-[14px] font-semibold">Car costs</Link>
                     </div>
                     <dl class="flex flex-col gap-2 text-[14px]">
                         <div class="flex justify-between"><dt class="text-muted">Sale (after discount)</dt><dd>{{ profit.revenue }}</dd></div>
@@ -351,7 +351,7 @@ async function copyLink() {
                 <section v-if="agent" class="card p-5" aria-labelledby="agent-heading">
                     <div class="mb-2 flex items-center justify-between gap-3">
                         <h2 id="agent-heading" class="font-sans text-[16px] font-bold">Agent and commissions</h2>
-                        <button v-if="agent.editable && !editingAgent" type="button" class="h-11 px-1 text-[14px] font-semibold text-forest hover:text-clay" @click="editingAgent = true">
+                        <button v-if="agent.editable && !editingAgent" type="button" class="h-11 min-w-11 shrink-0 px-1 text-[14px] font-semibold whitespace-nowrap text-forest hover:text-clay" @click="editingAgent = true">
                             {{ agent.name ? 'Change agent' : 'Add an agent' }}
                         </button>
                     </div>

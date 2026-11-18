@@ -131,7 +131,7 @@ const flag: Record<Car['flag'], { label: string; tone: string }> = {
                 <section v-else class="card flex flex-col justify-center gap-2 px-[18px] py-4">
                     <h2 class="font-sans text-[15px] font-bold">Where leads came from</h2>
                     <p class="text-[14px] text-muted">Lead sources, shares by platform, staff performance and CSV exports come with Pro.</p>
-                    <Link :href="route('dealer.billing', lot.slug)" class="text-[14px] font-semibold">Upgrade</Link>
+                    <Link :href="route('dealer.billing', lot.slug)" class="inline-flex min-h-11 items-center text-[14px] font-semibold">Upgrade</Link>
                 </section>
             </div>
 

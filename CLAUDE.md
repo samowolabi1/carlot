@@ -46,6 +46,9 @@ Run all four before pushing.
   changing its look); a field label's text and its "(optional)" note go in one `<span>` (`field-label` is a flex column);
   scrolling flex panels add `*:shrink-0` so buttons never squash; wide tables sit in an `overflow-x-auto` box; sideways rows of chips
   or cards use `scroll-row` (no scrollbar, no vertical scroll: `tap` chips otherwise overflow the row and show a small scrollbar).
+  Two-column page grids use `grid-cols-1 xl:grid-cols-[minmax(0,1fr)_380px]` (a bare `1fr`/implicit track grows to fit a wide table and
+  widens the page on phones); stat rows of big amounts are `grid-cols-2 sm:grid-cols-3`. Text is never below 12 px (11 px only for
+  uppercase tags).
 - **Enums** are PHP backed enums, cast on models. Add `@property` docblocks for new columns so
   Larastan knows the types.
 - **Money**: unsigned bigint minor units (kobo) plus a `char(3)` currency. Never floats.

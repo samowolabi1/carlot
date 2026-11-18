@@ -74,7 +74,7 @@ const isPercent = computed(() => rule.type === 'percent_sale' || rule.type === '
             <p class="text-[14px] text-muted">Worked out when a car is delivered: staff by their rule below, agents by what you agreed on the order.</p>
         </div>
 
-        <div class="grid gap-5 xl:grid-cols-[1fr_400px]">
+        <div class="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_400px]">
             <section class="card overflow-hidden" aria-labelledby="commissions-heading">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-divider px-4 py-3">
                     <h2 id="commissions-heading" class="font-sans text-[16px] font-bold">To pay: {{ totalDue }}</h2>
@@ -130,7 +130,7 @@ const isPercent = computed(() => rule.type === 'percent_sale' || rule.type === '
                                 <span class="truncate font-semibold">{{ s.name }}</span>
                                 <span class="text-[13px] text-muted">{{ s.role }} · {{ s.label ?? 'No commission' }}</span>
                             </span>
-                            <button v-if="canSetRules && editing !== s.id" type="button" class="h-11 shrink-0 px-1 text-[14px] font-semibold text-forest hover:text-clay" @click="editRule(s)">Change</button>
+                            <button v-if="canSetRules && editing !== s.id" type="button" class="h-11 min-w-11 shrink-0 px-1 text-[14px] font-semibold text-forest hover:text-clay" @click="editRule(s)">Change</button>
                         </div>
                         <form v-if="editing === s.id" class="flex flex-col gap-3" @submit.prevent="saveRule">
                             <label class="field-label">

@@ -55,7 +55,7 @@ const go = (period: string) => router.get(route('dealer.books.expenses.index', {
             <Link :href="route('dealer.manager.reports', { lot: lot.slug, type: 'profit-loss' })" class="btn btn-outline h-11 text-[14px]"><Icon name="chart" :size="18" /> Profit and loss</Link>
         </div>
 
-        <div class="grid gap-5 xl:grid-cols-[1fr_380px]">
+        <div class="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
             <section class="card overflow-hidden" aria-labelledby="expenses-heading">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-divider px-4 py-3">
                     <h2 id="expenses-heading" class="font-sans text-[16px] font-bold">{{ total }} spent</h2>
@@ -77,7 +77,7 @@ const go = (period: string) => router.get(route('dealer.books.expenses.index', {
                         </span>
                         <span class="flex shrink-0 items-center gap-3">
                             <a v-if="e.receipt_url" :href="e.receipt_url" class="inline-flex h-11 items-center gap-1 text-[14px] font-semibold"><Icon name="download" :size="16" /> Receipt</a>
-                            <button type="button" class="h-11 px-1 text-[13px] font-semibold text-muted hover:text-danger" @click="remove(e)">Remove</button>
+                            <button type="button" class="h-11 min-w-11 px-1 text-[13px] font-semibold text-muted hover:text-danger" @click="remove(e)">Remove</button>
                         </span>
                     </li>
                 </ul>

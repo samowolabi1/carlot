@@ -48,7 +48,7 @@ onBeforeUnmount(() => clearInterval(timer));
             </div>
         </section>
 
-        <div v-else class="grid max-w-5xl gap-4 lg:grid-cols-[1fr_1fr]">
+        <div v-else class="grid grid-cols-1 max-w-5xl gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <section class="card flex flex-col gap-3 p-5" aria-labelledby="step1">
                 <h2 id="step1" class="font-sans text-[15px] font-bold">1. Fill in the template</h2>
                 <p class="text-[14px] text-muted">

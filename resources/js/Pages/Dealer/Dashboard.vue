@@ -57,7 +57,7 @@ const kpis = computed(() => [
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h2 id="setup-heading" class="text-[18px] font-bold">Finish setting up {{ lot.name }}</h2>
-                    <p class="text-[14px] text-muted">{{ remaining.length }} {{ remaining.length === 1 ? 'step' : 'steps' }} left before buyers can find you.</p>
+                    <p class="text-[14px] text-muted">{{ remaining.length }} {{ remaining.length === 1 ? 'step' : 'steps' }} left {{ lot.status === 'active' ? 'to get the most out of CarYard' : 'before buyers can find you' }}.</p>
                 </div>
                 <span class="font-display text-[28px] font-bold text-forest">{{ progress }}%</span>
             </div>

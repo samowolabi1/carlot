@@ -232,7 +232,7 @@ const submit = () => form.post(route('dealer.ads.store', lotSlug.value), { force
                     <img v-if="imageUrl" :src="imageUrl" alt="" class="absolute inset-0 h-full w-full object-cover" />
                     <span class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/30 to-transparent" />
                     <span class="absolute inset-y-0 left-4 flex max-w-[70%] flex-col justify-center gap-1">
-                        <span class="text-[11px] text-white/80">Sponsored · {{ lot.name }}</span>
+                        <span class="text-[12px] text-white/80">Sponsored · {{ lot.name }}</span>
                         <span class="font-display text-[17px] leading-tight font-bold">{{ form.headline || 'Your headline' }}</span>
                         <span v-if="form.subtext && form.placement === 'home_banner'" class="line-clamp-2 text-[12px] text-white/90">{{ form.subtext }}</span>
                         <span class="mt-0.5 inline-flex h-7 items-center self-start rounded-lg bg-clay px-2.5 text-[12px] font-semibold">{{ ctaLabel }}</span>

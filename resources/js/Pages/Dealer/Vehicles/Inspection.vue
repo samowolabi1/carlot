@@ -42,7 +42,7 @@ const lot = computed(() => currentLot.value!);
                 Current report: <strong>{{ previous.report.score }}/100</strong>, {{ previous.report.label.toLowerCase() }} ({{ previous.report.inspector }}, {{ previous.report.date }}).
                 <template v-if="previous.report.independent"> A new check by your team is kept in the history but doesn't replace an independent report.</template>
             </span>
-            <a :href="previous.report.pdf_url" target="_blank" rel="noopener" class="font-semibold">Open PDF</a>
+            <a :href="previous.report.pdf_url" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center font-semibold">Open PDF</a>
         </div>
 
         <div class="max-w-3xl">

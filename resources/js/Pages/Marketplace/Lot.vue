@@ -137,7 +137,7 @@ function filter(query: Partial<Filters>) {
                 <span v-if="followers > 0" class="text-center text-[13px] text-muted md:text-left">{{ followers }} {{ followers === 1 ? 'follower' : 'followers' }}</span>
             </div>
 
-            <div class="mt-5 grid gap-6 pb-12 lg:grid-cols-[1fr_320px]">
+            <div class="mt-5 grid grid-cols-1 gap-6 pb-12 lg:grid-cols-[minmax(0,1fr)_320px]">
                 <div class="flex min-w-0 flex-col gap-4">
                     <div role="tablist" aria-label="Seller sections" class="flex gap-5 border-b border-line">
                         <button type="button" role="tab" :aria-selected="tab === 'stock'" class="h-11 min-w-11 border-b-2 text-[15px]" :class="tab === 'stock' ? 'border-clay font-semibold' : 'border-transparent text-muted'" @click="tab = 'stock'">Stock ({{ total }})</button>

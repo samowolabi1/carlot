@@ -62,11 +62,11 @@ function task(t: TaskRow, action: 'done' | 'tomorrow') {
             </div>
         </div>
 
-        <div class="grid gap-5 xl:grid-cols-[1fr_380px]">
+        <div class="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
             <section class="card overflow-hidden" aria-labelledby="walk-ins-heading">
                 <div class="flex items-center justify-between border-b border-divider px-4 py-3">
                     <h2 id="walk-ins-heading" class="font-sans text-[16px] font-bold">Walk-ins</h2>
-                    <Link :href="route('dealer.manager.walk-ins.index', lot.slug)" class="text-[14px] font-semibold">All walk-ins</Link>
+                    <Link :href="route('dealer.manager.walk-ins.index', lot.slug)" class="inline-flex min-h-11 items-center text-[14px] font-semibold">All walk-ins</Link>
                 </div>
                 <div v-if="walkIns.length === 0" class="flex flex-col items-center gap-2 px-6 py-10 text-center">
                     <p class="text-[15px] text-muted">No walk-ins yet today. Record each visitor in under 30 seconds.</p>
@@ -130,7 +130,7 @@ function task(t: TaskRow, action: 'done' | 'tomorrow') {
                 <section class="card overflow-hidden" aria-labelledby="balances-heading">
                     <div class="flex items-center justify-between border-b border-divider px-4 py-3">
                         <h2 id="balances-heading" class="font-sans text-[16px] font-bold">Balances to collect</h2>
-                        <Link :href="route('dealer.manager.orders.index', lot.slug)" class="text-[14px] font-semibold">Orders</Link>
+                        <Link :href="route('dealer.manager.orders.index', lot.slug)" class="inline-flex min-h-11 items-center text-[14px] font-semibold">Orders</Link>
                     </div>
                     <p v-if="balances.length === 0" class="px-4 py-6 text-[14px] text-muted">No open balances.</p>
                     <ul v-else class="divide-y divide-divider">

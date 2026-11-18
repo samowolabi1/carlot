@@ -86,7 +86,7 @@ const whatsapp = computed(() =>
 <template>
     <Head :title="`Lead · ${lead.name}`" />
     <DealerLayout>
-        <div class="-mx-5 -my-6 grid min-h-[calc(100dvh-60px)] lg:-mx-8 lg:-my-7 lg:min-h-dvh lg:grid-cols-[1fr_340px]">
+        <div class="-mx-5 -my-6 grid grid-cols-1 min-h-[calc(100dvh-60px)] lg:-mx-8 lg:-my-7 lg:min-h-dvh lg:grid-cols-[minmax(0,1fr)_340px]">
             <section class="flex min-w-0 flex-col border-line bg-white lg:h-dvh lg:border-r">
                 <div class="flex flex-wrap items-center gap-3 border-b border-line px-4 py-3.5 md:px-6">
                     <Link :href="route('dealer.leads.index', lot.slug)" aria-label="Back to leads" class="-ml-2 flex h-11 w-11 items-center justify-center text-ink"><Icon name="chevronLeft" :size="20" :stroke-width="2" /></Link>

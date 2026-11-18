@@ -129,7 +129,7 @@ function editHref(row: Row) {
                     v-for="tab in tabs"
                     :key="tab.label"
                     type="button"
-                    class="h-10 shrink-0 rounded-full px-3.5 text-[14px]"
+                    class="h-11 shrink-0 rounded-full px-3.5 text-[14px]"
                     :class="filters.status === tab.key ? 'bg-forest font-semibold text-white' : 'border border-line bg-white text-ink'"
                     :aria-pressed="filters.status === tab.key"
                     @click="filter(tab.key)"
@@ -200,7 +200,7 @@ function editHref(row: Row) {
                             compact
                         />
                         <Link v-if="row.status === 'draft'" :href="editHref(row)">List on CarYard</Link>
-                        <Link v-else :href="editHref(row)">Edit</Link>
+                        <Link v-else :href="editHref(row)" class="inline-flex min-h-11 min-w-11 items-center justify-center">Edit</Link>
                         <Link v-if="row.order" :href="route('dealer.manager.orders.show', [lot.slug, row.order.ulid])" class="text-clay">Order {{ row.order.order_no }}</Link>
                         <Link
                             v-else-if="row.status === 'available' || row.status === 'reserved'"
@@ -208,7 +208,7 @@ function editHref(row: Row) {
                             class="text-clay"
                             >Mark sold</Link
                         >
-                        <Link v-if="lot.can_costs && row.status !== 'draft'" :href="route('dealer.vehicles.costs.index', [lot.slug, row.ulid])">Costs</Link>
+                        <Link v-if="lot.can_costs && row.status !== 'draft'" :href="route('dealer.vehicles.costs.index', [lot.slug, row.ulid])" class="inline-flex min-h-11 min-w-11 items-center justify-center">Costs</Link>
                         <Link v-if="row.status !== 'sold'" :href="route('dealer.vehicles.inspection', [lot.slug, row.ulid])">{{ row.inspected ? 'Inspection' : 'Inspect' }}</Link>
                         <button v-if="canManage && row.status === 'available' && row.share_url" type="button" class="text-clay hover:text-clay-dark" @click="spotlighting = row">Spotlight</button>
                         <template v-if="canManage">

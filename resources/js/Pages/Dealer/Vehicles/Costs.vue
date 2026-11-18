@@ -83,7 +83,7 @@ function remove(c: Cost) {
             <p class="text-[14px] text-muted">{{ vehicle.status }}<template v-if="vehicle.price"> · listed at {{ vehicle.price }}</template> · only owners and managers see this page</p>
         </div>
 
-        <div class="grid gap-5 xl:grid-cols-[1fr_380px]">
+        <div class="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
             <div class="flex flex-col gap-5">
                 <section v-if="profit" class="card grid gap-4 p-5 sm:grid-cols-3" aria-label="Profit">
                     <div class="flex flex-col">
@@ -120,7 +120,7 @@ function remove(c: Cost) {
                             </span>
                             <span class="flex shrink-0 items-center gap-3">
                                 <a v-if="c.receipt_url" :href="c.receipt_url" class="inline-flex h-11 items-center gap-1 text-[14px] font-semibold"><Icon name="download" :size="16" /> Receipt</a>
-                                <button type="button" class="h-11 px-1 text-[13px] font-semibold text-muted hover:text-danger" @click="remove(c)">Remove</button>
+                                <button type="button" class="h-11 min-w-11 px-1 text-[13px] font-semibold text-muted hover:text-danger" @click="remove(c)">Remove</button>
                             </span>
                         </li>
                     </ul>

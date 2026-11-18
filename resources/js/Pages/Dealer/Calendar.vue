@@ -208,14 +208,14 @@ const canMove = (a: Item) => (a.status === 'pending' || a.status === 'confirmed'
                     {{ t.label.replace(' valuation', '') }}
                 </button>
                 <span class="ml-2 flex overflow-hidden rounded-xl border border-line bg-white">
-                    <Link :href="route('dealer.calendar', { lot: slug, week: week.prev })" class="flex h-10 w-10 items-center justify-center text-ink" aria-label="Previous week" preserve-scroll>‹</Link>
-                    <Link :href="route('dealer.calendar', { lot: slug })" class="flex h-10 items-center border-x border-line px-3 text-[14px] font-semibold text-ink no-underline" :class="isCurrentWeek ? 'bg-ivory' : ''">Today</Link>
-                    <Link :href="route('dealer.calendar', { lot: slug, week: week.next })" class="flex h-10 w-10 items-center justify-center text-ink" aria-label="Next week" preserve-scroll>›</Link>
+                    <Link :href="route('dealer.calendar', { lot: slug, week: week.prev })" class="flex h-11 w-11 items-center justify-center text-ink" aria-label="Previous week" preserve-scroll>‹</Link>
+                    <Link :href="route('dealer.calendar', { lot: slug })" class="flex h-11 items-center border-x border-line px-3 text-[14px] font-semibold text-ink no-underline" :class="isCurrentWeek ? 'bg-ivory' : ''">Today</Link>
+                    <Link :href="route('dealer.calendar', { lot: slug, week: week.next })" class="flex h-11 w-11 items-center justify-center text-ink" aria-label="Next week" preserve-scroll>›</Link>
                 </span>
             </div>
         </div>
 
-        <div class="grid gap-4 xl:grid-cols-[1fr_280px] 2xl:grid-cols-[1fr_320px]">
+        <div class="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_280px] 2xl:grid-cols-[minmax(0,1fr)_320px]">
             <!-- Week grid (desktop) -->
             <div class="card hidden overflow-x-auto lg:block">
                 <div class="grid min-w-[700px]" :style="{ gridTemplateColumns: `56px repeat(${shownDays.length}, minmax(0, 1fr))` }">
@@ -273,7 +273,7 @@ const canMove = (a: Item) => (a.status === 'pending' || a.status === 'confirmed'
                         :aria-pressed="mobileDay === d.date"
                         @click="mobileDay = d.date"
                     >
-                        <span class="text-[11px]">{{ d.weekday }}</span><span class="text-[16px] font-bold">{{ d.day }}</span>
+                        <span class="text-[12px]">{{ d.weekday }}</span><span class="text-[16px] font-bold">{{ d.day }}</span>
                     </button>
                 </div>
                 <p v-if="!byDay(mobileDay).length" class="card px-4 py-6 text-center text-[14px] text-muted">No visits this day.</p>

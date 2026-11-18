@@ -47,7 +47,7 @@ async function copy() {
             Your business isn't live yet, so only your team can open the page and the QR codes. They start working for buyers once we approve the seller.
         </p>
 
-        <div class="grid gap-4 xl:grid-cols-[1fr_1fr_250px]">
+        <div class="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_250px]">
             <div class="flex flex-col gap-4">
                 <section class="card flex flex-col gap-3 p-5" aria-labelledby="link-heading">
                     <h2 id="link-heading" class="font-sans text-[15px] font-bold">Your link</h2>
@@ -71,7 +71,7 @@ async function copy() {
                 <section class="card flex flex-col gap-3 p-5" aria-labelledby="brand-heading">
                     <div class="flex items-center justify-between">
                         <h2 id="brand-heading" class="font-sans text-[15px] font-bold">Branding</h2>
-                        <Link v-if="canEdit" :href="`${route('dealer.settings', lot.slug)}#branding`" class="inline-flex min-h-11 items-center text-[14px] font-semibold">Edit</Link>
+                        <Link v-if="canEdit" :href="`${route('dealer.settings', lot.slug)}#branding`" class="inline-flex min-h-11 min-w-11 items-center text-[14px] font-semibold">Edit</Link>
                     </div>
                     <div class="flex items-center gap-3">
                         <img v-if="site.logo_url" :src="site.logo_url" alt="" class="h-16 w-16 shrink-0 rounded-[14px] object-cover" />

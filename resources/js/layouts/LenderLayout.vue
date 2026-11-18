@@ -52,7 +52,7 @@ const isActive = (item: NavItem) => route().current(item.match ?? item.route);
                     v-for="item in nav"
                     :key="item.label"
                     :href="route(item.route, lender.slug)"
-                    class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[14px] no-underline"
+                    class="flex h-11 items-center gap-3 rounded-[10px] px-2.5 text-[14px] no-underline"
                     :class="isActive(item) ? 'bg-forest-700 font-semibold text-white' : 'text-mist hover:text-white'"
                     :aria-current="isActive(item) ? 'page' : undefined"
                 >
@@ -67,7 +67,7 @@ const isActive = (item: NavItem) => route().current(item.match ?? item.route);
                     v-for="o in others"
                     :key="o.slug"
                     :href="route('lender.dashboard', o.slug)"
-                    class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[14px] text-mist no-underline hover:text-white"
+                    class="flex h-11 items-center gap-3 rounded-[10px] px-2.5 text-[14px] text-mist no-underline hover:text-white"
                 >
                     <Icon name="swap" :size="18" /><span class="truncate">{{ o.name }}</span>
                 </Link>
@@ -76,18 +76,18 @@ const isActive = (item: NavItem) => route().current(item.match ?? item.route);
             <div class="mt-auto flex flex-col gap-0.5 border-t border-forest-600 pt-3">
                 <Link
                     :href="route('notifications')"
-                    class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[14px] text-mist no-underline hover:text-white"
+                    class="flex h-11 items-center gap-3 rounded-[10px] px-2.5 text-[14px] text-mist no-underline hover:text-white"
                 >
                     <Icon name="bell" :size="18" />Notifications
                     <span v-if="unread?.notifications" class="ml-auto rounded-full bg-clay px-2 py-0.5 text-[12px] font-bold text-white">{{ unread.notifications }}</span>
                 </Link>
-                <Link :href="route('account.security')" class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[14px] text-mist no-underline hover:text-white">
+                <Link :href="route('account.security')" class="flex h-11 items-center gap-3 rounded-[10px] px-2.5 text-[14px] text-mist no-underline hover:text-white">
                     <Icon name="key" :size="18" />Sign-in and security
                 </Link>
-                <Link :href="route('home')" class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[14px] text-mist no-underline hover:text-white">
+                <Link :href="route('home')" class="flex h-11 items-center gap-3 rounded-[10px] px-2.5 text-[14px] text-mist no-underline hover:text-white">
                     <Icon name="home" :size="18" />Marketplace
                 </Link>
-                <Link :href="route('logout')" method="post" as="button" class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-left text-[14px] text-mist hover:text-white">
+                <Link :href="route('logout')" method="post" as="button" class="flex h-11 items-center gap-3 rounded-[10px] px-2.5 text-left text-[14px] text-mist hover:text-white">
                     <Icon name="logout" :size="18" />Sign out
                 </Link>
             </div>

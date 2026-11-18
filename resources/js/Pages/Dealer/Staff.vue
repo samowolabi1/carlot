@@ -60,7 +60,7 @@ const roles: { role: LotRole; can: string }[] = [
             <p class="mt-2 text-[13px] text-muted">They'll get a link on WhatsApp (or SMS) or by email. Invites expire after 7 days.</p>
         </div>
 
-        <div class="grid gap-5 xl:grid-cols-[1fr_320px]">
+        <div class="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
             <div class="card overflow-x-auto">
                 <table class="w-full min-w-[520px] text-left text-[14px]">
                     <thead class="text-[13px] text-muted">

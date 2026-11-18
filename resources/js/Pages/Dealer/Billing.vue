@@ -94,7 +94,7 @@ const statusTone: Record<string, string> = { success: 'text-success', refunded: 
             Choose a plan by {{ subscription.grace_ends }} to keep all your cars live. After that, cars above the Free plan's limit are hidden.
         </p>
 
-        <div class="grid gap-3.5 lg:grid-cols-[1fr_1.4fr]">
+        <div class="grid grid-cols-1 gap-3.5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
             <section class="flex flex-col gap-2 rounded-2xl bg-forest p-[18px] text-white" aria-labelledby="plan-heading">
                 <span class="text-[13px] text-mist">Current plan</span>
                 <h2 id="plan-heading" class="font-display text-[28px] font-bold">{{ subscription.plan ?? 'Free' }}</h2>

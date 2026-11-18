@@ -95,14 +95,14 @@ const showPendingBanner = computed(() => lot.value.status !== 'active' && !page.
                         v-for="other in otherLots"
                         :key="other.slug"
                         :href="route('dealer.dashboard', other.slug)"
-                        class="flex h-10 items-center gap-2.5 rounded-lg px-2 text-[14px] text-mist no-underline hover:bg-forest-700 hover:text-white"
+                        class="flex h-11 items-center gap-2.5 rounded-lg px-2 text-[14px] text-mist no-underline hover:bg-forest-700 hover:text-white"
                     >
                         <span class="flex h-6 w-6 items-center justify-center rounded-md bg-forest-600 text-[12px] font-bold text-white">{{ other.initials }}</span>
                         {{ other.name }}
                     </Link>
                     <Link
                         :href="route('dealer.onboarding.start')"
-                        class="flex h-10 items-center gap-2.5 rounded-lg px-2 text-[14px] text-peach no-underline hover:bg-forest-700 hover:text-white"
+                        class="flex h-11 items-center gap-2.5 rounded-lg px-2 text-[14px] text-peach no-underline hover:bg-forest-700 hover:text-white"
                     >
                         <Icon name="plus" :size="16" /> Add another business
                     </Link>
@@ -114,14 +114,14 @@ const showPendingBanner = computed(() => lot.value.status !== 'active' && !page.
                     <Link
                         v-if="item.route"
                         :href="route(item.route, lot.slug)"
-                        class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[14px] no-underline"
+                        class="flex h-11 items-center gap-3 rounded-[10px] px-2.5 text-[14px] no-underline"
                         :class="isActive(item) ? 'bg-forest-700 font-semibold text-white' : 'text-mist hover:text-white'"
                         :aria-current="isActive(item) ? 'page' : undefined"
                     >
                         <Icon :name="item.icon" :size="18" /><span class="truncate">{{ item.label }}</span>
                         <span v-if="item.badge?.()" class="ml-auto shrink-0 rounded-full bg-clay px-2 py-0.5 text-[12px] font-bold text-white">{{ item.badge() }}</span>
                     </Link>
-                    <span v-else class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[14px] text-mist/45" aria-disabled="true">
+                    <span v-else class="flex h-11 items-center gap-3 rounded-[10px] px-2.5 text-[14px] text-mist/45" aria-disabled="true">
                         <Icon :name="item.icon" :size="18" /><span class="truncate">{{ item.label }}</span>
                         <span class="ml-auto shrink-0 rounded-full bg-forest-800 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-mist/70 uppercase">Soon</span>
                     </span>
@@ -134,7 +134,7 @@ const showPendingBanner = computed(() => lot.value.status !== 'active' && !page.
                     v-for="item in manager.filter(visible)"
                     :key="item.label"
                     :href="route(item.route!, lot.slug)"
-                    class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[14px] no-underline"
+                    class="flex h-11 items-center gap-3 rounded-[10px] px-2.5 text-[14px] no-underline"
                     :class="isActive(item) ? 'bg-forest-700 font-semibold text-white' : 'text-mist hover:text-white'"
                     :aria-current="isActive(item) ? 'page' : undefined"
                 >
@@ -148,7 +148,7 @@ const showPendingBanner = computed(() => lot.value.status !== 'active' && !page.
                     v-for="item in books"
                     :key="item.label"
                     :href="route(item.route!, lot.slug)"
-                    class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[14px] no-underline"
+                    class="flex h-11 items-center gap-3 rounded-[10px] px-2.5 text-[14px] no-underline"
                     :class="isActive(item) ? 'bg-forest-700 font-semibold text-white' : 'text-mist hover:text-white'"
                     :aria-current="isActive(item) ? 'page' : undefined"
                 >
@@ -157,12 +157,12 @@ const showPendingBanner = computed(() => lot.value.status !== 'active' && !page.
             </div>
 
             <div class="mt-auto flex flex-col gap-0.5 border-t border-forest-600 pt-3">
-                <button v-if="install.canPrompt.value" type="button" class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-left text-[14px] text-peach hover:text-white" @click="install.prompt()">
+                <button v-if="install.canPrompt.value" type="button" class="flex h-11 items-center gap-3 rounded-[10px] px-2.5 text-left text-[14px] text-peach hover:text-white" @click="install.prompt()">
                     <Icon name="download" :size="18" />Install the app
                 </button>
                 <Link
                     :href="route('notifications')"
-                    class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[14px] no-underline"
+                    class="flex h-11 items-center gap-3 rounded-[10px] px-2.5 text-[14px] no-underline"
                     :class="route().current('notifications*') ? 'bg-forest-700 font-semibold text-white' : 'text-mist hover:text-white'"
                 >
                     <Icon name="bell" :size="18" />Notifications
@@ -170,24 +170,24 @@ const showPendingBanner = computed(() => lot.value.status !== 'active' && !page.
                 </Link>
                 <Link
                     :href="route('dealer.support.index', lot.slug)"
-                    class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[14px] no-underline"
+                    class="flex h-11 items-center gap-3 rounded-[10px] px-2.5 text-[14px] no-underline"
                     :class="route().current('dealer.support.*') ? 'bg-forest-700 font-semibold text-white' : 'text-mist hover:text-white'"
                     :aria-current="route().current('dealer.support.*') ? 'page' : undefined"
                 >
                     <Icon name="lifebuoy" :size="18" />Help & support
                     <span v-if="lot.support_badge" class="ml-auto rounded-full bg-clay px-2 py-0.5 text-[12px] font-bold text-white">{{ lot.support_badge }}</span>
                 </Link>
-                <Link :href="route('account.security')" class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[14px] text-mist no-underline hover:text-white">
+                <Link :href="route('account.security')" class="flex h-11 items-center gap-3 rounded-[10px] px-2.5 text-[14px] text-mist no-underline hover:text-white">
                     <Icon name="key" :size="18" />Sign-in and security
                 </Link>
-                <Link :href="route('home')" class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[14px] text-mist no-underline hover:text-white">
+                <Link :href="route('home')" class="flex h-11 items-center gap-3 rounded-[10px] px-2.5 text-[14px] text-mist no-underline hover:text-white">
                     <Icon name="home" :size="18" />Marketplace
                 </Link>
                 <Link
                     :href="route('logout')"
                     method="post"
                     as="button"
-                    class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-left text-[14px] text-mist hover:text-white"
+                    class="flex h-11 items-center gap-3 rounded-[10px] px-2.5 text-left text-[14px] text-mist hover:text-white"
                 >
                     <Icon name="logout" :size="18" />Sign out
                 </Link>
@@ -251,7 +251,7 @@ const showPendingBanner = computed(() => lot.value.status !== 'active' && !page.
                 </button>
             </div>
 
-            <main class="flex flex-col gap-5 px-5 py-6 lg:px-8 lg:py-7">
+            <main class="flex min-w-0 flex-col gap-5 px-5 py-6 lg:px-8 lg:py-7">
                 <slot />
                 <LegalFooter tone="light" class="mt-6 border-t border-line pt-4" />
             </main>

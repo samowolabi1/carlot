@@ -89,7 +89,7 @@ function acceptTerms() {
         <section class="card flex flex-col gap-2 p-5" aria-labelledby="recent-title">
             <div class="flex items-center justify-between">
                 <h2 id="recent-title" class="font-sans text-[17px] font-bold">Latest open applications</h2>
-                <Link :href="route('lender.applications.index', slug)" class="text-[14px] font-semibold">See all</Link>
+                <Link :href="route('lender.applications.index', slug)" class="inline-flex min-h-11 items-center text-[14px] font-semibold">See all</Link>
             </div>
             <p v-if="!recent.length" class="py-6 text-center text-[14px] text-muted">
                 {{ lender.status === 'active' ? 'No open applications. New ones appear here and you get a notification.' : 'Applications arrive once CarYard approves you.' }}

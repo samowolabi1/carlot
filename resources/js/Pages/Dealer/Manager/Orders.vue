@@ -48,7 +48,7 @@ function filter(status: string) {
                 v-for="tab in tabs"
                 :key="tab.key"
                 type="button"
-                class="h-10 shrink-0 rounded-full px-3.5 text-[14px]"
+                class="h-11 shrink-0 rounded-full px-3.5 text-[14px]"
                 :class="filters.status === tab.key ? 'bg-forest font-semibold text-white' : 'border border-line bg-white'"
                 :aria-pressed="filters.status === tab.key"
                 @click="filter(tab.key)"

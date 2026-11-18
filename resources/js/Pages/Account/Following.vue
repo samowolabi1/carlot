@@ -32,7 +32,7 @@ function unfollow(slug: string) {
                         <span class="truncate font-semibold">{{ lot.name }}</span>
                         <span v-if="lot.city" class="text-[13px] text-muted">{{ lot.city }}</span>
                     </Link>
-                    <button type="button" class="h-11 px-2 text-[14px] font-semibold text-muted hover:text-danger" @click="unfollow(lot.slug)">Unfollow</button>
+                    <button type="button" class="h-11 min-w-11 px-2 text-[14px] font-semibold text-muted hover:text-danger" @click="unfollow(lot.slug)">Unfollow</button>
                 </li>
             </ul>
         </div>

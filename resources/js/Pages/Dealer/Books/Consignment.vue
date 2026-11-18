@@ -77,7 +77,7 @@ const whatsapp = computed(() => (c.value.owner_whatsapp ? `https://wa.me/${c.val
             </div>
         </div>
 
-        <div class="grid gap-5 xl:grid-cols-[1fr_380px]">
+        <div class="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
             <section class="card p-5" aria-labelledby="statement-heading">
                 <h2 id="statement-heading" class="mb-3 font-sans text-[16px] font-bold">Statement</h2>
                 <dl class="flex flex-col gap-2 text-[14px]">

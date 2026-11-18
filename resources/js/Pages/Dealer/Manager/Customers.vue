@@ -35,7 +35,7 @@ watch(search, () => list.later(() => params(props.filters.tag)));
             <nav aria-label="Filter by tag" class="-mx-5 flex gap-1 overflow-x-auto px-5 lg:mx-0 lg:px-0">
                 <button
                     type="button"
-                    class="h-10 shrink-0 rounded-full px-3.5 text-[14px]"
+                    class="h-11 shrink-0 rounded-full px-3.5 text-[14px]"
                     :class="!filters.tag ? 'bg-forest font-semibold text-white' : 'border border-line bg-white'"
                     :aria-pressed="!filters.tag"
                     @click="go(null)"
@@ -46,7 +46,7 @@ watch(search, () => list.later(() => params(props.filters.tag)));
                     v-for="t in options.tags"
                     :key="t.value"
                     type="button"
-                    class="h-10 shrink-0 rounded-full px-3.5 text-[14px]"
+                    class="h-11 shrink-0 rounded-full px-3.5 text-[14px]"
                     :class="filters.tag === t.value ? 'bg-forest font-semibold text-white' : 'border border-line bg-white'"
                     :aria-pressed="filters.tag === t.value"
                     @click="go(t.value)"

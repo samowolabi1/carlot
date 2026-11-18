@@ -76,22 +76,22 @@ function save() {
             </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-3">
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <div class="card p-[18px]">
                 <div class="text-[13px] text-muted">Visits</div>
-                <div class="font-display text-[26px] font-bold">{{ stats.visits }}</div>
+                <div class="font-display text-[22px] font-bold break-words sm:text-[26px]">{{ stats.visits }}</div>
             </div>
             <div class="card p-[18px]">
                 <div class="text-[13px] text-muted">Orders</div>
-                <div class="font-display text-[26px] font-bold">{{ stats.orders }}</div>
+                <div class="font-display text-[22px] font-bold break-words sm:text-[26px]">{{ stats.orders }}</div>
             </div>
-            <div class="card p-[18px]">
+            <div class="card col-span-2 min-w-0 p-[18px] sm:col-span-1">
                 <div class="text-[13px] text-muted">Paid in total</div>
-                <div class="font-display text-[26px] font-bold">{{ stats.paid }}</div>
+                <div class="font-display text-[22px] font-bold break-words sm:text-[26px]">{{ stats.paid }}</div>
             </div>
         </div>
 
-        <div class="grid gap-5 xl:grid-cols-[1fr_380px]">
+        <div class="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
             <section class="card p-5" aria-labelledby="timeline-heading">
                 <h2 id="timeline-heading" class="mb-4 font-sans text-[16px] font-bold">Timeline</h2>
                 <ol class="flex flex-col">
@@ -126,7 +126,7 @@ function save() {
                 <section class="card p-5" aria-labelledby="details-heading">
                     <div class="mb-3 flex items-center justify-between">
                         <h2 id="details-heading" class="font-sans text-[16px] font-bold">Details</h2>
-                        <button v-if="!editing" type="button" class="h-11 px-2 text-[14px] font-semibold text-forest" @click="editing = true">Edit</button>
+                        <button v-if="!editing" type="button" class="h-11 min-w-11 px-2 text-[14px] font-semibold text-forest" @click="editing = true">Edit</button>
                     </div>
                     <dl v-if="!editing" class="flex flex-col gap-2 text-[14px]">
                         <div class="flex justify-between gap-3"><dt class="text-muted">Email</dt><dd>{{ customer.email ?? '—' }}</dd></div>

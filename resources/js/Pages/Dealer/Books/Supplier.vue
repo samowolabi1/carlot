@@ -79,7 +79,7 @@ function remove() {
             <div class="sm:col-span-2"><button type="submit" class="btn btn-primary" :disabled="edit.processing">Save</button></div>
         </form>
 
-        <div class="grid gap-5 xl:grid-cols-[1fr_380px]">
+        <div class="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
             <div class="flex flex-col gap-5">
                 <section class="card flex flex-wrap items-center justify-between gap-3 p-5" aria-label="Balance">
                     <span class="flex flex-col">
@@ -95,7 +95,7 @@ function remove() {
                     <ul v-else class="divide-y divide-divider">
                         <li v-for="c in purchases" :key="c.ulid" class="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3">
                             <span class="flex min-w-0 grow flex-col">
-                                <Link v-if="c.costs_url" :href="c.costs_url" class="font-semibold">{{ c.car }}</Link>
+                                <Link v-if="c.costs_url" :href="c.costs_url" class="inline-flex min-h-11 min-w-11 items-center self-start font-semibold">{{ c.car }}</Link>
                                 <span v-else class="font-semibold">{{ c.car }}</span>
                                 <span class="text-[13px] text-muted">{{ c.type }} · {{ c.date }}</span>
                             </span>
@@ -119,7 +119,7 @@ function remove() {
                                     <template v-if="p.voided"> · Voided: {{ p.void_reason }}</template>
                                 </span>
                             </span>
-                            <button v-if="!p.voided" type="button" class="h-11 shrink-0 px-1 text-[13px] font-semibold text-muted hover:text-danger" @click="voidPayment(p)">Void</button>
+                            <button v-if="!p.voided" type="button" class="h-11 min-w-11 shrink-0 px-1 text-[13px] font-semibold text-muted hover:text-danger" @click="voidPayment(p)">Void</button>
                         </li>
                     </ul>
                 </section>

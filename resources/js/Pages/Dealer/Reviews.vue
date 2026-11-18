@@ -105,7 +105,7 @@ function send(review: ReviewRow) {
                             <button type="button" class="btn btn-outline h-11" @click="replying = null">Cancel</button>
                         </div>
                     </form>
-                    <button v-else type="button" class="inline-flex min-h-11 items-center self-start text-[14px] font-semibold text-clay" @click="replying = r.ulid">Reply</button>
+                    <button v-else type="button" class="inline-flex min-h-11 min-w-11 items-center self-start text-[14px] font-semibold text-clay" @click="replying = r.ulid">Reply</button>
                 </template>
                 <ReportButton v-if="!r.hidden" kind="review" :id="r.ulid" label="Report to CarYard" class="self-end" />
             </li>

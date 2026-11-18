@@ -54,7 +54,7 @@ function select(key: string) {
                     v-for="tab in tabs"
                     :key="tab.key"
                     type="button"
-                    class="h-10 shrink-0 rounded-[10px] px-3 text-left text-[14px]"
+                    class="h-11 shrink-0 rounded-[10px] px-3 text-left text-[14px]"
                     :class="active === tab.key ? 'bg-white font-semibold text-ink shadow-sm ring-1 ring-line' : 'text-muted hover:text-ink'"
                     :aria-current="active === tab.key ? 'true' : undefined"
                     @click="select(tab.key)"
