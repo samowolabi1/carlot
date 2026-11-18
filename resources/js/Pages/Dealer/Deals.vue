@@ -254,7 +254,7 @@ const btnDark = 'inline-flex h-10 items-center justify-center rounded-[10px] bg-
                         <a v-for="(src, i) in t.photos.slice(0, 3)" :key="src" :href="src" target="_blank" rel="noopener" class="block h-11 w-11 overflow-hidden rounded-lg bg-sand" :aria-label="`Photo ${i + 1}`">
                             <img :src="src" alt="" class="h-full w-full object-cover" loading="lazy" />
                         </a>
-                        <span v-if="t.photos.length > 3" class="col-span-3 text-center text-[11px] text-muted">+{{ t.photos.length - 3 }} more</span>
+                        <span v-if="t.photos.length > 3" class="col-span-3 text-center text-[12px] text-muted">+{{ t.photos.length - 3 }} more</span>
                     </div>
                     <div class="flex min-w-0 grow flex-col gap-1.5">
                         <div class="flex items-start justify-between gap-2">
@@ -306,8 +306,8 @@ const btnDark = 'inline-flex h-10 items-center justify-center rounded-[10px] bg-
                 <div class="flex min-w-0 flex-col gap-0.5 md:w-[260px]">
                     <span class="flex flex-wrap items-center gap-2">
                         <span class="truncate text-[15px] font-semibold">{{ r.car }}</span>
-                        <span v-if="r.status === 'pending'" class="rounded-lg bg-blush px-2 py-0.5 text-[11px] font-semibold text-clay-dark">{{ r.buyer_sent ? 'Buyer says paid' : 'Awaiting transfer' }}</span>
-                        <span v-else-if="r.status === 'refund'" class="rounded-lg bg-[#FDECEC] px-2 py-0.5 text-[11px] font-semibold text-danger">Refund due</span>
+                        <span v-if="r.status === 'pending'" class="rounded-lg bg-blush px-2 py-0.5 text-[12px] font-semibold text-clay-dark">{{ r.buyer_sent ? 'Buyer says paid' : 'Awaiting transfer' }}</span>
+                        <span v-else-if="r.status === 'refund'" class="rounded-lg bg-[#FDECEC] px-2 py-0.5 text-[12px] font-semibold text-danger">Refund due</span>
                     </span>
                     <span v-if="r.status === 'pending'" class="text-[12px] text-muted">{{ r.buyer }} · ref <strong class="text-ink">{{ r.reference }}</strong><template v-if="r.buyer_sent"> · sent {{ r.buyer_sent }}</template> · lapses {{ r.pay_by }}</span>
                     <span v-else-if="r.status === 'refund'" class="text-[12px] text-muted">{{ r.buyer }} · {{ r.end_reason }}</span>

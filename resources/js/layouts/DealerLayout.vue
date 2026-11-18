@@ -86,7 +86,7 @@ const showPendingBanner = computed(() => lot.value.status !== 'active' && !page.
                     <span v-else class="flex h-8 w-8 items-center justify-center rounded-lg bg-clay text-[13px] font-bold text-white">{{ lot.initials }}</span>
                     <span class="flex min-w-0 grow flex-col">
                         <span class="truncate text-[14px] font-semibold text-white">{{ lot.name }}</span>
-                        <span class="text-[11px]">{{ lot.plan ?? 'No plan' }} plan</span>
+                        <span class="text-[12px]">{{ lot.plan ?? 'No plan' }} plan</span>
                     </span>
                     <Icon name="chevronDown" :size="16" />
                 </button>
@@ -97,7 +97,7 @@ const showPendingBanner = computed(() => lot.value.status !== 'active' && !page.
                         :href="route('dealer.dashboard', other.slug)"
                         class="flex h-10 items-center gap-2.5 rounded-lg px-2 text-[14px] text-mist no-underline hover:bg-forest-700 hover:text-white"
                     >
-                        <span class="flex h-6 w-6 items-center justify-center rounded-md bg-forest-600 text-[11px] font-bold text-white">{{ other.initials }}</span>
+                        <span class="flex h-6 w-6 items-center justify-center rounded-md bg-forest-600 text-[12px] font-bold text-white">{{ other.initials }}</span>
                         {{ other.name }}
                     </Link>
                     <Link
@@ -119,17 +119,17 @@ const showPendingBanner = computed(() => lot.value.status !== 'active' && !page.
                         :aria-current="isActive(item) ? 'page' : undefined"
                     >
                         <Icon :name="item.icon" :size="18" /><span class="truncate">{{ item.label }}</span>
-                        <span v-if="item.badge?.()" class="ml-auto shrink-0 rounded-full bg-clay px-2 py-0.5 text-[11px] font-bold text-white">{{ item.badge() }}</span>
+                        <span v-if="item.badge?.()" class="ml-auto shrink-0 rounded-full bg-clay px-2 py-0.5 text-[12px] font-bold text-white">{{ item.badge() }}</span>
                     </Link>
                     <span v-else class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[14px] text-mist/45" aria-disabled="true">
                         <Icon :name="item.icon" :size="18" /><span class="truncate">{{ item.label }}</span>
-                        <span class="ml-auto shrink-0 rounded-full bg-forest-800 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-mist/70 uppercase">Soon</span>
+                        <span class="ml-auto shrink-0 rounded-full bg-forest-800 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-mist/70 uppercase">Soon</span>
                     </span>
                 </template>
             </div>
 
             <div class="flex flex-col gap-0.5">
-                <span class="px-2.5 pb-1 text-[11px] font-semibold tracking-wider text-sage uppercase">Sales Manager</span>
+                <span class="px-2.5 pb-1 text-[12px] font-semibold tracking-wider text-sage uppercase">Sales Manager</span>
                 <Link
                     v-for="item in manager.filter(visible)"
                     :key="item.label"
@@ -143,7 +143,7 @@ const showPendingBanner = computed(() => lot.value.status !== 'active' && !page.
             </div>
 
             <div v-if="lot.can_costs" class="flex flex-col gap-0.5">
-                <span class="px-2.5 pb-1 text-[11px] font-semibold tracking-wider text-sage uppercase">Books</span>
+                <span class="px-2.5 pb-1 text-[12px] font-semibold tracking-wider text-sage uppercase">Books</span>
                 <Link
                     v-for="item in books"
                     :key="item.label"
@@ -166,7 +166,7 @@ const showPendingBanner = computed(() => lot.value.status !== 'active' && !page.
                     :class="route().current('notifications*') ? 'bg-forest-700 font-semibold text-white' : 'text-mist hover:text-white'"
                 >
                     <Icon name="bell" :size="18" />Notifications
-                    <span v-if="unread?.notifications" class="ml-auto rounded-full bg-clay px-2 py-0.5 text-[11px] font-bold text-white">{{ unread.notifications }}</span>
+                    <span v-if="unread?.notifications" class="ml-auto rounded-full bg-clay px-2 py-0.5 text-[12px] font-bold text-white">{{ unread.notifications }}</span>
                 </Link>
                 <Link
                     :href="route('dealer.support.index', lot.slug)"
@@ -175,7 +175,7 @@ const showPendingBanner = computed(() => lot.value.status !== 'active' && !page.
                     :aria-current="route().current('dealer.support.*') ? 'page' : undefined"
                 >
                     <Icon name="lifebuoy" :size="18" />Help & support
-                    <span v-if="lot.support_badge" class="ml-auto rounded-full bg-clay px-2 py-0.5 text-[11px] font-bold text-white">{{ lot.support_badge }}</span>
+                    <span v-if="lot.support_badge" class="ml-auto rounded-full bg-clay px-2 py-0.5 text-[12px] font-bold text-white">{{ lot.support_badge }}</span>
                 </Link>
                 <Link :href="route('account.security')" class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[14px] text-mist no-underline hover:text-white">
                     <Icon name="key" :size="18" />Sign-in and security

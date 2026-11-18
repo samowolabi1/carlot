@@ -19,7 +19,7 @@ const links = [
                 v-for="l in links"
                 :key="l.key"
                 :href="route('legal.show', l.key)"
-                class="inline-flex min-h-11 items-center no-underline hover:underline"
+                class="inline-flex min-h-11 min-w-11 items-center justify-center no-underline hover:underline"
                 :class="tone === 'dark' ? 'text-mist/90 hover:text-white' : 'text-muted hover:text-ink'"
                 >{{ l.label }}</Link
             >

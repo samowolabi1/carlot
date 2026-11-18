@@ -19,7 +19,7 @@ defineProps<{
             >
                 <span class="h-1 rounded-full" :class="step.key === current ? 'bg-clay' : i <= reached ? 'bg-forest' : 'bg-[#DDD7CC]'" />
                 <span
-                    class="text-[11px] leading-tight"
+                    class="text-[12px] leading-tight"
                     :class="step.key === current ? 'font-semibold text-clay' : i <= reached ? 'font-semibold text-forest' : 'text-muted'"
                     >{{ step.label }}</span
                 >

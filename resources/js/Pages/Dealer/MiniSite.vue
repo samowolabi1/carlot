@@ -86,7 +86,7 @@ async function copy() {
                 <section class="card flex flex-col gap-3 p-5" :class="{ 'bg-ivory': !domain.allowed }" aria-labelledby="domain-heading">
                     <div class="flex items-center justify-between">
                         <h2 id="domain-heading" class="font-sans text-[15px] font-bold">Custom domain</h2>
-                        <span v-if="!domain.allowed" class="rounded-lg bg-forest px-2 py-0.5 text-[11px] font-semibold text-white">Enterprise</span>
+                        <span v-if="!domain.allowed" class="rounded-lg bg-forest px-2 py-0.5 text-[12px] font-semibold text-white">Enterprise</span>
                         <span v-else-if="domain.verified" class="rounded-lg bg-map px-2 py-0.5 text-[12px] font-semibold text-forest">Live</span>
                     </div>
                     <p v-if="!domain.allowed" class="text-[13px] text-muted">Use your own address, like primemotors.ng, instead of the CarYard link. Available on Enterprise.</p>
@@ -120,7 +120,7 @@ async function copy() {
                     <div class="flex gap-4">
                         <div class="flex h-[170px] w-[120px] shrink-0 flex-col items-center gap-2 rounded-lg border border-line bg-white p-2.5" aria-hidden="true">
                             <span class="h-5 w-full rounded" :style="{ background: site.brand_color }" />
-                            <span class="font-display text-[11px] font-bold">{{ lot.name }}</span>
+                            <span class="font-display text-[12px] font-bold">{{ lot.name }}</span>
                             <Icon name="qr" :size="64" :stroke-width="1.4" />
                             <span class="text-center text-[8px] leading-tight">Scan to see every car and book a test drive</span>
                         </div>

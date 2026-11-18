@@ -108,7 +108,7 @@ function onBlur() {
     >
         <p v-if="flat.length === 0" class="px-4 py-3 text-[14px] text-muted">No matches for "{{ query.trim() }}". Press Enter to search all cars.</p>
         <div v-for="group in groups" :key="group.key" class="py-1">
-            <p class="px-4 pt-1 pb-1 text-[11px] font-semibold tracking-wide text-muted uppercase">{{ group.title }}</p>
+            <p class="px-4 pt-1 pb-1 text-[12px] font-semibold tracking-wide text-muted uppercase">{{ group.title }}</p>
             <a
                 v-for="item in group.items"
                 :id="`${id}-opt-${indexOf(item)}`"

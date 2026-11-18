@@ -169,9 +169,9 @@ function editHref(row: Row) {
                                 <span v-if="row.status === 'draft' && row.photos === 0">Needs photos</span>
                                 <span v-else-if="row.vin_tail">VIN ···{{ row.vin_tail }}</span>
                                 <span v-else>{{ row.photos }} {{ row.photos === 1 ? 'photo' : 'photos' }}</span>
-                                <span v-if="row.new_arrival" class="rounded-lg bg-blush px-1.5 py-0.5 text-[11px] font-semibold whitespace-nowrap text-clay-dark">New arrival</span>
-                                <span v-if="row.spotlight_until" class="rounded-lg bg-forest px-1.5 py-0.5 text-[11px] font-semibold whitespace-nowrap text-white">Spotlight to {{ row.spotlight_until }}</span>
-                                <span v-if="row.inspected" class="rounded-lg bg-map px-1.5 py-0.5 text-[11px] font-semibold whitespace-nowrap text-forest">Inspected</span>
+                                <span v-if="row.new_arrival" class="rounded-lg bg-blush px-1.5 py-0.5 text-[12px] font-semibold whitespace-nowrap text-clay-dark">New arrival</span>
+                                <span v-if="row.spotlight_until" class="rounded-lg bg-forest px-1.5 py-0.5 text-[12px] font-semibold whitespace-nowrap text-white">Spotlight to {{ row.spotlight_until }}</span>
+                                <span v-if="row.inspected" class="rounded-lg bg-map px-1.5 py-0.5 text-[12px] font-semibold whitespace-nowrap text-forest">Inspected</span>
                                 <span v-if="row.held" class="basis-full font-semibold text-danger">{{ row.held }}</span>
                             </span>
                         </span>

@@ -131,7 +131,7 @@ const statusTone: Record<string, string> = { success: 'text-success', refunded: 
                 <div v-for="plan in plans" :key="plan.code" class="card flex flex-col gap-1.5 p-4 text-[13px]" :class="plan.current ? 'border-2 border-forest' : ''">
                     <span class="flex items-center gap-2 font-display text-[18px] font-bold">
                         {{ plan.name }}
-                        <span v-if="plan.current" class="rounded-lg bg-forest px-2 py-0.5 font-sans text-[11px] font-semibold text-white">Current</span>
+                        <span v-if="plan.current" class="rounded-lg bg-forest px-2 py-0.5 font-sans text-[12px] font-semibold text-white">Current</span>
                     </span>
                     <span class="text-[14px] font-semibold text-muted">{{ plan.price }}</span>
                     <span>{{ plan.limits }}</span>

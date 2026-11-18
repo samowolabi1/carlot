@@ -76,19 +76,19 @@ const tabs: { key: string; label: string; icon: IconName; href?: string }[] = [
                 <Link
                     v-if="tab.href"
                     :href="tab.href"
-                    class="flex flex-col items-center justify-center gap-1 text-[11px] no-underline"
+                    class="flex flex-col items-center justify-center gap-1 text-[12px] no-underline"
                     :class="active === tab.key ? 'font-semibold text-clay' : 'text-muted'"
                     :aria-current="active === tab.key ? 'page' : undefined"
                 >
                     <Icon :name="tab.icon" :size="22" :stroke-width="active === tab.key ? 2 : 1.8" />{{ tab.label }}
                 </Link>
-                <span v-else class="flex flex-col items-center justify-center gap-1 text-[11px] text-muted/50" aria-disabled="true" title="Coming soon">
+                <span v-else class="flex flex-col items-center justify-center gap-1 text-[12px] text-muted/50" aria-disabled="true" title="Coming soon">
                     <Icon :name="tab.icon" :size="22" />{{ tab.label }}
                 </span>
             </template>
             <Link
                 :href="user ? route('account') : route('login')"
-                class="flex flex-col items-center justify-center gap-1 text-[11px] no-underline"
+                class="flex flex-col items-center justify-center gap-1 text-[12px] no-underline"
                 :class="active === 'account' ? 'font-semibold text-clay' : 'text-muted'"
                 :aria-current="active === 'account' ? 'page' : undefined"
             >

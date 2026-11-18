@@ -24,9 +24,9 @@ function submit() {
                 rights.
             </p>
             <ul class="flex flex-col gap-1 text-[15px]">
-                <li><Link :href="route('legal.show', 'terms')" target="_blank">Terms of Use</Link></li>
-                <li><Link :href="route('legal.show', 'privacy')" target="_blank">Privacy Policy</Link></li>
-                <li><Link :href="route('legal.show', 'security')" target="_blank">Security and safety</Link></li>
+                <li><Link :href="route('legal.show', 'terms')" target="_blank" class="inline-flex min-h-11 items-center">Terms of Use</Link></li>
+                <li><Link :href="route('legal.show', 'privacy')" target="_blank" class="inline-flex min-h-11 items-center">Privacy Policy</Link></li>
+                <li><Link :href="route('legal.show', 'security')" target="_blank" class="inline-flex min-h-11 items-center">Security and safety</Link></li>
             </ul>
             <p v-if="impersonating" class="rounded-xl bg-cream px-3 py-2.5 text-[14px] text-clay-dark" role="status">
                 You're viewing this account as CarYard support. Only the account holder can accept the terms.

@@ -221,12 +221,12 @@ const canMove = (a: Item) => (a.status === 'pending' || a.status === 'confirmed'
                 <div class="grid min-w-[700px]" :style="{ gridTemplateColumns: `56px repeat(${shownDays.length}, minmax(0, 1fr))` }">
                     <div />
                     <div v-for="d in shownDays" :key="d.date" class="border-b border-l border-divider py-2 text-center" :class="d.today ? 'bg-cream' : ''">
-                        <div class="text-[11px] font-semibold text-muted">{{ d.weekday }}</div>
+                        <div class="text-[12px] font-semibold text-muted">{{ d.weekday }}</div>
                         <div class="text-[17px] font-bold" :class="d.today ? 'text-clay' : ''">{{ d.day }}</div>
                     </div>
 
                     <div class="relative" :style="{ height: `${hours.length * HOUR_PX}px` }">
-                        <div v-for="(h, i) in hours" :key="h" class="absolute right-2 text-[11px] text-muted" :style="{ top: `${i * HOUR_PX - 6}px` }">{{ String(h).padStart(2, '0') }}:00</div>
+                        <div v-for="(h, i) in hours" :key="h" class="absolute right-2 text-[12px] text-muted" :style="{ top: `${i * HOUR_PX - 6}px` }">{{ String(h).padStart(2, '0') }}:00</div>
                     </div>
                     <div
                         v-for="d in shownDays"
@@ -273,7 +273,7 @@ const canMove = (a: Item) => (a.status === 'pending' || a.status === 'confirmed'
                         :aria-pressed="mobileDay === d.date"
                         @click="mobileDay = d.date"
                     >
-                        <span class="text-[10px]">{{ d.weekday }}</span><span class="text-[16px] font-bold">{{ d.day }}</span>
+                        <span class="text-[11px]">{{ d.weekday }}</span><span class="text-[16px] font-bold">{{ d.day }}</span>
                     </button>
                 </div>
                 <p v-if="!byDay(mobileDay).length" class="card px-4 py-6 text-center text-[14px] text-muted">No visits this day.</p>

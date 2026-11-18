@@ -44,7 +44,7 @@ onMounted(scrollToEnd);
     <div ref="scroller" class="flex grow flex-col gap-2.5 overflow-y-auto px-4 py-4 *:shrink-0 md:px-6" aria-live="polite">
         <p v-if="messages.length === 0" class="m-auto max-w-xs text-center text-[14px] text-muted">{{ emptyText ?? 'No messages yet.' }}</p>
         <template v-for="(item, i) in items" :key="i">
-            <span v-if="item.type === 'day'" class="self-center text-[11px] text-muted">{{ item.day }}</span>
+            <span v-if="item.type === 'day'" class="self-center text-[12px] text-muted">{{ item.day }}</span>
             <template v-else>
                 <div v-if="item.message.side === 'system'" class="self-center rounded-xl bg-map px-3 py-2 text-center text-[13px] font-semibold text-forest">{{ item.message.body }}</div>
                 <template v-else>
@@ -64,7 +64,7 @@ onMounted(scrollToEnd);
                             <template v-else>{{ part.text }}</template>
                         </template>
                     </div>
-                    <span v-if="item.showMeta" class="flex items-center gap-2 text-[11px] text-muted" :class="item.message.side === me ? 'self-end' : 'self-start'">
+                    <span v-if="item.showMeta" class="flex items-center gap-2 text-[12px] text-muted" :class="item.message.side === me ? 'self-end' : 'self-start'">
                         <span><template v-if="item.message.sender">{{ item.message.sender }} · </template>{{ item.message.time }}</span>
                         <ReportButton v-if="item.message.side !== me" kind="message" :id="String(item.message.id)" label="Report" />
                     </span>

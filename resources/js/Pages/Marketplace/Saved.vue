@@ -121,10 +121,10 @@ const deleteSearch = (s: Search) => router.delete(route('saved-searches.destroy'
                         <CarGlyph v-else :width="56" />
                     </span>
                     <span class="flex min-w-0 grow flex-col justify-center gap-0.5">
-                        <span v-if="car.sold" class="self-start rounded-lg bg-divider px-2 py-0.5 text-[11px] font-semibold text-muted">Sold</span>
-                        <span v-else-if="car.unavailable" class="self-start rounded-lg bg-divider px-2 py-0.5 text-[11px] font-semibold text-muted">No longer listed</span>
-                        <span v-else-if="car.price_drop" class="self-start rounded-lg bg-[#DCEFE3] px-2 py-0.5 text-[11px] font-semibold text-[#166534]">Price dropped {{ car.price_drop }}</span>
-                        <span v-else-if="car.reserved" class="self-start rounded-lg bg-ink px-2 py-0.5 text-[11px] font-semibold text-white">Reserved</span>
+                        <span v-if="car.sold" class="self-start rounded-lg bg-divider px-2 py-0.5 text-[12px] font-semibold text-muted">Sold</span>
+                        <span v-else-if="car.unavailable" class="self-start rounded-lg bg-divider px-2 py-0.5 text-[12px] font-semibold text-muted">No longer listed</span>
+                        <span v-else-if="car.price_drop" class="self-start rounded-lg bg-[#DCEFE3] px-2 py-0.5 text-[12px] font-semibold text-[#166534]">Price dropped {{ car.price_drop }}</span>
+                        <span v-else-if="car.reserved" class="self-start rounded-lg bg-ink px-2 py-0.5 text-[12px] font-semibold text-white">Reserved</span>
                         <span class="truncate text-[15px] font-semibold">{{ car.title }}</span>
                         <span v-if="!car.sold" class="text-[15px] font-bold text-forest">
                             {{ car.price }} <s v-if="car.old_price" class="text-[12px] font-normal text-muted">{{ car.old_price }}</s>

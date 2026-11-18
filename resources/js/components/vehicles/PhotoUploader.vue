@@ -399,8 +399,8 @@ onBeforeUnmount(() => {
                         />
                     </button>
 
-                    <span v-if="i === 0 && item.status !== 'failed'" class="pointer-events-none absolute top-1.5 left-1.5 rounded-lg bg-forest px-2 py-0.5 text-[11px] font-semibold text-white">Cover</span>
-                    <span v-else class="pointer-events-none absolute top-1.5 left-1.5 flex h-6 min-w-6 items-center justify-center rounded-lg bg-ink/60 px-1.5 text-[11px] font-semibold text-white">{{ i + 1 }}</span>
+                    <span v-if="i === 0 && item.status !== 'failed'" class="pointer-events-none absolute top-1.5 left-1.5 rounded-lg bg-forest px-2 py-0.5 text-[12px] font-semibold text-white">Cover</span>
+                    <span v-else class="pointer-events-none absolute top-1.5 left-1.5 flex h-6 min-w-6 items-center justify-center rounded-lg bg-ink/60 px-1.5 text-[12px] font-semibold text-white">{{ i + 1 }}</span>
 
                     <!-- Upload / processing state -->
                     <div
@@ -479,7 +479,7 @@ onBeforeUnmount(() => {
                     <ol class="grid grid-cols-2 gap-x-3 gap-y-1 text-[13px] lg:grid-cols-1">
                         <li v-for="(shot, i) in SHOTS" :key="shot" class="flex items-center gap-2">
                             <span
-                                class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold"
+                                class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold"
                                 :class="i < readyCount ? 'bg-forest text-white' : 'bg-white text-muted ring-1 ring-line'"
                             >
                                 <Icon v-if="i < readyCount" name="check" :size="12" :stroke-width="3" />

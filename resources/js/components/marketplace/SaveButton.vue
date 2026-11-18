@@ -21,8 +21,7 @@ function toggle() {
     <button
         v-if="user"
         type="button"
-        class="flex items-center justify-center rounded-full bg-white shadow-sm"
-        :class="size === 'sm' ? 'h-10 w-10' : 'h-11 w-11'"
+        class="flex items-center justify-center rounded-full bg-white shadow-sm h-11 w-11"
         :aria-label="saved ? 'Remove from saved' : 'Save car'"
         :aria-pressed="saved"
         @click.prevent.stop="toggle"
@@ -35,8 +34,7 @@ function toggle() {
     <Link
         v-else
         :href="route('favourites.remember', ulid)"
-        class="flex items-center justify-center rounded-full bg-white shadow-sm"
-        :class="size === 'sm' ? 'h-10 w-10' : 'h-11 w-11'"
+        class="flex items-center justify-center rounded-full bg-white shadow-sm h-11 w-11"
         aria-label="Sign in to save this car"
         @click.stop
     >

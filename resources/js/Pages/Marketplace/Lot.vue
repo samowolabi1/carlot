@@ -140,9 +140,9 @@ function filter(query: Partial<Filters>) {
             <div class="mt-5 grid gap-6 pb-12 lg:grid-cols-[1fr_320px]">
                 <div class="flex min-w-0 flex-col gap-4">
                     <div role="tablist" aria-label="Seller sections" class="flex gap-5 border-b border-line">
-                        <button type="button" role="tab" :aria-selected="tab === 'stock'" class="h-10 border-b-2 text-[15px]" :class="tab === 'stock' ? 'border-clay font-semibold' : 'border-transparent text-muted'" @click="tab = 'stock'">Stock ({{ total }})</button>
-                        <button v-if="reviews.length" type="button" role="tab" :aria-selected="tab === 'reviews'" class="h-10 border-b-2 text-[15px]" :class="tab === 'reviews' ? 'border-clay font-semibold' : 'border-transparent text-muted'" @click="tab = 'reviews'">Reviews ({{ lot.reviews_count }})</button>
-                        <button type="button" role="tab" :aria-selected="tab === 'about'" class="h-10 border-b-2 text-[15px] lg:hidden" :class="tab === 'about' ? 'border-clay font-semibold' : 'border-transparent text-muted'" @click="tab = 'about'">About</button>
+                        <button type="button" role="tab" :aria-selected="tab === 'stock'" class="h-11 min-w-11 border-b-2 text-[15px]" :class="tab === 'stock' ? 'border-clay font-semibold' : 'border-transparent text-muted'" @click="tab = 'stock'">Stock ({{ total }})</button>
+                        <button v-if="reviews.length" type="button" role="tab" :aria-selected="tab === 'reviews'" class="h-11 min-w-11 border-b-2 text-[15px]" :class="tab === 'reviews' ? 'border-clay font-semibold' : 'border-transparent text-muted'" @click="tab = 'reviews'">Reviews ({{ lot.reviews_count }})</button>
+                        <button type="button" role="tab" :aria-selected="tab === 'about'" class="h-11 min-w-11 border-b-2 text-[15px] lg:hidden" :class="tab === 'about' ? 'border-clay font-semibold' : 'border-transparent text-muted'" @click="tab = 'about'">About</button>
                     </div>
 
                     <ul v-if="tab === 'reviews'" class="flex flex-col gap-3">

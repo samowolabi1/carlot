@@ -43,7 +43,7 @@ const isActive = (item: NavItem) => route().current(item.match ?? item.route);
                 <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-clay text-[13px] font-bold text-white">{{ lender.initials }}</span>
                 <span class="flex min-w-0 flex-col">
                     <span class="truncate text-[14px] font-semibold text-white">{{ lender.name }}</span>
-                    <span class="text-[11px]">Lender portal</span>
+                    <span class="text-[12px]">Lender portal</span>
                 </span>
             </div>
 
@@ -57,12 +57,12 @@ const isActive = (item: NavItem) => route().current(item.match ?? item.route);
                     :aria-current="isActive(item) ? 'page' : undefined"
                 >
                     <Icon :name="item.icon" :size="18" /><span class="truncate">{{ item.label }}</span>
-                    <span v-if="item.badge?.()" class="ml-auto shrink-0 rounded-full bg-clay px-2 py-0.5 text-[11px] font-bold text-white">{{ item.badge() }}</span>
+                    <span v-if="item.badge?.()" class="ml-auto shrink-0 rounded-full bg-clay px-2 py-0.5 text-[12px] font-bold text-white">{{ item.badge() }}</span>
                 </Link>
             </div>
 
             <div v-if="others.length" class="flex flex-col gap-0.5">
-                <span class="px-2.5 pb-1 text-[11px] font-semibold tracking-wider text-sage uppercase">Other lenders</span>
+                <span class="px-2.5 pb-1 text-[12px] font-semibold tracking-wider text-sage uppercase">Other lenders</span>
                 <Link
                     v-for="o in others"
                     :key="o.slug"
@@ -79,7 +79,7 @@ const isActive = (item: NavItem) => route().current(item.match ?? item.route);
                     class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[14px] text-mist no-underline hover:text-white"
                 >
                     <Icon name="bell" :size="18" />Notifications
-                    <span v-if="unread?.notifications" class="ml-auto rounded-full bg-clay px-2 py-0.5 text-[11px] font-bold text-white">{{ unread.notifications }}</span>
+                    <span v-if="unread?.notifications" class="ml-auto rounded-full bg-clay px-2 py-0.5 text-[12px] font-bold text-white">{{ unread.notifications }}</span>
                 </Link>
                 <Link :href="route('account.security')" class="flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[14px] text-mist no-underline hover:text-white">
                     <Icon name="key" :size="18" />Sign-in and security

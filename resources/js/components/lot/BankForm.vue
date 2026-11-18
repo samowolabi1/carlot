@@ -61,7 +61,7 @@ function makeDefault(account: BankAccount) {
                 <span class="flex min-w-0 grow flex-col">
                     <span class="flex flex-wrap items-center gap-2 text-[15px] font-semibold">
                         {{ a.bank_name }} · <span class="tabular-nums">{{ a.account_number }}</span>
-                        <span v-if="a.is_default" class="rounded-lg bg-forest px-2 py-0.5 text-[11px] font-semibold text-white">Shown first</span>
+                        <span v-if="a.is_default" class="rounded-lg bg-forest px-2 py-0.5 text-[12px] font-semibold text-white">Shown first</span>
                     </span>
                     <span class="text-[13px] text-muted">{{ a.account_name }}</span>
                 </span>

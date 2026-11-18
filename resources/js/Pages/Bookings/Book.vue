@@ -105,7 +105,7 @@ function submit() {
                         :class="i === dayIndex ? 'bg-forest text-white' : bookable(d) ? 'border border-line bg-white' : 'border border-dashed border-line-strong text-muted/60'"
                         @click="pickDay(i)"
                     >
-                        <span class="text-[11px]" :class="i === dayIndex ? 'text-mist' : 'text-muted'">{{ d.weekday }}</span>
+                        <span class="text-[12px]" :class="i === dayIndex ? 'text-mist' : 'text-muted'">{{ d.weekday }}</span>
                         <span class="text-[17px] font-semibold">{{ d.day }}</span>
                     </button>
                 </div>

@@ -182,7 +182,7 @@ const whatsapp = computed(() =>
                     </form>
                     <div v-for="(n, i) in notes" :key="i" class="flex flex-col gap-0.5 border-t border-divider pt-2">
                         <p class="text-[13px] whitespace-pre-line text-ink">{{ n.body }}</p>
-                        <span class="text-[11px] text-muted">{{ n.by }} · {{ n.at }}</span>
+                        <span class="text-[12px] text-muted">{{ n.by }} · {{ n.at }}</span>
                     </div>
                 </section>
             </aside>

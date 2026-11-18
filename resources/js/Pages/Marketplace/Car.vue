@@ -206,7 +206,7 @@ const shareText = computed(() => `${props.car.title}${props.car.price ? ` — ${
 
                     <dl class="grid grid-cols-3 gap-2 sm:grid-cols-4">
                         <div v-for="spec in car.specs" :key="spec.label" class="card rounded-xl p-2.5">
-                            <dt class="text-[11px] text-muted">{{ spec.label }}</dt>
+                            <dt class="text-[12px] text-muted">{{ spec.label }}</dt>
                             <dd class="text-[14px] font-semibold">{{ spec.value }}</dd>
                         </div>
                     </dl>

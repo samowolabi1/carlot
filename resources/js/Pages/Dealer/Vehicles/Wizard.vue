@@ -293,7 +293,7 @@ function nextStep() {
                         ['Engine', decoded.engine_cc ? `${((decoded.engine_cc as number) / 1000).toFixed(1)}L` : '—'],
                         ['Fuel', decoded.fuel ? String(decoded.fuel).replace(/^\w/, (c) => c.toUpperCase()) : '—'],
                     ]" :key="String(label)" class="flex flex-col gap-0.5">
-                        <dt class="text-[11px] text-muted">{{ label }}</dt>
+                        <dt class="text-[12px] text-muted">{{ label }}</dt>
                         <dd class="text-[15px] font-semibold">{{ value }}</dd>
                     </div>
                 </dl>

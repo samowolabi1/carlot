@@ -69,7 +69,7 @@ function toggleCompare(ulid: string) {
             <div v-else class="flex h-full items-center justify-center"><CarGlyph :width="variant === 'row' ? 56 : 96" /></div>
 
             <!-- See-through badges, like the photo button, so they don't hide the car; a soft text shadow keeps them readable on pale cars. -->
-            <span v-if="car.reserved" class="absolute top-3 left-3 rounded-xl bg-black/55 px-2.5 py-1 text-[12px] font-semibold text-white text-shadow-sm" :class="{ 'top-1.5 left-1.5 px-2 py-0.5 text-[11px]': variant === 'row' }">Reserved</span>
+            <span v-if="car.reserved" class="absolute top-3 left-3 rounded-xl bg-black/55 px-2.5 py-1 text-[12px] font-semibold text-white text-shadow-sm" :class="{ 'top-1.5 left-1.5 px-2 py-0.5 text-[12px]': variant === 'row' }">Reserved</span>
             <span v-else-if="car.sponsored && variant === 'tile'" class="absolute top-3 left-3 rounded-xl bg-forest/75 px-2.5 py-1 text-[12px] font-semibold text-white text-shadow-sm">Spotlight</span>
             <span v-else-if="car.new_arrival && variant === 'tile'" class="absolute top-3 left-3 rounded-xl bg-clay/80 px-2.5 py-1 text-[12px] font-semibold text-white text-shadow-sm">New arrival</span>
 
@@ -93,11 +93,11 @@ function toggleCompare(ulid: string) {
         </div>
 
         <div class="flex min-w-0 flex-col gap-1" :class="variant === 'row' ? 'justify-center py-0.5' : 'px-3.5 pt-3 pb-3.5'">
-            <h3 class="truncate font-sans font-semibold" :class="variant === 'row' ? 'text-[15px]' : 'text-[16px]'">{{ car.title }}</h3>
+            <h3 class="line-clamp-2 font-sans leading-snug font-semibold" :class="variant === 'row' ? 'text-[15px]' : 'text-[16px]'">{{ car.title }}</h3>
             <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span class="font-display font-bold text-forest" :class="variant === 'row' ? 'text-[16px]' : 'text-[20px]'">{{ car.price }}</span>
-                <span v-if="budget.within(car.price_value)" class="rounded-lg bg-[#E3F1E8] px-1.5 py-0.5 text-[11px] font-semibold text-success">Within budget</span>
-                <span v-if="car.inspected" class="flex items-center gap-0.5 rounded-lg bg-map px-1.5 py-0.5 text-[11px] font-semibold text-forest"><Icon name="clipboard" :size="12" :stroke-width="2" /> Inspected</span>
+                <span v-if="budget.within(car.price_value)" class="rounded-lg bg-[#E3F1E8] px-1.5 py-0.5 text-[12px] font-semibold text-success">Within budget</span>
+                <span v-if="car.inspected" class="flex items-center gap-0.5 rounded-lg bg-map px-1.5 py-0.5 text-[12px] font-semibold text-forest"><Icon name="clipboard" :size="12" :stroke-width="2" /> Inspected</span>
             </div>
             <div class="truncate text-[13px] text-muted">{{ car.specs }}</div>
             <div class="flex items-center gap-1 truncate text-[13px] text-muted">

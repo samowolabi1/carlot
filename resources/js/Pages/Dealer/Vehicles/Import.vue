@@ -39,7 +39,7 @@ onBeforeUnmount(() => clearInterval(timer));
         </div>
 
         <section v-if="!allowed" class="card flex max-w-2xl flex-col gap-2 p-5">
-            <span class="self-start rounded-lg bg-forest px-2 py-0.5 text-[11px] font-semibold text-white">Enterprise</span>
+            <span class="self-start rounded-lg bg-forest px-2 py-0.5 text-[12px] font-semibold text-white">Enterprise</span>
             <h2 class="font-sans text-[16px] font-bold">Bulk import comes with the Enterprise plan</h2>
             <p class="text-[14px] text-muted">Moving a big stock list over, or run several branches? Talk to us about Enterprise. You can still download the template to see the format.</p>
             <div class="flex flex-wrap gap-2">

@@ -15,7 +15,7 @@ const id = useId();
             <button type="button" class="flex min-h-12 w-full items-center justify-between gap-2 py-2 text-left text-[15px] font-semibold" :aria-expanded="isOpen" :aria-controls="id" @click="isOpen = !isOpen">
                 <span class="flex items-center gap-2">
                     {{ title }}
-                    <span v-if="selected" class="flex h-5 min-w-5 items-center justify-center rounded-full bg-forest px-1.5 text-[11px] font-semibold text-white" :aria-label="`${selected} chosen`">{{ selected }}</span>
+                    <span v-if="selected" class="flex h-5 min-w-5 items-center justify-center rounded-full bg-forest px-1.5 text-[12px] font-semibold text-white" :aria-label="`${selected} chosen`">{{ selected }}</span>
                 </span>
                 <Icon name="chevronDown" :size="18" :stroke-width="2" class="shrink-0 text-muted transition-transform" :class="{ 'rotate-180': isOpen }" />
             </button>

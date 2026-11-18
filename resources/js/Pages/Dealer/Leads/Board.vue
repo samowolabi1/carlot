@@ -111,10 +111,10 @@ const sourceTone: Record<string, string> = {
                 >
                     <span class="flex items-center justify-between gap-2">
                         <span class="truncate text-[14px] font-semibold">{{ lead.name }}</span>
-                        <span v-if="lead.unread" class="rounded-full bg-clay px-1.5 text-[11px] font-semibold text-white">{{ lead.unread }}</span>
+                        <span v-if="lead.unread" class="rounded-full bg-clay px-1.5 text-[12px] font-semibold text-white">{{ lead.unread }}</span>
                     </span>
                     <span v-if="lead.car" class="truncate text-[13px] text-muted">{{ lead.car }}</span>
-                    <span class="flex items-center justify-between gap-2 text-[11px] text-muted">
+                    <span class="flex items-center justify-between gap-2 text-[12px] text-muted">
                         <span class="rounded-lg px-2 py-0.5 font-semibold" :class="sourceTone[lead.source]">{{ lead.source_label }}</span>
                         <span :class="lead.follow_up_due ? 'font-semibold text-clay-dark' : ''">{{ lead.follow_up ?? lead.assignee ?? lead.age }}</span>
                     </span>

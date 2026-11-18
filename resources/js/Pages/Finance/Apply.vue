@@ -125,7 +125,7 @@ function submit() {
                         <span class="flex flex-wrap items-center gap-x-2">
                             <strong class="text-[15px]">{{ l.name }}</strong>
                             <span class="text-[12px] text-muted">{{ l.type }}</span>
-                            <span v-if="l.instant" class="rounded-md bg-sand px-1.5 text-[11px] font-semibold">Instant answer</span>
+                            <span v-if="l.instant" class="rounded-md bg-sand px-1.5 text-[12px] font-semibold">Instant answer</span>
                         </span>
                         <span class="text-[13px] text-[#4A4D53]">{{ l.product }}</span>
                         <span v-if="l.why" class="text-[13px] text-clay-dark">{{ l.why }}</span>

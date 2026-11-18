@@ -123,7 +123,7 @@ const chips = computed(() => [
                     <button v-if="!nearMe && arrivals.length" type="button" class="flex min-h-11 items-center gap-1 text-[14px] font-semibold text-forest" :disabled="locating" @click="showNearMe">
                         <Icon name="locate" :size="16" /> {{ locating ? 'Finding you…' : 'Near me' }}
                     </button>
-                    <Link :href="route('cars.index')" class="inline-flex min-h-11 items-center text-[14px] font-medium">See all<template v-if="carCount > 0"> {{ carCount.toLocaleString('en-NG') }}</template></Link>
+                    <Link :href="route('cars.index')" class="inline-flex min-h-11 items-center text-[14px] font-medium">{{ carCount > 0 ? `See all ${carCount.toLocaleString('en-NG')}` : 'See all' }}</Link>
                 </div>
             </div>
             <p v-if="error" class="text-[13px] text-danger" role="alert">{{ error }}</p>
@@ -145,7 +145,7 @@ const chips = computed(() => [
                     <h2 class="text-xl font-bold">What can I afford?</h2>
                     <p class="text-[15px] text-muted">
                         <template v-if="budget.maxPrice.value !== null">Your budget is up to {{ formatNaira(budget.maxPrice.value) }}. Cars within reach are tagged.</template>
-                        <template v-else>Tell us your income and deposit. We'll tag every car within reach and show the monthly cost.</template>
+                        <template v-else>Tell us your income and deposit. We'll tag every car within your reach.</template>
                     </p>
                 </div>
                 <Link :href="route('budget')" class="btn btn-outline mt-1 h-[46px] shrink-0 self-start md:self-center">{{ budget.maxPrice.value !== null ? 'Edit my budget' : 'Work out my budget' }}</Link>
