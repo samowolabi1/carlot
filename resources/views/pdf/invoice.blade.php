@@ -7,8 +7,6 @@
     @page { margin: 28px 32px; }
     body { font-family: 'DejaVu Sans', sans-serif; font-size: 11px; color: #1C1F1E; }
     .head { width: 100%; border-bottom: 2px solid #16302B; padding-bottom: 10px; margin-bottom: 16px; }
-    .brand { font-size: 20px; font-weight: bold; color: #16302B; }
-    .brand span { color: #C2410C; }
     .muted { color: #6B6F6C; }
     table.rows { width: 100%; border-collapse: collapse; margin-top: 12px; }
     table.rows td { padding: 7px 0; border-bottom: 1px solid #E6E2D9; }
@@ -21,7 +19,7 @@
 <body>
 <table class="head">
     <tr>
-        <td><span class="brand">Car<span>Yard</span></span><br><span class="muted">{{ config('app.url') }}</span></td>
+        <td><img src="{{ \App\Domain\Support\Brand::logoDataUri() }}" alt="CarYard" style="height: 30px;"><br><span class="muted">{{ config('app.url') }}</span></td>
         <td class="r"><strong style="font-size: 16px;">{{ $payment->status->value === 'refunded' ? 'Refunded invoice' : 'Invoice and receipt' }}</strong><br>{{ $payment->invoiceNumber() }}<br><span class="muted">{{ $paidAt }}</span></td>
     </tr>
 </table>

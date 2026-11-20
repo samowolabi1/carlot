@@ -78,6 +78,7 @@
 <div class="foot muted">
     Score: pass = 1 point, advisory = ½, fail = 0, over 40 checks. This report describes the car on the day it was inspected;
     check it again at your visit. Report {{ $inspection->ulid }} · {{ $url }}
+    <div style="margin-top: 6px;">Powered by <img src="{{ \App\Domain\Support\Brand::logoDataUri() }}" alt="CarYard" style="height: 14px; vertical-align: middle;"></div>
 </div>
 </body>
 </html>

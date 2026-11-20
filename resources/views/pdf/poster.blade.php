@@ -36,6 +36,6 @@
     <p class="site">{{ $site }}</p>
     @if ($whatsapp)<p class="wa">WhatsApp {{ $whatsapp }}</p>@endif
 </div>
-<div class="foot">Open your phone camera and point it at the code · Powered by CarYard</div>
+<div class="foot">Open your phone camera and point it at the code · Powered by <img src="{{ \App\Domain\Support\Brand::logoDataUri() }}" alt="CarYard" style="height: 18px; vertical-align: middle;"></div>
 </body>
 </html>

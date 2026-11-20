@@ -5,6 +5,7 @@ namespace App\Domain\Sharing\Support;
 use App\Domain\Inventory\Models\Vehicle;
 use App\Domain\Sharing\Actions\CreateShareLink;
 use App\Domain\Sharing\Enums\SharePlatform;
+use App\Domain\Support\Brand;
 use App\Domain\Support\PhoneNumber;
 use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Storage;
@@ -113,11 +114,18 @@ class ShareCard
             $image->drawRectangle(0, $photoHeight - $fade + $i, fn ($r) => $r->size($width, 1)->background("rgba(22, 48, 43, {$alpha})"));
         }
 
-        // CarYard wordmark, top right.
-        $wordmark = $this->measure('CarYard', 'bold', 38);
-        $image->drawRectangle($width - 36 - $wordmark - 48, 36, fn ($r) => $r->size($wordmark + 48, 64)->background('rgba(22, 48, 43, 0.85)'));
-        $this->text($image, 'Car', $width - 36 - $wordmark - 24, 68, 'bold', 38, '#FFFFFF', 'left', 'middle');
-        $this->text($image, 'Yard', $width - 36 - $wordmark - 24 + $this->measure('Car', 'bold', 38), 68, 'bold', 38, '#F28C4B', 'left', 'middle');
+        // The CarYard logo (brand kit, reverse version) on a forest pill, top right; the wordmark as text if the file is missing.
+        $logoFile = Brand::logoPath('reverse');
+        if (is_file($logoFile)) {
+            $logo = $manager->read($logoFile)->scale(height: 52);
+            $image->drawRectangle($width - 36 - $logo->width() - 48, 30, fn ($r) => $r->size($logo->width() + 48, 76)->background('rgba(22, 48, 43, 0.85)'));
+            $image->place($logo, 'top-left', $width - 36 - $logo->width() - 24, 42);
+        } else {
+            $wordmark = $this->measure('CarYard', 'bold', 38);
+            $image->drawRectangle($width - 36 - $wordmark - 48, 36, fn ($r) => $r->size($wordmark + 48, 64)->background('rgba(22, 48, 43, 0.85)'));
+            $this->text($image, 'Car', $width - 36 - $wordmark - 24, 68, 'bold', 38, '#FFFFFF', 'left', 'middle');
+            $this->text($image, 'Yard', $width - 36 - $wordmark - 24 + $this->measure('Car', 'bold', 38), 68, 'bold', 38, '#F28C4B', 'left', 'middle');
+        }
 
         $pad = 64;
         $qrSize = $story ? 300 : 230;

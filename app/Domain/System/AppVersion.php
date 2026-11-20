@@ -131,7 +131,7 @@ final class AppVersion
             .'<meta http-equiv="refresh" content="30"><title>CarYard is updating</title><style>'
             .'body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#16302B;color:#fff;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:24px}'
             .'h1{font-size:30px;margin:0 0 8px}h1 span{color:#F28C4B}p{opacity:.85;margin:0}</style></head><body><div>'
-            .'<h1>Car<span>Yard</span> is updating</h1><p>We\'re adding improvements. Please try again in a minute.</p></div></body></html>';
+            .'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="56" height="56" style="display:block;margin:0 auto 16px" role="img" aria-label="CarYard"><circle cx="32" cy="32" r="29" fill="#FFFFFF"/><path d="M45.4 21.5A17 17 0 1 0 45.4 42.5" fill="none" stroke="#16302B" stroke-width="5.6" stroke-linecap="round"/><path d="M32 32L43 22.5" stroke="#F28C4B" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="4.2" fill="#F28C4B"/></svg><h1>Car<span>Yard</span> is updating</h1><p>We\'re adding improvements. Please try again in a minute.</p></div></body></html>';
     }
 
     /** Send the updating page (503) and stop. Used by public/index.php before Laravel starts. */

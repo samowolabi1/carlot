@@ -9,7 +9,7 @@
  * - Nothing that changes data (POST, PUT, ...) and no JSON is ever cached.
  * - Push notifications (Web Push): shows them, and a tap opens (or focuses) the page they're about.
  */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL = `lotlink-shell-${VERSION}`;
 const ASSETS = `lotlink-assets-${VERSION}`;
 const PAGES = `lotlink-pages-${VERSION}`;

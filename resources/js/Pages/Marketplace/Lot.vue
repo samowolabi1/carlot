@@ -69,7 +69,7 @@ function filter(query: Partial<Filters>) {
         <div v-if="preview" class="bg-cream px-5 py-3 text-center text-[14px] text-clay-dark" role="status">Preview: your seller page goes public once CarYard approves your business.</div>
 
         <div class="flex items-center justify-between border-b border-line bg-white px-5 py-2.5 text-[12px] text-muted">
-            <span class="flex items-center gap-1.5">Powered by <Link :href="route('home')" class="inline-flex min-h-11 items-center no-underline"><Logo size="sm" /></Link></span>
+            <span class="flex items-center gap-1.5">Powered by <Link :href="route('home')" class="inline-flex min-h-11 items-center no-underline"><Logo size="xs" /></Link></span>
             <Link :href="route('cars.index')" class="inline-flex min-h-11 items-center text-[13px] font-semibold">Browse all sellers</Link>
         </div>
 

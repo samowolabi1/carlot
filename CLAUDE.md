@@ -385,7 +385,9 @@ Paystack, WhatsApp Cloud API and others follow the same pattern. Tests bind fake
 
 ## Design
 
-Follow the MVP Screens canvas. Tokens are in `resources/css/app.css` (`@theme`): ivory `#F6F4EF`
+The logo is the brand kit's dial mark + wordmark: `components/Logo.vue` draws it inline (`inverse` on forest, `mono`, `mark` alone);
+files are in `public/brand/svg` and `public/brand/png` (app icons in `public/icons`, `favicon.ico`); emails, PDFs and share cards use
+`Support\Brand` (PNG URL / data URI). Never type the wordmark as text. Follow the MVP Screens canvas. Tokens are in `resources/css/app.css` (`@theme`): ivory `#F6F4EF`
 background, forest `#16302B`, clay `#C2410C` primary actions, DM Sans body text, Bricolage Grotesque
 headings. Customer screens are phone-first (390 px) with a bottom tab bar; seller screens use the
 forest sidebar. Use real `<button>`/`<a>`/`<label>` elements, 44 px touch targets and no emoji

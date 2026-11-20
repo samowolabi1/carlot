@@ -36,6 +36,11 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('CarYard Admin')
+            // The brand kit's logo (public/brand); the reverse version in dark mode.
+            ->brandLogo(fn () => asset('brand/svg/caryard-logo-horizontal.svg'))
+            ->darkModeBrandLogo(fn () => asset('brand/svg/caryard-logo-horizontal-reverse.svg'))
+            ->brandLogoHeight('2rem')
+            ->favicon(fn () => asset('brand/svg/favicon.svg'))
             ->defaultAvatarProvider(InitialsAvatar::class)
             ->colors([
                 'primary' => Color::hex('#C2410C'),
