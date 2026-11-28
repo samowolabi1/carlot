@@ -104,7 +104,7 @@ function onBlur() {
         :id="`${id}-list`"
         role="listbox"
         aria-label="Suggestions"
-        class="absolute top-full right-0 left-0 z-40 mt-1.5 max-h-[70vh] overflow-y-auto rounded-2xl border border-line bg-white py-2 text-left shadow-lg"
+        class="absolute top-full right-0 left-0 z-50 mt-1.5 max-h-[70vh] overflow-y-auto rounded-2xl border border-line bg-white py-2 text-left shadow-lg"
     >
         <p v-if="flat.length === 0" class="px-4 py-3 text-[14px] text-muted">No matches for "{{ query.trim() }}". Press Enter to search all cars.</p>
         <div v-for="group in groups" :key="group.key" class="py-1">
@@ -125,7 +125,7 @@ function onBlur() {
                 <img v-if="item.image" :src="item.image" alt="" class="h-10 w-14 shrink-0 rounded-md object-cover" loading="lazy" />
                 <Icon v-else-if="group.key !== 'cars'" :name="group.key === 'places' ? 'pin' : group.key === 'lots' ? 'grid' : 'search'" :size="16" class="shrink-0 text-muted" />
                 <span class="flex min-w-0 grow flex-col">
-                    <span class="truncate font-medium">{{ item.label }}</span>
+                    <span class="line-clamp-2 font-medium">{{ item.label }}</span>
                     <span v-if="item.detail" class="truncate text-[13px] text-muted">{{ item.detail }}</span>
                 </span>
                 <span v-if="item.count" class="shrink-0 text-[13px] text-muted">{{ item.count }} {{ item.count === 1 ? 'car' : 'cars' }}</span>

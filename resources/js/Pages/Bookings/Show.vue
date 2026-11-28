@@ -165,9 +165,9 @@ function cancel() {
                     <span>Reason <span class="font-normal text-muted">(optional, shared with the seller)</span></span>
                     <input v-field="{ kind: 'text', max: 200 }" v-model="cancelForm.reason" class="field" placeholder="e.g. Something came up" />
                 </label>
-                <div class="flex gap-2">
-                    <button type="button" class="btn btn-outline h-11 text-[14px]" @click="cancelling = false">Keep booking</button>
-                    <button type="submit" class="btn btn-primary h-11 grow text-[14px]" :disabled="cancelForm.processing">Cancel booking</button>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-outline h-11 grow px-4 text-[14px] whitespace-nowrap" @click="cancelling = false">Keep booking</button>
+                    <button type="submit" class="btn btn-primary h-11 grow px-4 text-[14px] whitespace-nowrap" :disabled="cancelForm.processing">Cancel booking</button>
                 </div>
             </form>
 

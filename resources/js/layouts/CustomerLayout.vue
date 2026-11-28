@@ -53,7 +53,7 @@ const tabs: { key: string; label: string; icon: IconName; href?: string }[] = [
                             <span v-if="unread?.notifications" class="absolute top-2 right-2 h-2.5 w-2.5 rounded-full bg-clay" />
                         </Link>
                         <DashboardMenu />
-                        <Link :href="route('logout')" method="post" as="button" aria-label="Sign out" class="flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-line bg-white text-[14px] font-medium whitespace-nowrap xl:px-4">
+                        <Link :href="route('logout')" method="post" as="button" aria-label="Sign out" class="hidden h-11 min-w-11 shrink-0 items-center sm:flex justify-center gap-2 rounded-full border border-line bg-white text-[14px] font-medium whitespace-nowrap xl:px-4">
                             <Icon name="logout" :size="18" />
                             <span class="hidden xl:inline">Sign out</span>
                         </Link>

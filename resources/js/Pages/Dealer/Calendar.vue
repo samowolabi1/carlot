@@ -409,7 +409,7 @@ const canMove = (a: Item) => (a.status === 'pending' || a.status === 'confirmed'
                 </section>
 
                 <section v-if="selected.status === 'pending' || selected.status === 'confirmed'" class="border-t border-divider pt-4">
-                    <button v-if="!cancelling" type="button" class="text-[14px] font-semibold text-clay" @click="cancelling = true">Cancel this booking</button>
+                    <button v-if="!cancelling" type="button" class="inline-flex min-h-11 items-center self-start text-[14px] font-semibold text-clay" @click="cancelling = true">Cancel this booking</button>
                     <form v-else class="flex flex-col gap-2" @submit.prevent="cancel">
                         <label class="field-label">
                             Reason for the buyer

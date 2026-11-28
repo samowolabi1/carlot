@@ -140,7 +140,7 @@ function submit() {
             <fieldset class="flex flex-col gap-1.5">
                 <legend class="mb-1.5 text-[13px] font-semibold">Interest</legend>
                 <div class="grid grid-cols-3 gap-1.5">
-                    <label v-for="o in options.interests" :key="o.value" class="flex h-11 cursor-pointer items-center justify-center rounded-xl border border-line-strong text-[14px] has-[:checked]:border-forest has-[:checked]:bg-forest has-[:checked]:font-semibold has-[:checked]:text-white">
+                    <label v-for="o in options.interests" :key="o.value" class="flex h-11 cursor-pointer items-center justify-center rounded-xl border border-line-strong px-1 text-center text-[13px] leading-tight min-[360px]:text-[14px] has-[:checked]:border-forest has-[:checked]:bg-forest has-[:checked]:font-semibold has-[:checked]:text-white">
                         <input v-model="form.interest" type="radio" name="interest" :value="o.value" class="sr-only" />{{ o.label }}
                     </label>
                 </div>

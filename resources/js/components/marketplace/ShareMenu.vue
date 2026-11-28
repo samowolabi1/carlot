@@ -157,7 +157,7 @@ const item = 'flex h-11 w-full items-center gap-2.5 rounded-xl px-3 text-left te
         >
             <Icon name="share" :size="compact || tile ? 20 : 18" /><span v-if="!compact">{{ label }}</span>
         </button>
-        <div v-if="open" class="absolute right-0 z-40 mt-2 flex w-64 flex-col rounded-2xl border border-line bg-white p-1.5 text-[14px] shadow-xl" role="menu">
+        <div v-if="open" class="absolute right-0 z-50 mt-2 flex w-64 flex-col rounded-2xl border border-line bg-white p-1.5 text-[14px] shadow-xl" role="menu">
             <button type="button" :class="item" role="menuitem" @click="go('whatsapp', (u) => `https://wa.me/?text=${encodeURIComponent(message(u))}`)"><Icon name="whatsapp" :size="18" /> WhatsApp</button>
             <button type="button" :class="item" role="menuitem" @click="go('facebook', (u) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(u)}`)"><Icon name="share" :size="18" /> Facebook</button>
             <button type="button" :class="item" role="menuitem" @click="go('x', (u) => `https://twitter.com/intent/tweet?text=${encodeURIComponent(message(u))}`)"><Icon name="share" :size="18" /> X (Twitter)</button>
