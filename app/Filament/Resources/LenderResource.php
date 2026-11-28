@@ -120,7 +120,7 @@ class LenderResource extends Resource
                         LenderStatus::Active => 'success',
                         LenderStatus::Suspended, LenderStatus::Rejected => 'danger',
                     }),
-                Tables\Columns\TextColumn::make('rate_bp')->label('Product')->formatStateUsing(fn (Lender $l) => $l->productLine())->wrap(),
+                Tables\Columns\TextColumn::make('rate_bp')->label('Product')->formatStateUsing(fn (Lender $l) => $l->productLine())->wrap()->extraAttributes(['style' => 'min-width: 14rem']),
                 Tables\Columns\TextColumn::make('integration')->formatStateUsing(fn (LenderIntegration $state) => match ($state) {
                     LenderIntegration::Portal => 'Portal', LenderIntegration::Api => 'API', LenderIntegration::Demo => 'Demo',
                 })->toggleable(),
