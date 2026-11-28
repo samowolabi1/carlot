@@ -252,17 +252,17 @@ const shareText = computed(() => `${props.car.title}${props.car.price ? ` — ${
                     </button>
                     <Link v-if="compare.ids.value.length > 1" :href="compare.href.value" class="self-start text-[14px] font-semibold">Compare {{ compare.ids.value.length }} cars</Link>
 
-                    <p v-if="deals?.reserved_until" class="card flex items-center gap-2.5 px-4 py-3 text-[14px]">
+                    <p v-if="deals?.reserved_until" class="card flex items-center gap-2.5 px-4 py-1.5 text-[14px]">
                         <Icon name="shield" :size="20" class="shrink-0 text-forest" /> Reserved for you until {{ deals.reserved_until }}.
-                        <Link :href="route('bookings.index')" class="ml-auto shrink-0 font-semibold">Details</Link>
+                        <Link :href="route('bookings.index')" class="ml-auto inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center font-semibold">Details</Link>
                     </p>
-                    <p v-else-if="deals?.reservation_request" class="card flex items-center gap-2.5 border-2 border-clay px-4 py-3 text-[14px]">
+                    <p v-else-if="deals?.reservation_request" class="card flex items-center gap-2.5 border-2 border-clay px-4 py-1.5 text-[14px]">
                         <Icon name="card" :size="20" class="shrink-0 text-clay" /> You asked to reserve this car. Pay the seller's deposit to hold it.
-                        <Link :href="deals.reservation_request" class="ml-auto shrink-0 font-semibold">Payment details</Link>
+                        <Link :href="deals.reservation_request" class="ml-auto inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center font-semibold">Payment details</Link>
                     </p>
-                    <p v-else-if="deals?.my_offer" class="card flex items-center gap-2.5 px-4 py-3 text-[14px]" :class="{ 'border-2 border-clay': deals.my_offer.status === 'countered' }">
+                    <p v-else-if="deals?.my_offer" class="card flex items-center gap-2.5 px-4 py-1.5 text-[14px]" :class="{ 'border-2 border-clay': deals.my_offer.status === 'countered' }">
                         <Icon name="tag" :size="20" class="shrink-0 text-clay" /> {{ deals.my_offer.text }}
-                        <Link :href="`${route('bookings.index')}#offers`" class="ml-auto shrink-0 font-semibold">{{ deals.my_offer.status === 'countered' ? 'Answer' : 'View' }}</Link>
+                        <Link :href="`${route('bookings.index')}#offers`" class="ml-auto inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center font-semibold">{{ deals.my_offer.status === 'countered' ? 'Answer' : 'View' }}</Link>
                     </p>
 
                     <!-- Design 06: Reserve with deposit · Trade in my car (and the seller's phone, on phones). -->
