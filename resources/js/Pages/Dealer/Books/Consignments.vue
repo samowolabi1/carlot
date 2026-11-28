@@ -31,7 +31,7 @@ const go = (tab: string) => router.get(route('dealer.books.consignments.index', 
         <section class="card overflow-hidden" aria-labelledby="consignments-heading">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-divider px-4 py-3">
                 <h2 id="consignments-heading" class="font-sans text-[16px] font-bold">Owed to owners: {{ owedToOwners }}</h2>
-                <div role="tablist" aria-label="Consignments" class="flex gap-1 rounded-xl bg-[#EAE6DE] p-1">
+                <div role="tablist" aria-label="Consignments" class="flex gap-1 rounded-xl bg-[#EAE6DE] p-1 max-w-full scroll-row">
                     <button
                         v-for="t in [
                             { value: 'active', label: `On sale (${counts.active})` },
@@ -42,7 +42,7 @@ const go = (tab: string) => router.get(route('dealer.books.consignments.index', 
                         type="button"
                         role="tab"
                         :aria-selected="tab === t.value"
-                        class="h-9 rounded-[9px] px-3.5 text-[13px] tap"
+                        class="h-9 shrink-0 rounded-[9px] px-3.5 text-[13px] whitespace-nowrap tap"
                         :class="tab === t.value ? 'bg-white font-semibold text-ink' : 'font-medium text-muted'"
                         @click="go(t.value)"
                     >

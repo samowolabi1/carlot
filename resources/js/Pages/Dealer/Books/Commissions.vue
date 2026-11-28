@@ -78,14 +78,14 @@ const isPercent = computed(() => rule.type === 'percent_sale' || rule.type === '
             <section class="card overflow-hidden" aria-labelledby="commissions-heading">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-divider px-4 py-3">
                     <h2 id="commissions-heading" class="font-sans text-[16px] font-bold">To pay: {{ totalDue }}</h2>
-                    <div role="tablist" aria-label="Commissions" class="flex gap-1 rounded-xl bg-[#EAE6DE] p-1">
+                    <div role="tablist" aria-label="Commissions" class="flex gap-1 rounded-xl bg-[#EAE6DE] p-1 max-w-full scroll-row">
                         <button
                             v-for="t in tabs"
                             :key="t.value"
                             type="button"
                             role="tab"
                             :aria-selected="tab === t.value"
-                            class="h-9 rounded-[9px] px-3.5 text-[13px] tap"
+                            class="h-9 shrink-0 rounded-[9px] px-3.5 text-[13px] whitespace-nowrap tap"
                             :class="tab === t.value ? 'bg-white font-semibold text-ink' : 'font-medium text-muted'"
                             @click="go(t.value)"
                         >

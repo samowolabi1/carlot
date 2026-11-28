@@ -85,7 +85,7 @@ function submit() {
         </Link>
         <h1 class="text-[30px] font-bold">New order</h1>
 
-        <form class="grid max-w-3xl gap-5" @submit.prevent="submit">
+        <form class="grid max-w-3xl grid-cols-[minmax(0,1fr)] gap-5" @submit.prevent="submit">
             <section class="card flex flex-col gap-3 p-5">
                 <h2 class="font-sans text-[16px] font-bold">Car</h2>
                 <label class="field-label">
@@ -106,11 +106,11 @@ function submit() {
             </section>
 
             <section class="card flex flex-col gap-3 p-5">
-                <div class="flex items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center justify-between gap-3">
                     <h2 class="font-sans text-[16px] font-bold">Customer</h2>
                     <div class="flex rounded-xl bg-ivory p-1 text-[14px]" role="group" aria-label="Customer">
-                        <button type="button" class="h-9 rounded-lg px-3 tap" :class="mode === 'existing' ? 'bg-white font-semibold shadow-sm' : ''" :aria-pressed="mode === 'existing'" @click="mode = 'existing'">From your book</button>
-                        <button type="button" class="h-9 rounded-lg px-3 tap" :class="mode === 'new' ? 'bg-white font-semibold shadow-sm' : ''" :aria-pressed="mode === 'new'" @click="mode = 'new'">New</button>
+                        <button type="button" class="h-9 rounded-lg px-3 whitespace-nowrap tap" :class="mode === 'existing' ? 'bg-white font-semibold shadow-sm' : ''" :aria-pressed="mode === 'existing'" @click="mode = 'existing'">From your book</button>
+                        <button type="button" class="h-9 rounded-lg px-3 whitespace-nowrap tap" :class="mode === 'new' ? 'bg-white font-semibold shadow-sm' : ''" :aria-pressed="mode === 'new'" @click="mode = 'new'">New</button>
                     </div>
                 </div>
 

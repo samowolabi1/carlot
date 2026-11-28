@@ -238,9 +238,12 @@ async function copyLink() {
         <ol v-if="order.status !== 'cancelled'" class="grid grid-cols-5 gap-1.5" aria-label="Order progress">
             <li v-for="s in steps" :key="s.value" class="flex flex-col gap-1.5">
                 <span class="h-1.5 rounded-full" :class="s.done ? 'bg-forest' : 'bg-sand'" />
-                <span class="text-[12px]" :class="s.done ? 'font-semibold text-forest' : 'text-muted'">{{ s.label }}</span>
+                <span class="hidden text-[12px] min-[360px]:block" :class="s.done ? 'font-semibold text-forest' : 'text-muted'">{{ s.label }}</span>
             </li>
         </ol>
+        <p v-if="order.status !== 'cancelled'" class="-mt-2 text-[13px] font-semibold text-forest min-[360px]:hidden">
+            Step {{ steps.filter((s) => s.done).length }} of {{ steps.length }}: {{ steps.filter((s) => s.done).at(-1)?.label ?? steps[0]?.label }}
+        </p>
         <p v-else class="rounded-xl bg-sand px-4 py-3 text-[14px]">Cancelled: {{ order.cancelled_reason }}</p>
 
         <div class="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_400px]">

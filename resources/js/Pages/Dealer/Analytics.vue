@@ -54,6 +54,21 @@ const maxShare = computed(() => Math.max(1, ...(props.data?.shares ?? []).map((s
 const maxViews = computed(() => Math.max(1, ...(props.data?.trend ?? []).map((d) => d.views)));
 const hovered = ref<number | null>(null);
 const hoverDay = computed(() => (hovered.value !== null ? props.data?.trend[hovered.value] : null));
+
+// The whole chart is one touch area: slide a finger or the mouse across it (bars are too thin to tap on a phone),
+// or use the arrow keys when it has focus.
+function scrub(e: PointerEvent) {
+    const days = props.data?.trend.length ?? 0;
+    if (!days) return;
+    const box = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    hovered.value = Math.min(days - 1, Math.max(0, Math.floor(((e.clientX - box.left) / box.width) * days)));
+}
+
+function stepDay(by: number) {
+    const days = props.data?.trend.length ?? 0;
+    if (!days) return;
+    hovered.value = Math.min(days - 1, Math.max(0, (hovered.value ?? (by > 0 ? -1 : days)) + by));
+}
 const totalTrendViews = computed(() => (props.data?.trend ?? []).reduce((a, d) => a + d.views, 0));
 
 const flag: Record<Car['flag'], { label: string; tone: string }> = {
@@ -143,24 +158,25 @@ const flag: Record<Car['flag'], { label: string; tone: string }> = {
                         <template v-else>{{ n(totalTrendViews) }} views in total</template>
                     </span>
                 </div>
-                <div class="flex h-32 items-end gap-[2px]" role="list" :aria-label="`Views per day, ${data.range}`">
-                    <button
-                        v-for="(d, i) in data.trend"
-                        :key="d.date"
-                        type="button"
-                        role="listitem"
-                        class="group flex h-full min-w-0 flex-1 items-end focus:outline-none"
-                        :aria-label="`${d.label}: ${d.views} views, ${d.leads} leads`"
-                        @mouseenter="hovered = i"
-                        @mouseleave="hovered = null"
-                        @focus="hovered = i"
-                        @blur="hovered = null"
-                    >
+                <div
+                    class="flex h-32 cursor-crosshair touch-pan-y items-end gap-[2px] rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-clay"
+                    role="list"
+                    tabindex="0"
+                    :aria-label="`Views per day, ${data.range}. Use the arrow keys to read each day.`"
+                    @pointermove="scrub"
+                    @pointerdown="scrub"
+                    @pointerleave="hovered = null"
+                    @keydown.right.prevent="stepDay(1)"
+                    @keydown.left.prevent="stepDay(-1)"
+                    @blur="hovered = null"
+                >
+                    <span v-for="(d, i) in data.trend" :key="d.date" role="listitem" class="flex h-full min-w-0 flex-1 items-end" :aria-label="`${d.label}: ${d.views} views, ${d.leads} leads`">
                         <span
-                            class="w-full rounded-t-[4px] bg-forest transition-colors group-hover:bg-clay group-focus-visible:bg-clay"
-                            :style="{ height: d.views ? `${Math.max(3, (d.views / maxViews) * 100)}%` : '2px', opacity: d.views ? 1 : 0.25 }"
+                            class="w-full rounded-t-[4px] transition-colors"
+                            :class="hovered === i ? 'bg-clay' : 'bg-forest'"
+                            :style="{ height: d.views ? `${Math.max(3, (d.views / maxViews) * 100)}%` : '2px', opacity: d.views || hovered === i ? 1 : 0.25 }"
                         />
-                    </button>
+                    </span>
                 </div>
                 <div class="mt-1.5 flex justify-between text-[12px] text-muted"><span>{{ data.trend[0]?.label }}</span><span>{{ data.trend[data.trend.length - 1]?.label }}</span></div>
             </section>

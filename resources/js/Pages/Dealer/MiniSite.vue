@@ -64,7 +64,7 @@ async function copy() {
                         <a :href="whatsapp" target="_blank" rel="noopener" class="btn h-11 border-[#25D366] bg-[#25D366] text-[#0B3D1F] no-underline hover:text-[#0B3D1F]">
                             <Icon name="whatsapp" :size="18" /> Share to WhatsApp
                         </a>
-                        <button type="button" class="btn btn-outline h-11" @click="copy">Copy for your Instagram bio</button>
+                        <button type="button" class="btn btn-outline h-11" @click="copy">Copy for Instagram bio</button>
                     </div>
                 </section>
 
@@ -117,7 +117,7 @@ async function copy() {
             <div class="flex flex-col gap-4">
                 <section class="card flex flex-col gap-3 p-5" aria-labelledby="poster-heading">
                     <h2 id="poster-heading" class="font-sans text-[15px] font-bold">Seller poster</h2>
-                    <div class="flex gap-4">
+                    <div class="flex flex-col gap-4 min-[420px]:flex-row">
                         <div class="flex h-[170px] w-[120px] shrink-0 flex-col items-center gap-2 rounded-lg border border-line bg-white p-2.5" aria-hidden="true">
                             <span class="h-5 w-full rounded" :style="{ background: site.brand_color }" />
                             <span class="font-display text-[12px] font-bold">{{ lot.name }}</span>

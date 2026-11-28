@@ -493,7 +493,7 @@ function nextStep() {
             </label>
 
             <div class="card flex gap-3.5 p-3.5">
-                <div class="h-[92px] w-[120px] shrink-0 overflow-hidden rounded-xl bg-sand">
+                <div class="h-[92px] w-[96px] shrink-0 overflow-hidden rounded-xl bg-sand min-[360px]:w-[120px]">
                     <img v-if="cover" :src="cover.urls['400'] ?? cover.thumb_url ?? ''" alt="" class="h-full w-full object-cover" />
                 </div>
                 <div class="flex min-w-0 flex-col gap-1">

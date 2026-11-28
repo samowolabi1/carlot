@@ -155,8 +155,8 @@ function markRefunded(r: DealerReservation) {
     }
 }
 
-const btn = 'inline-flex h-10 items-center justify-center rounded-[10px] border border-line-strong bg-white px-3.5 text-[13px] font-semibold text-ink';
-const btnDark = 'inline-flex h-10 items-center justify-center rounded-[10px] bg-forest px-3.5 text-[13px] font-semibold text-white';
+const btn = 'inline-flex h-11 items-center justify-center rounded-[10px] border border-line-strong bg-white px-3.5 text-[13px] font-semibold text-ink';
+const btnDark = 'inline-flex h-11 items-center justify-center rounded-[10px] bg-forest px-3.5 text-[13px] font-semibold text-white';
 </script>
 
 <template>
@@ -172,7 +172,7 @@ const btnDark = 'inline-flex h-10 items-center justify-center rounded-[10px] bg-
 
         <p v-if="actionError" role="alert" class="rounded-xl bg-[#FDECEC] px-4 py-3 text-[14px] text-danger">{{ actionError }}</p>
 
-        <div role="tablist" aria-label="Deals" class="flex gap-1 self-start rounded-xl bg-[#EAE6DE] p-1">
+        <div role="tablist" aria-label="Deals" class="flex gap-1 self-start rounded-xl bg-[#EAE6DE] p-1 max-w-full scroll-row">
             <button
                 v-for="t in [
                     { key: 'offers', label: 'Offers', n: counts.offers },
@@ -183,7 +183,7 @@ const btnDark = 'inline-flex h-10 items-center justify-center rounded-[10px] bg-
                 type="button"
                 role="tab"
                 :aria-selected="active === t.key"
-                class="h-9 rounded-[9px] px-3.5 text-[13px] tap"
+                class="h-9 shrink-0 rounded-[9px] px-3.5 text-[13px] whitespace-nowrap tap"
                 :class="active === t.key ? 'bg-white font-semibold text-ink' : 'font-medium text-muted'"
                 @click="select(t.key)"
             >
