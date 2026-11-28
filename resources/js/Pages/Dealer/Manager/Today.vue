@@ -103,10 +103,10 @@ function task(t: TaskRow, action: 'done' | 'tomorrow') {
                                 </div>
                             </div>
                             <div class="flex flex-wrap gap-2">
-                                <a v-if="t.customer" :href="`tel:${t.customer.phone}`" class="btn btn-outline h-10 px-3 text-[13px]"><Icon name="phone" :size="16" /> Call</a>
-                                <a v-if="t.customer" :href="`https://wa.me/${t.customer.whatsapp}`" target="_blank" rel="noopener" class="btn btn-outline h-10 px-3 text-[13px]"><Icon name="whatsapp" :size="16" /> WhatsApp</a>
-                                <button type="button" class="btn btn-dark h-10 px-3 text-[13px]" @click="task(t, 'done')"><Icon name="check" :size="16" /> Done</button>
-                                <button type="button" class="h-10 px-2 text-[13px] font-semibold text-muted hover:text-ink" @click="task(t, 'tomorrow')">Tomorrow</button>
+                                <a v-if="t.customer" :href="`tel:${t.customer.phone}`" class="btn btn-outline h-11 px-3 text-[13px]"><Icon name="phone" :size="16" /> Call</a>
+                                <a v-if="t.customer" :href="`https://wa.me/${t.customer.whatsapp}`" target="_blank" rel="noopener" class="btn btn-outline h-11 px-3 text-[13px]"><Icon name="whatsapp" :size="16" /> WhatsApp</a>
+                                <button type="button" class="btn btn-dark h-11 px-3 text-[13px]" @click="task(t, 'done')"><Icon name="check" :size="16" /> Done</button>
+                                <button type="button" class="h-11 px-2 text-[13px] font-semibold text-muted hover:text-ink" @click="task(t, 'tomorrow')">Tomorrow</button>
                             </div>
                         </li>
                     </ul>

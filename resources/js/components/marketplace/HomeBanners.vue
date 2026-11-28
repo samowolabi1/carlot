@@ -101,7 +101,7 @@ function touchEnd(e: TouchEvent) {
                     v-for="(ad, i) in banners"
                     :key="ad.ulid"
                     type="button"
-                    class="flex h-8 w-6 items-center justify-center"
+                    class="flex h-11 w-7 items-center justify-center"
                     :aria-label="`Show banner ${i + 1}`"
                     :aria-current="i === index"
                     @click="go(i)"

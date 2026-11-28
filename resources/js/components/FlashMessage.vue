@@ -29,7 +29,7 @@ watch(
             :class="visible.kind === 'error' ? 'bg-clay-dark' : 'bg-forest'"
         >
             <span class="grow">{{ visible.text }}</span>
-            <button type="button" class="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-white/10" aria-label="Dismiss" @click="visible = null">
+            <button type="button" class="-m-1.5 flex h-11 w-11 items-center justify-center rounded-lg hover:bg-white/10" aria-label="Dismiss" @click="visible = null">
                 <Icon name="close" :size="16" />
             </button>
         </div>

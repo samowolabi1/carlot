@@ -77,7 +77,7 @@ const deleteSearch = (s: Search) => router.delete(route('saved-searches.destroy'
                         <div class="flex flex-wrap items-center gap-2 text-[13px]">
                             <label class="flex items-center gap-2">
                                 <span class="whitespace-nowrap text-muted">Alert by</span>
-                                <select :value="s.channel" class="field h-10 w-auto py-0 text-[14px]" @change="setChannel(s, ($event.target as HTMLSelectElement).value)">
+                                <select :value="s.channel" class="field h-11 w-auto py-0 text-[14px]" @change="setChannel(s, ($event.target as HTMLSelectElement).value)">
                                     <option v-for="c in channels" :key="c.value" :value="c.value" :disabled="c.value === 'mail' && !hasEmail">{{ c.label }}{{ c.value === 'mail' && !hasEmail ? ' (add an email in Account)' : '' }}</option>
                                 </select>
                             </label>

@@ -77,7 +77,7 @@ const tone: Record<string, string> = {
 
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="flex min-w-0 flex-col gap-1.5">
-                <h1 class="text-[26px] leading-tight font-bold">{{ ticket.subject }}</h1>
+                <h1 class="text-[28px] leading-tight font-bold">{{ ticket.subject }}</h1>
                 <div class="flex flex-wrap items-center gap-2 text-[13px] text-muted">
                     <span class="rounded-lg px-2 py-0.5 font-semibold" :class="tone[ticket.status]">{{ ticket.status_label }}</span>
                     <span v-if="ticket.priority === 'urgent' || ticket.priority === 'high'" class="rounded-lg bg-[#FDECEC] px-2 py-0.5 font-semibold text-danger">{{ ticket.priority_label }}</span>
@@ -128,7 +128,7 @@ const tone: Record<string, string> = {
                 <button type="button" class="btn btn-outline h-11" @click="file?.click()"><Icon name="paperclip" :size="18" /> {{ form.attachment ? 'Change file' : 'Attach' }}</button>
                 <span v-if="form.attachment" class="flex items-center gap-1 text-[13px]">
                     {{ form.attachment.name }}
-                    <button type="button" class="flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:text-danger" aria-label="Remove the file" @click="form.attachment = null"><Icon name="close" :size="16" /></button>
+                    <button type="button" class="flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:text-danger" aria-label="Remove the file" @click="form.attachment = null"><Icon name="close" :size="16" /></button>
                 </span>
             </div>
             <span class="text-[12px] text-muted">Screenshots, photos or PDFs up to {{ maxMb }} MB.</span>

@@ -70,7 +70,7 @@ function submit() {
                             v-for="tag in tags"
                             :key="tag.value"
                             type="button"
-                            class="h-10 rounded-full border px-3.5 text-[14px] font-medium"
+                            class="h-11 rounded-full border px-3.5 text-[14px] font-medium"
                             :class="form.tags.includes(tag.value) ? 'border-forest bg-forest text-white' : 'border-line bg-white text-ink'"
                             :aria-pressed="form.tags.includes(tag.value)"
                             @click="toggle(tag.value)"

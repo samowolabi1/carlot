@@ -139,7 +139,7 @@ const tone: Record<string, string> = {
                             <button type="button" class="btn btn-outline h-11" @click="file?.click()"><Icon name="paperclip" :size="18" /> {{ form.attachment ? 'Change file' : 'Attach a screenshot or PDF' }}</button>
                             <span v-if="form.attachment" class="flex items-center gap-2 text-[13px]">
                                 {{ form.attachment.name }}
-                                <button type="button" class="flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:text-danger" aria-label="Remove the file" @click="form.attachment = null">
+                                <button type="button" class="flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:text-danger" aria-label="Remove the file" @click="form.attachment = null">
                                     <Icon name="close" :size="16" />
                                 </button>
                             </span>

@@ -71,7 +71,7 @@ const everywhere = computed({
                 <input v-model="everywhere" type="checkbox" class="h-5 w-5 accent-forest" /> Every state (buyers anywhere in Nigeria)
             </label>
             <div v-if="!everywhere" class="grid max-h-56 grid-cols-2 gap-x-3 overflow-y-auto rounded-xl border border-line p-3 sm:grid-cols-3">
-                <label v-for="r in regions" :key="r.value" class="flex min-h-9 cursor-pointer items-center gap-2 text-[14px]">
+                <label v-for="r in regions" :key="r.value" class="flex min-h-11 cursor-pointer items-center gap-2 text-[14px]">
                     <input v-model="form.states" type="checkbox" :value="r.value" class="h-4 w-4 accent-forest" /> {{ r.label }}
                 </label>
             </div>

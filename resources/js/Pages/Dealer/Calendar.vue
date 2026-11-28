@@ -299,9 +299,9 @@ const canMove = (a: Item) => (a.status === 'pending' || a.status === 'confirmed'
                         </button>
                         <span class="text-[13px] text-muted">{{ a.type_label }}<template v-if="a.car"> · {{ a.car }}</template><template v-if="a.staff"> · with {{ a.staff.name?.split(' ')[0] }}</template></span>
                         <div v-if="a.status === 'confirmed' || a.status === 'pending'" class="flex gap-2">
-                            <button v-if="!a.checked_in" type="button" class="h-8 rounded-lg bg-forest px-2.5 text-[12px] font-semibold text-white" @click="act(a, 'check_in')">Check in</button>
-                            <button v-if="!a.checked_in && a.past" type="button" class="h-8 rounded-lg border border-line px-2.5 text-[12px] font-semibold" @click="act(a, 'no_show')">No-show</button>
-                            <button v-if="a.checked_in" type="button" class="h-8 rounded-lg border border-line px-2.5 text-[12px] font-semibold" @click="act(a, 'complete')">Complete</button>
+                            <button v-if="!a.checked_in" type="button" class="h-11 rounded-lg bg-forest px-2.5 text-[12px] font-semibold text-white" @click="act(a, 'check_in')">Check in</button>
+                            <button v-if="!a.checked_in && a.past" type="button" class="h-11 rounded-lg border border-line px-2.5 text-[12px] font-semibold" @click="act(a, 'no_show')">No-show</button>
+                            <button v-if="a.checked_in" type="button" class="h-11 rounded-lg border border-line px-2.5 text-[12px] font-semibold" @click="act(a, 'complete')">Complete</button>
                         </div>
                     </div>
                 </section>
@@ -312,8 +312,8 @@ const canMove = (a: Item) => (a.status === 'pending' || a.status === 'confirmed'
                         <span class="text-[14px]"><strong>{{ a.when }}</strong> · {{ a.customer }}</span>
                         <span class="text-[13px] text-muted">{{ a.type_label }}<template v-if="a.car"> · {{ a.car }}</template></span>
                         <div class="flex gap-2">
-                            <button type="button" class="h-8 rounded-lg bg-forest px-2.5 text-[12px] font-semibold text-white" @click="act(a, 'confirm')">Confirm</button>
-                            <button type="button" class="h-8 rounded-lg border border-line bg-white px-2.5 text-[12px] font-semibold" @click="open(a)">Suggest time</button>
+                            <button type="button" class="h-11 rounded-lg bg-forest px-2.5 text-[12px] font-semibold text-white" @click="act(a, 'confirm')">Confirm</button>
+                            <button type="button" class="h-11 rounded-lg border border-line bg-white px-2.5 text-[12px] font-semibold" @click="open(a)">Suggest time</button>
                         </div>
                     </div>
                 </section>
@@ -358,14 +358,14 @@ const canMove = (a: Item) => (a.status === 'pending' || a.status === 'confirmed'
                     <form v-if="selected.location.can_share" class="flex items-center gap-2" @submit.prevent="shareLocation">
                         <label class="text-[13px]">
                             <span class="sr-only">For how long</span>
-                            <select v-model.number="shareMinutes" class="field h-10 w-auto text-[13px]">
+                            <select v-model.number="shareMinutes" class="field h-11 w-auto text-[13px]">
                                 <option :value="15">15 min</option>
                                 <option :value="30">30 min</option>
                                 <option :value="60">1 hour</option>
                                 <option :value="120">2 hours</option>
                             </select>
                         </label>
-                        <button type="submit" class="btn btn-outline h-10 text-[13px]"><Icon name="navigate" :size="16" /> Share my location</button>
+                        <button type="submit" class="btn btn-outline h-11 text-[13px]"><Icon name="navigate" :size="16" /> Share my location</button>
                     </form>
                 </div>
 
@@ -396,7 +396,7 @@ const canMove = (a: Item) => (a.status === 'pending' || a.status === 'confirmed'
                                 v-for="s in moveDay?.slots ?? []"
                                 :key="s.starts_at"
                                 type="button"
-                                class="h-10 rounded-lg text-[13px]"
+                                class="h-11 rounded-lg text-[13px]"
                                 :class="s.available ? 'border border-line bg-white font-medium hover:border-forest' : 'border border-dashed border-line-strong text-muted/60 line-through'"
                                 :disabled="!s.available"
                                 @click="reschedule(selected, moveDate, s.time, s.starts_at)"

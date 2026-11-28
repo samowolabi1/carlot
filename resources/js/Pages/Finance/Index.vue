@@ -26,7 +26,7 @@ defineProps<{
     <Head title="Car loan applications" />
     <CustomerLayout active="account">
         <div class="mx-auto flex max-w-xl flex-col gap-4 px-5 pt-6 pb-28 md:pb-16">
-            <h1 class="text-[26px] font-bold">Car loan applications</h1>
+            <h1 class="text-[28px] font-bold">Car loan applications</h1>
             <p v-if="!applications.length" class="card px-5 py-8 text-center text-[15px] text-muted">
                 Nothing yet. On any car, tap <strong>Apply for a car loan</strong> to pick a lender and apply.
             </p>

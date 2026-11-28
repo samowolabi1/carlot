@@ -62,7 +62,7 @@ defineProps<{
                 </div>
                 <div class="flex flex-col gap-1 p-4">
                     <p v-if="order.customer" class="text-[14px] text-muted">Hi {{ order.customer }}, here is your order.</p>
-                    <h1 class="text-[24px] leading-tight font-bold">{{ order.car }}</h1>
+                    <h1 class="text-[26px] leading-tight font-bold">{{ order.car }}</h1>
                     <p class="text-[15px] font-semibold" :class="order.cancelled ? 'text-muted' : 'text-forest'">{{ order.status_label }}<template v-if="order.delivered"> on {{ order.delivered }}</template></p>
                 </div>
             </section>

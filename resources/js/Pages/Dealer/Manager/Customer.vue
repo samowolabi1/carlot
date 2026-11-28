@@ -145,7 +145,7 @@ function save() {
                         <fieldset>
                             <legend class="mb-1.5 text-[13px] font-semibold">Tags</legend>
                             <div class="flex flex-wrap gap-1.5">
-                                <label v-for="t in options.tags" :key="t.value" class="flex h-10 cursor-pointer items-center rounded-full border border-line-strong px-3 text-[13px] has-[:checked]:border-forest has-[:checked]:bg-forest has-[:checked]:text-white">
+                                <label v-for="t in options.tags" :key="t.value" class="flex h-11 cursor-pointer items-center rounded-full border border-line-strong px-3 text-[13px] has-[:checked]:border-forest has-[:checked]:bg-forest has-[:checked]:text-white">
                                     <input v-model="form.tags" type="checkbox" :value="t.value" class="sr-only" />{{ t.label }}
                                 </label>
                             </div>

@@ -118,7 +118,7 @@ const perks = [
             </section>
 
             <form v-else class="card flex flex-col gap-5 p-5" aria-labelledby="apply-title" @submit.prevent="submit">
-                <h2 id="apply-title" class="font-sans text-[19px] font-bold">Apply to become a lender</h2>
+                <h2 id="apply-title" class="font-sans text-[20px] font-bold">Apply to become a lender</h2>
 
                 <div class="grid gap-4 sm:grid-cols-2">
                     <label class="field-label sm:col-span-2">

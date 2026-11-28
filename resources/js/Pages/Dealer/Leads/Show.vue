@@ -178,7 +178,7 @@ const whatsapp = computed(() =>
                     <h2 id="notes-heading" class="font-sans text-[15px] font-bold">Notes</h2>
                     <form class="flex flex-col gap-2" @submit.prevent="note.post(route('dealer.leads.notes.store', [lot.slug, lead.ulid]), { preserveScroll: true, onSuccess: () => note.reset() })">
                         <label><span class="sr-only">Note</span><textarea v-field="{ kind: 'text', max: 2000 }" v-model="note.body" class="field h-20 py-2.5" placeholder="Only your team sees notes" /></label>
-                        <button type="submit" class="btn btn-outline h-10 self-start px-3 text-[13px]" :disabled="note.processing || !note.body">Add note</button>
+                        <button type="submit" class="btn btn-outline h-11 self-start px-3 text-[13px]" :disabled="note.processing || !note.body">Add note</button>
                     </form>
                     <div v-for="(n, i) in notes" :key="i" class="flex flex-col gap-0.5 border-t border-divider pt-2">
                         <p class="text-[13px] whitespace-pre-line text-ink">{{ n.body }}</p>

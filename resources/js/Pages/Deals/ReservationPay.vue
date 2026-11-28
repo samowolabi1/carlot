@@ -44,7 +44,7 @@ function sent() {
                 <Icon name="chevronLeft" :size="18" /> My bookings
             </Link>
             <div>
-                <h1 class="text-[24px] leading-tight font-bold">Reserve the {{ reservation.car }}</h1>
+                <h1 class="text-[26px] leading-tight font-bold">Reserve the {{ reservation.car }}</h1>
                 <p class="text-[14px] text-muted">{{ reservation.deposit }} deposit to {{ reservation.lot }} · counts towards {{ reservation.price }}</p>
             </div>
 

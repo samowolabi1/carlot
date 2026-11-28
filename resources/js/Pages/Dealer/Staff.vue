@@ -85,7 +85,7 @@ const roles: { role: LotRole; can: string }[] = [
                                 <select
                                     v-if="canManage && member.role !== 'owner'"
                                     :value="member.role"
-                                    class="field h-10 w-32"
+                                    class="field h-11 w-32"
                                     :aria-label="`Role for ${member.name}`"
                                     @change="changeRole(member.ulid, ($event.target as HTMLSelectElement).value)"
                                 >

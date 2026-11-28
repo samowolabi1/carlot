@@ -417,12 +417,12 @@ async function copyLink() {
                             <div v-if="order.open || d.status !== 'handed_over'" class="flex flex-wrap gap-1.5">
                                 <button v-if="d.status === 'pending'" type="button" class="h-9 rounded-lg border border-line-strong px-2.5 text-[13px] font-semibold tap" @click="setDocument(d, 'received')">Received</button>
                                 <button v-if="d.status === 'received'" type="button" class="h-9 rounded-lg border border-line-strong px-2.5 text-[13px] font-semibold tap" @click="setDocument(d, 'handed_over')">Handed over</button>
-                                <button v-if="d.status !== 'pending'" type="button" class="h-9 px-1.5 text-[13px] text-muted" @click="setDocument(d, 'pending')">Undo</button>
-                                <label class="inline-flex h-9 cursor-pointer items-center rounded-lg border border-dashed border-line-strong px-2.5 text-[13px] font-semibold">
+                                <button v-if="d.status !== 'pending'" type="button" class="h-11 min-w-11 px-1.5 text-[13px] text-muted" @click="setDocument(d, 'pending')">Undo</button>
+                                <label class="inline-flex h-11 cursor-pointer items-center rounded-lg border border-dashed border-line-strong px-2.5 text-[13px] font-semibold">
                                     {{ d.file_url ? 'Replace scan' : 'Add scan' }}
                                     <input type="file" accept="image/*,application/pdf" class="sr-only" @change="uploadDocument(d, $event)" />
                                 </label>
-                                <button v-if="d.removable" type="button" class="h-9 px-1.5 text-[13px] text-muted hover:text-danger" @click="removeDocument(d)">Remove</button>
+                                <button v-if="d.removable" type="button" class="h-11 min-w-11 px-1.5 text-[13px] text-muted hover:text-danger" @click="removeDocument(d)">Remove</button>
                             </div>
                         </li>
                     </ul>

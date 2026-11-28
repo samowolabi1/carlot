@@ -439,7 +439,7 @@ function nextStep() {
                     <label
                         v-for="feature in group.items"
                         :key="feature.id"
-                        class="flex h-10 cursor-pointer items-center rounded-full border border-line bg-white px-3.5 text-[14px] has-[:checked]:border-forest has-[:checked]:bg-forest has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-forest/30"
+                        class="flex h-11 cursor-pointer items-center rounded-full border border-line bg-white px-3.5 text-[14px] has-[:checked]:border-forest has-[:checked]:bg-forest has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-forest/30"
                     >
                         <input v-model="details.feature_ids" type="checkbox" :value="feature.id" class="sr-only" />
                         {{ feature.name }}

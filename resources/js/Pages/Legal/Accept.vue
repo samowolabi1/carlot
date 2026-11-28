@@ -17,7 +17,7 @@ function submit() {
     <div class="flex min-h-dvh items-center justify-center bg-ivory px-5 py-10">
         <form class="card flex w-full max-w-md flex-col gap-4 p-6" @submit.prevent="submit">
             <Logo />
-            <h1 class="text-[24px] leading-tight font-bold">{{ updated ? "We've updated our terms" : 'Before you continue' }}</h1>
+            <h1 class="text-[26px] leading-tight font-bold">{{ updated ? "We've updated our terms" : 'Before you continue' }}</h1>
             <p class="text-[15px] text-[#4A4D53]">
                 {{ updated ? `Our Terms of Use and Privacy Policy changed on ${effective}.` : 'Please read and accept our Terms of Use and Privacy Policy.' }}
                 They explain what CarYard does and doesn't do (we don't sell cars or lend money), how we use and protect your data under the Nigeria Data Protection Act 2023, and your

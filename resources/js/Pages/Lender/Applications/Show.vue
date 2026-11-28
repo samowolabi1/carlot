@@ -110,7 +110,7 @@ function assign() {
 
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-                <h1 class="text-[26px] leading-tight font-bold">{{ a.buyer }}</h1>
+                <h1 class="text-[28px] leading-tight font-bold">{{ a.buyer }}</h1>
                 <p class="text-[14px] text-muted">{{ a.amount }} over {{ a.months }} months · sent {{ a.date }}<template v-if="a.reference"> · your ref {{ a.reference }}</template></p>
             </div>
             <StatusChip :tone="a.tone" :label="a.status_label" />

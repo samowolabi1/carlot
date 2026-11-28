@@ -125,7 +125,7 @@ function submit() {
                         <ul v-if="form.photos[item.key]?.length" class="flex flex-wrap gap-2">
                             <li v-for="(file, i) in form.photos[item.key]" :key="file.name + i" class="flex items-center gap-1 rounded-lg bg-sand py-1 pr-1 pl-2 text-[12px]">
                                 <span class="max-w-[140px] truncate">{{ file.name }}</span>
-                                <button type="button" class="flex h-8 w-8 items-center justify-center rounded-md hover:bg-white" :aria-label="`Remove ${file.name}`" @click="removePhoto(item.key, i)">
+                                <button type="button" class="tap flex h-8 w-8 items-center justify-center rounded-md hover:bg-white" :aria-label="`Remove ${file.name}`" @click="removePhoto(item.key, i)">
                                     <Icon name="close" :size="14" />
                                 </button>
                             </li>

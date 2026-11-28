@@ -117,7 +117,7 @@ function submit() {
                 <template v-if="mode === 'existing'">
                     <div v-if="chosen" class="flex items-center justify-between gap-3 rounded-xl bg-ivory px-3 py-2.5">
                         <span><strong>{{ chosen.name }}</strong> <span class="text-muted">{{ chosen.phone_display }}</span></span>
-                        <button type="button" class="h-10 px-2 text-[14px] font-semibold text-forest" @click="form.customer = ''">Change</button>
+                        <button type="button" class="h-11 px-2 text-[14px] font-semibold text-forest" @click="form.customer = ''">Change</button>
                     </div>
                     <template v-else>
                         <label class="relative">
