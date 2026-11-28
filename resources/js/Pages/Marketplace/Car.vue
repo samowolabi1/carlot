@@ -204,7 +204,7 @@ const shareText = computed(() => `${props.car.title}${props.car.price ? ` — ${
                         <Link v-if="!sold && finance && !withinBudget" :href="route('budget')" class="tap self-start text-[13px] font-semibold">What can I afford?</Link>
                     </div>
 
-                    <dl class="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                    <dl class="grid grid-cols-2 gap-2 min-[360px]:grid-cols-3 sm:grid-cols-4">
                         <div v-for="spec in car.specs" :key="spec.label" class="card rounded-xl p-2.5">
                             <dt class="text-[12px] text-muted">{{ spec.label }}</dt>
                             <dd class="text-[14px] font-semibold">{{ spec.value }}</dd>
@@ -316,14 +316,14 @@ const shareText = computed(() => `${props.car.title}${props.car.price ? ` — ${
         </div>
 
         <!-- Phone action bar -->
-        <div v-if="!sold && !preview" class="fixed inset-x-0 bottom-[76px] z-30 flex gap-2.5 border-t border-line bg-white px-5 pt-3 pb-3 md:hidden">
+        <div v-if="!sold && !preview" class="fixed inset-x-0 bottom-[76px] z-30 flex gap-2 border-t border-line bg-white px-4 pt-3 pb-3 min-[360px]:gap-2.5 min-[360px]:px-5 md:hidden">
             <template v-if="!(canDeal && deals?.offers)">
                 <a v-if="lot.phone" :href="`tel:${lot.phone}`" class="btn btn-outline h-[52px] w-[52px] shrink-0 rounded-[14px] px-0" aria-label="Call the seller" @click="intent('call')"><Icon name="phone" :size="20" /></a>
                 <a v-if="whatsappHref" :href="whatsappHref" target="_blank" rel="noopener" class="btn btn-outline h-[52px] w-[52px] shrink-0 rounded-[14px] px-0" aria-label="WhatsApp the seller" @click="intent('whatsapp')"><Icon name="whatsapp" :size="20" /></a>
             </template>
-            <button v-if="!ownLot" type="button" class="btn btn-outline h-[52px] shrink-0 rounded-[14px] px-3" :disabled="starting" @click="message"><Icon name="chat" :size="18" /> Chat</button>
+            <button v-if="!ownLot" type="button" class="btn btn-outline h-[52px] min-w-[52px] shrink-0 rounded-[14px] px-3" aria-label="Chat with the seller" :disabled="starting" @click="message"><Icon name="chat" :size="18" /><span class="hidden min-[360px]:inline">Chat</span></button>
             <Link v-if="canDeal && deals?.offers" :href="offerHref" class="btn btn-outline h-[52px] shrink-0 rounded-[14px] px-3.5">Offer</Link>
-            <Link :href="bookHref" class="btn btn-primary h-[52px] grow rounded-[14px] px-3 whitespace-nowrap">Book viewing</Link>
+            <Link :href="bookHref" class="btn btn-primary h-[52px] min-w-0 grow rounded-[14px] px-3 whitespace-nowrap">Book viewing</Link>
         </div>
     </CustomerLayout>
 </template>
