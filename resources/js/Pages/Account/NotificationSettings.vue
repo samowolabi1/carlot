@@ -89,6 +89,7 @@ const status = computed(
 
             <p class="text-[14px] text-muted">Everything also shows in your notifications here. Choose where else you hear about it. Sign-in codes and receipts always reach you.</p>
             <form class="card overflow-hidden" @submit.prevent="form.put(route('notifications.update'), { preserveScroll: true })">
+                <div class="overflow-x-auto">
                 <table class="w-full text-[14px]">
                     <thead class="text-left text-[12px] text-muted">
                         <tr>
@@ -113,6 +114,7 @@ const status = computed(
                         </tr>
                     </tbody>
                 </table>
+                </div>
                 <div class="flex items-center gap-3 border-t border-divider p-4">
                     <button type="submit" class="btn btn-dark h-11 text-[14px]" :disabled="form.processing">Save</button>
                     <span v-if="!hasEmail" class="text-[13px] text-muted">Add an email to your account to get emails.</span>

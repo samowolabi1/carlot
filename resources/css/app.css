@@ -42,6 +42,14 @@
 @layer base {
     body {
         @apply bg-ivory font-sans text-ink antialiased;
+        /* Long emails, links and references break instead of pushing past the screen on small phones. */
+        overflow-wrap: break-word;
+    }
+
+    /* Values in label/value rows (often flex items) may hold a long email or reference: let them wrap. */
+    dd {
+        min-width: 0;
+        overflow-wrap: anywhere;
     }
 
     a {
