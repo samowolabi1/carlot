@@ -64,7 +64,7 @@ function withdraw() {
                     <div class="flex min-w-0 grow flex-col gap-0.5">
                         <StatusChip class="self-start" :tone="application.tone" :label="application.status_label" />
                         <h1 class="mt-1 text-[20px] leading-tight font-bold">
-                            <Link v-if="application.car_url" :href="application.car_url" class="text-ink no-underline">{{ application.car }}</Link>
+                            <Link v-if="application.car_url" :href="application.car_url" class="-my-2.5 inline-block py-2.5 text-ink no-underline">{{ application.car }}</Link>
                             <template v-else>{{ application.car ?? 'Car no longer listed' }}</template>
                         </h1>
                         <span class="text-[14px] text-muted">{{ application.lot }} · {{ application.price }}</span>
