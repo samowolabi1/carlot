@@ -175,7 +175,7 @@ function submit() {
                 checks, the loan agreement and payment to the seller all happen with the lender. CarYard doesn't lend money or charge you for this. See our
                 <Link :href="route('legal.show', 'privacy')">Privacy Policy</Link>.
             </p>
-            <button type="submit" class="btn btn-primary h-[52px] rounded-[14px]" :disabled="form.processing || !form.consent || !chosen">
+            <button type="submit" class="btn btn-primary h-auto min-h-[52px] rounded-[14px] py-2 text-center leading-snug" :disabled="form.processing || !form.consent || !chosen">
                 {{ chosen ? `Send to ${chosen.name}` : 'Pick a lender' }}
             </button>
         </form>
