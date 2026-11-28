@@ -10,7 +10,7 @@
         .fi-sidebar-item-button, .fi-link, a:has(> .fi-logo) { min-height: 44px; }
         a:has(> .fi-logo) { display: flex; align-items: center; }
         .fi-user-menu button { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
-        .fi-ta-header-cell button, .fi-ta-header-cell > span.group, .fi-ta-col-wrp { min-height: 44px; }
+        .fi-ta-header-cell button, .fi-ta-header-cell > span.group, .fi-ta-col-wrp, .fi-ta-col-wrp > a, .fi-ta-col-wrp > button { min-height: 44px; }
         /* Small controls keep their look; an invisible ring widens what a finger can hit. */
         .fi-badge-delete-button, .fi-fo-toggle { position: relative; }
         .fi-badge-delete-button::after, .fi-fo-toggle::after { content: ''; position: absolute; inset: -11px; }
