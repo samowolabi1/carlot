@@ -85,7 +85,7 @@ const submit = () => form.post(route('reservations.store', props.car.ulid));
 
         <div class="fixed inset-x-0 bottom-[76px] z-30 border-t border-line bg-white md:bottom-0">
             <div class="mx-auto flex max-w-xl flex-col gap-2 px-5 pt-3 pb-3 md:pb-6">
-                <button type="button" class="btn btn-primary h-auto min-h-[52px] w-full rounded-[14px] py-2 text-center leading-snug" :disabled="form.processing" @click="submit">Ask to reserve · <span class="whitespace-nowrap">{{ deposit }} deposit</span></button>
+                <button type="button" class="btn btn-primary h-auto min-h-[52px] w-full rounded-[14px] py-2 text-center leading-snug" :disabled="form.processing" @click="submit"><span>Ask to reserve · <span class="whitespace-nowrap">{{ deposit }} deposit</span></span></button>
                 <span class="text-center text-[12px] text-muted">Nothing is charged here. You'll get the seller's bank details next.</span>
             </div>
         </div>

@@ -248,7 +248,8 @@ const submit = () => form.post(route('dealer.ads.store', lotSlug.value), { force
                         CarYard checks every banner before it runs, usually within a working day. If it isn't approved you're refunded in full. If the check finishes after your start date, you still get all {{ form.days }} days.
                     </p>
                     <button type="submit" class="btn btn-primary h-auto min-h-12 w-full py-2 text-center leading-snug" :disabled="form.processing || !form.headline.trim()">
-                        {{ form.processing ? 'Opening payment…' : `Pay ${formatNaira(price)} and send for review` }}
+                        <template v-if="form.processing">Opening payment…</template>
+                        <span v-else><span class="whitespace-nowrap">Pay {{ formatNaira(price) }}</span> and send for review</span>
                     </button>
                 </div>
             </aside>
