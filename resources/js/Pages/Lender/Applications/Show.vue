@@ -232,7 +232,7 @@ function assign() {
                 <section class="card flex flex-col gap-2 p-4" aria-labelledby="car-title">
                     <h2 id="car-title" class="font-sans text-[15px] font-bold">Car and loan</h2>
                     <img v-if="a.image" :src="a.image" alt="" class="aspect-[4/3] w-full rounded-xl object-cover" />
-                    <a v-if="a.car_url" :href="a.car_url" target="_blank" rel="noopener" class="text-[15px] font-semibold">{{ a.car }}</a>
+                    <a v-if="a.car_url" :href="a.car_url" target="_blank" rel="noopener" class="flex min-h-11 items-center text-[15px] font-semibold">{{ a.car }}</a>
                     <span v-else class="text-[15px] font-semibold">{{ a.car }}</span>
                     <dl class="flex flex-col gap-1.5 text-[14px]">
                         <div class="flex justify-between gap-3"><dt class="text-muted">Seller</dt><dd class="text-right font-semibold">{{ a.lot }}<br /><span class="font-normal text-muted">{{ a.lot_city }}</span></dd></div>

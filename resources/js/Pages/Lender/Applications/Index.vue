@@ -67,7 +67,7 @@ function choose(key: string) {
                 type="button"
                 role="tab"
                 :aria-selected="current === t.key"
-                class="flex h-11 shrink-0 items-center border-b-2 px-3 text-[14px] font-semibold"
+                class="flex h-11 min-w-11 shrink-0 items-center justify-center border-b-2 px-3 text-[14px] font-semibold"
                 :class="current === t.key ? 'border-clay text-ink' : 'border-transparent text-muted'"
                 @click="choose(t.key)"
             >
