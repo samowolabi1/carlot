@@ -50,7 +50,7 @@ defineProps<{
                 <img v-if="lot.logo_url" :src="lot.logo_url" alt="" class="h-11 w-11 rounded-xl object-cover" />
                 <span v-else class="flex h-11 w-11 items-center justify-center rounded-xl bg-forest text-[15px] font-bold text-white">{{ lot.initials }}</span>
                 <div class="min-w-0">
-                    <a :href="lot.url" class="block truncate text-[16px] font-bold text-ink no-underline">{{ lot.name }}</a>
+                    <a :href="lot.url" class="-my-2.5 block truncate py-2.5 text-[16px] leading-6 font-bold text-ink no-underline">{{ lot.name }}</a>
                     <span class="text-[13px] text-muted">Order {{ order.order_no }}</span>
                 </div>
             </header>

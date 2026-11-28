@@ -38,7 +38,7 @@ const quick = ['Is the price negotiable?', 'Can I see the papers?', 'Is it still
                 <a v-if="lot.phone" :href="`tel:${lot.phone}`" class="flex h-11 w-11 items-center justify-center text-ink" aria-label="Call the seller"><Icon name="phone" :size="20" /></a>
             </div>
             <div v-if="car" class="flex items-center gap-2.5 rounded-xl bg-ivory p-2">
-                <Link :href="car.url" class="flex min-w-0 grow items-center gap-2.5 text-ink no-underline">
+                <Link :href="car.url" class="flex min-h-11 min-w-0 grow items-center gap-2.5 text-ink no-underline">
                     <img v-if="car.image" :src="car.image" alt="" class="h-9 w-12 rounded-lg object-cover" />
                     <span v-else class="flex h-9 w-12 shrink-0 items-center justify-center rounded-lg bg-sand"><CarGlyph :width="32" /></span>
                     <span class="truncate text-[13px]"><strong>{{ car.title }}</strong><template v-if="car.price"> · {{ car.price }}</template></span>

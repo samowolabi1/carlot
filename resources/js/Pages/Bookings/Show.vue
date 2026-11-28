@@ -145,19 +145,19 @@ function cancel() {
                     <span class="absolute inset-y-0 left-[38%] w-2.5 bg-white" />
                     <span class="absolute top-5 left-1/2 h-8 w-8 -translate-x-1/2 -rotate-45 rounded-[16px_16px_16px_4px] bg-clay" />
                 </a>
-                <div class="flex gap-2 p-3">
-                    <a v-if="lot.directions_url" :href="lot.directions_url" target="_blank" rel="noopener" class="btn btn-primary h-11 grow px-3 text-[14px]"><Icon name="navigate" :size="18" /> Get directions</a>
-                    <a :href="links.calendar" class="btn btn-outline h-11 px-3.5 text-[14px]"><Icon name="calendar" :size="18" /> Add to calendar</a>
+                <div class="flex flex-wrap gap-2 p-3">
+                    <a v-if="lot.directions_url" :href="lot.directions_url" target="_blank" rel="noopener" class="btn btn-primary h-11 grow px-3 text-[14px] whitespace-nowrap"><Icon name="navigate" :size="18" /> Get directions</a>
+                    <a :href="links.calendar" class="btn btn-outline h-11 grow px-3.5 text-[14px] whitespace-nowrap"><Icon name="calendar" :size="18" /> Add to calendar</a>
                 </div>
                 <div v-if="lot.directions_url" class="px-3 pb-3">
                     <ShareLocation :name="lot.name" :address="lot.city" :directions="lot.directions_url" block />
                 </div>
             </div>
 
-            <div v-if="booking.can_cancel" class="flex flex-wrap justify-center gap-6 text-[14px] font-semibold">
-                <Link v-if="user" :href="links.reschedule">Reschedule</Link>
-                <button type="button" class="text-clay hover:text-clay-dark" @click="cancelling = !cancelling">Cancel booking</button>
-                <a v-if="whatsappHref" :href="whatsappHref" target="_blank" rel="noopener">Message seller</a>
+            <div v-if="booking.can_cancel" class="flex flex-wrap justify-center gap-x-6 text-[14px] font-semibold">
+                <Link v-if="user" :href="links.reschedule" class="inline-flex min-h-11 items-center">Reschedule</Link>
+                <button type="button" class="inline-flex min-h-11 items-center text-clay hover:text-clay-dark" @click="cancelling = !cancelling">Cancel booking</button>
+                <a v-if="whatsappHref" :href="whatsappHref" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center">Message seller</a>
             </div>
 
             <form v-if="cancelling" class="card flex flex-col gap-3 p-4" @submit.prevent="cancel">

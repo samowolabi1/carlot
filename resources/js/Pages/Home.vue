@@ -120,7 +120,7 @@ const chips = computed(() => [
             <div class="flex items-baseline justify-between gap-3">
                 <h2 class="text-xl font-bold">{{ nearMe ? 'Cars near you' : 'New arrivals' }}</h2>
                 <div class="flex items-center gap-4">
-                    <button v-if="!nearMe && arrivals.length" type="button" class="flex min-h-11 items-center gap-1 text-[14px] font-semibold text-forest" :disabled="locating" @click="showNearMe">
+                    <button v-if="!nearMe && arrivals.length" type="button" class="flex min-h-11 items-center gap-1 text-[14px] font-semibold whitespace-nowrap text-forest" :disabled="locating" @click="showNearMe">
                         <Icon name="locate" :size="16" /> {{ locating ? 'Finding you…' : 'Near me' }}
                     </button>
                     <Link :href="route('cars.index')" class="inline-flex min-h-11 items-center text-[14px] font-medium">{{ carCount > 0 ? `See all ${carCount.toLocaleString('en-NG')}` : 'See all' }}</Link>

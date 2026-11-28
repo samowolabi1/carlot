@@ -138,7 +138,7 @@ watch([latitude, longitude], ([lat, lng]) => {
 
             <button
                 type="button"
-                class="btn btn-dark absolute top-3.5 right-3.5 h-[42px] px-3.5 text-[14px] shadow"
+                class="btn btn-dark absolute top-3.5 right-3.5 h-11 px-3.5 text-[14px] whitespace-nowrap shadow"
                 :disabled="locating"
                 @click="useCurrentLocation"
             >
@@ -151,7 +151,7 @@ watch([latitude, longitude], ([lat, lng]) => {
         <p v-else-if="apiKey && !mapsFailed" class="text-[13px] text-muted">Tap the map or drag the pin to the seller gate.</p>
 
         <details v-if="!apiKey || mapsFailed" class="text-[13px] text-muted">
-            <summary class="cursor-pointer font-semibold text-forest">Enter coordinates by hand</summary>
+            <summary class="cursor-pointer py-3 font-semibold text-forest">Enter coordinates by hand</summary>
             <div class="mt-2 grid grid-cols-2 gap-3">
                 <label class="field-label">
                     Latitude

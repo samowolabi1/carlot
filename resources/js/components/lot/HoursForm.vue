@@ -51,7 +51,7 @@ const error = (i: number, field: string) => (form.errors as Record<string, strin
                     <input v-model="day.closes_at" type="time" class="field h-11 w-32" :aria-label="`${day.label} closes`" />
                 </template>
                 <span v-else class="text-[14px] text-muted">Closed</span>
-                <button v-if="i === 0" type="button" class="ml-auto text-[13px] font-semibold text-clay" @click="copyMondayToWeekdays">Copy to Tue–Fri</button>
+                <button v-if="i === 0" type="button" class="tap ml-auto text-[13px] font-semibold text-clay" @click="copyMondayToWeekdays">Copy to Tue–Fri</button>
                 <div class="w-full"><InputError :message="error(i, 'opens_at') ?? error(i, 'closes_at')" /></div>
             </div>
         </div>

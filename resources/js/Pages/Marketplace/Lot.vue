@@ -108,26 +108,26 @@ function filter(query: Partial<Filters>) {
                 </a>
                 <ShareMenu :title="lot.name" :text="`${lot.name} on CarYard`" :url="lot.url" :lot="preview ? undefined : lot.slug" label="Share" tile />
             </div>
-            <div v-if="!preview" class="mt-2.5 flex flex-col gap-2.5 md:flex-row md:items-center">
-                <Link :href="route('bookings.create', { lot: lot.slug })" class="btn btn-dark w-full md:w-auto"><Icon name="calendar" :size="18" /> Book a visit</Link>
+            <div v-if="!preview" class="mt-2.5 flex flex-col gap-2.5 md:flex-row md:flex-wrap md:items-center">
+                <Link :href="route('bookings.create', { lot: lot.slug })" class="btn btn-dark w-full md:w-auto whitespace-nowrap"><Icon name="calendar" :size="18" /> Book a visit</Link>
                 <Link
                     v-if="!lots.some((l) => l.slug === lot.slug)"
                     :href="user ? route('conversations.store') : route('conversations.start', { lot: lot.slug })"
                     :method="user ? 'post' : 'get'"
                     :data="user ? { lot: lot.slug } : undefined"
                     :as="user ? 'button' : 'a'"
-                    class="btn btn-outline w-full md:w-auto"
+                    class="btn btn-outline w-full md:w-auto whitespace-nowrap"
                     ><Icon name="chat" :size="18" /> Message the seller</Link
                 >
                 <Link
                     v-if="lot.trade_ins && !lots.some((l) => l.slug === lot.slug)"
                     :href="route('trade-ins.create', lot.slug)"
-                    class="btn btn-outline w-full md:w-auto"
+                    class="btn btn-outline w-full md:w-auto whitespace-nowrap"
                     ><Icon name="swap" :size="18" /> Trade in my car</Link
                 >
                 <button
                     type="button"
-                    class="btn h-12 w-full md:w-auto"
+                    class="btn h-12 w-full md:w-auto whitespace-nowrap"
                     :class="following ? 'btn-outline' : 'border border-line bg-white text-ink hover:border-forest'"
                     :aria-pressed="following"
                     @click="toggleFollow"
