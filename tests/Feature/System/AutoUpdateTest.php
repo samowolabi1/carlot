@@ -184,3 +184,15 @@ it('loads demo data once when asked with a file', function () {
         ->and(file_get_contents($this->base.'/storage/logs/auto-update.log'))->toContain('Demo data loaded (test).');
     expect(autoUpdate($this->base)->calls)->toBe([]);
 });
+
+it('clears demo data once when asked with a file', function () {
+    file_put_contents($this->base.'/VERSION', 'abc123');
+    AppVersion::markDeployed($this->base, 'abc123');
+    touch($this->base.'/storage/app/clear-demo-data');
+    expect(AppVersion::needsAttention($this->base))->toBeTrue();
+
+    autoUpdate($this->base);
+
+    expect(is_file($this->base.'/storage/app/clear-demo-data'))->toBeFalse()
+        ->and(file_get_contents($this->base.'/storage/logs/auto-update.log'))->toContain('There is no demo data to clear.');
+});

@@ -96,15 +96,23 @@ on its own the next minute. Then sign in at `/admin`; **System health** should s
 
 **With a terminal** you can do the same by hand: `php artisan key:generate`, then `php artisan lotlink:deploy --seed`.
 
-## Demo data (test sites only)
+## Demo data (to show the site off, then clear)
 
-To fill a test site with example sellers, cars (with photos), lenders and reviews: optionally set `DEMO_PASSWORD="…"`
-(12+ characters) in `.env`, then create an empty file `caryard/storage/app/load-demo-data` in File Manager. Within a
-minute or two the cron job loads it, removes the file and writes the demo sign-ins to `storage/logs/auto-update.log`:
-sellers `0800 000 0101` to `0800 000 0104`, buyer `0803 555 0777`, inspector `0800 000 0200` and lender
-`lender@lotlink.test`, all with `DEMO_PASSWORD` (or a random password shown in the log). Sign in at `/login` → **Sign in
-with a password**; admins can also use **Log in as** on a seller. The people and businesses are made up, so don't do this
-on the live site.
+To fill the site with example sellers, cars (with photos), buyers, lenders and reviews, plus a working day at Ade Motors
+(sales, payments, suppliers and expenses, chats, a booking, an offer, a trade-in, a reservation and a car loan
+application): optionally set `DEMO_PASSWORD="…"` (12+ characters) in `.env`, then open **/admin → System → Demo data**
+and press **Load demo data** (or create an empty file `caryard/storage/app/load-demo-data` in File Manager). Within a
+few minutes the cron job loads it; the page (and `storage/logs/auto-update.log`) then lists the demo sign-ins: sellers
+`0800 000 0101` to `0800 000 0104`, buyers `buyer@demo.test`, `buyer2@demo.test` and `0803 555 0777`, inspector
+`0800 000 0200` and lender `lender@lotlink.test`, all with `DEMO_PASSWORD` (or the random password shown there). Sign in
+at `/login` → **Sign in with a password**; admins can also use **Log in as** on a seller. The people and businesses are
+made up.
+
+**When the real sellers are in**, press **Clear demo data** on the same page (or create an empty
+`caryard/storage/app/clear-demo-data`; with a terminal, `php artisan lotlink:demo-data clear`). It removes the demo
+sellers with their cars, photos, sales, books, chats and bookings, the demo lenders and every demo account, and nothing
+else: real sellers, buyers and lenders stay, and anything of theirs that only pointed at a demo car (a saved car, a chat
+with a demo seller) goes with it. It can't be undone, and it is written to the audit log.
 
 ## 6. Services and webhooks
 

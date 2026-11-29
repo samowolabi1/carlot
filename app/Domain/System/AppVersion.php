@@ -103,11 +103,17 @@ final class AppVersion
         return is_file($base.'/storage/app/load-demo-data');
     }
 
+    /** An empty storage/app/clear-demo-data asks the cron job to remove the demo data (ClearDemoData). */
+    public static function demoClearRequested(string $base): bool
+    {
+        return is_file($base.'/storage/app/clear-demo-data');
+    }
+
     /** Something for the cron job's lotlink:auto-update to do: a new upload, a saved .env or an admin reset. */
     public static function needsAttention(string $base): bool
     {
         return self::current($base) !== null
-            && (self::pending($base) || self::envChanged($base) || self::envKeyMissing($base) || self::adminResetRequested($base) || self::demoRequested($base));
+            && (self::pending($base) || self::envChanged($base) || self::envKeyMissing($base) || self::adminResetRequested($base) || self::demoRequested($base) || self::demoClearRequested($base));
     }
 
     /** Once per upload: forget the previous release's bootstrap caches (they can name classes the new code no longer has). */

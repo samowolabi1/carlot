@@ -4,6 +4,8 @@ namespace App\Domain\System\Actions;
 
 use App\Domain\Accounts\Models\User;
 use App\Domain\Support\PhoneNumber;
+use App\Domain\System\Support\DemoData;
+use Database\Seeders\DemoActivitySeeder;
 use Database\Seeders\DemoMarketplaceSeeder;
 use Database\Seeders\DemoTrustSeeder;
 use Database\Seeders\PlanSeeder;
@@ -14,7 +16,8 @@ use Illuminate\Support\Str;
 
 /**
  * Demo data on a server without a terminal: an empty storage/app/load-demo-data makes the cron job (lotlink:auto-update)
- * run the demo seeders (4 sellers with real-photo cars, 2 lenders, reviews and an inspection). The demo accounts get
+ * run the demo seeders (4 sellers with real-photo cars, 2 lenders, reviews and an inspection, and a working day at Ade Motors:
+ * sales, books, chats, bookings and offers). /admin → System → Demo data does the same, and ClearDemoData removes it all. The demo accounts get
  * DEMO_PASSWORD from .env (12+ characters), else a random one, so nobody can sign in with the well-known local
  * passwords. For test/staging sites: the people and sellers are made up.
  */
@@ -28,7 +31,7 @@ final class LoadDemoData
         config(['lotlink.demo_allowed' => true]);
         try {
             // Plans and the car catalogue first (idempotent): the demo cars need them.
-            foreach ([PlanSeeder::class, VehicleCatalogueSeeder::class, DemoMarketplaceSeeder::class, DemoTrustSeeder::class] as $seeder) {
+            foreach ([PlanSeeder::class, VehicleCatalogueSeeder::class, DemoMarketplaceSeeder::class, DemoTrustSeeder::class, DemoActivitySeeder::class] as $seeder) {
                 Artisan::call('db:seed', ['--class' => $seeder, '--force' => true]);
             }
         } finally {
@@ -44,10 +47,13 @@ final class LoadDemoData
             $accounts[] = [$lot['phone'], "seller, {$lot['name']}"];
         }
         $accounts[] = [DemoTrustSeeder::REVIEWS[0][0], 'buyer, '.DemoTrustSeeder::REVIEWS[0][1]];
-        $accounts[] = ['+2348000000200', 'independent inspector'];
+        foreach (DemoActivitySeeder::BUYERS as $buyer) {
+            $accounts[] = [$buyer['email'], "buyer, {$buyer['name']}"];
+        }
+        $accounts[] = [DemoTrustSeeder::INSPECTOR_PHONE, 'independent inspector'];
         $accounts[] = ['lender@lotlink.test', 'lender, Kobo Motor Finance portal'];
 
-        $lines = ['Demo data loaded: 4 sellers, their cars with photos, 2 lenders, reviews and an inspection.'];
+        $lines = ['Demo data loaded: 4 sellers, their cars with photos, 2 lenders, reviews, an inspection, and sales, books, chats and bookings at Ade Motors.'];
         foreach ($accounts as [$login, $who]) {
             $user = str_contains($login, '@') ? User::where('email', $login)->first() : User::where('phone', $login)->first();
             if ($user) {
@@ -58,6 +64,8 @@ final class LoadDemoData
         $lines[] = mb_strlen($chosen) >= 12
             ? 'Sign in with the password at /login → "Sign in with a password": DEMO_PASSWORD from .env.'
             : "Sign in with the password at /login → \"Sign in with a password\": {$password} (set DEMO_PASSWORD in .env to choose your own).";
+        $lines[] = 'Clear it all in /admin → System → Demo data when the real sellers are in.';
+        DemoData::rememberLoad($lines);
 
         return $lines;
     }

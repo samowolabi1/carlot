@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Domain\Admin\Actions\EnsureFirstAdmin;
 use App\Domain\Lots\Models\Plan;
+use App\Domain\System\Actions\ClearDemoData;
 use App\Domain\System\Actions\LoadDemoData;
 use App\Domain\System\AppVersion;
 use Illuminate\Console\Command;
@@ -18,7 +19,7 @@ use Throwable;
  *  - a new package (VERSION differs from the last deployed one): APP_KEY if empty, lotlink:deploy (with --seed on a first
  *    install), then the version is recorded; a failed update is retried each minute while the site shows "updating";
  *  - .env was saved: the settings are re-cached;
- *  - storage/app/load-demo-data: the demo data is loaded once (LoadDemoData);
+ *  - storage/app/load-demo-data: the demo data is loaded once (LoadDemoData); storage/app/clear-demo-data removes it (ClearDemoData);
  *  - and each time, the first admin is created or fixed from ADMIN_EMAIL / ADMIN_PASSWORD, or reset on request (EnsureFirstAdmin).
  * Everything is written to storage/logs/auto-update.log, which can be read in cPanel's File Manager.
  */
@@ -37,7 +38,8 @@ class AutoUpdate extends Command
         $reset = AppVersion::adminResetRequested($base);
         $keyMissing = blank(config('app.key')) || AppVersion::envKeyMissing($base);
         $demo = AppVersion::demoRequested($base);
-        if ($version === null || (! $pending && ! $envChanged && ! $reset && ! $keyMissing && ! $demo)) {
+        $clearDemo = AppVersion::demoClearRequested($base);
+        if ($version === null || (! $pending && ! $envChanged && ! $reset && ! $keyMissing && ! $demo && ! $clearDemo)) {
             $this->info('Up to date'.($version ? " ({$version})" : '').'.');
 
             return self::SUCCESS;
@@ -68,6 +70,9 @@ class AutoUpdate extends Command
 
             $this->ensureAdmin();
             AppVersion::markEnvApplied($base);
+            if ($clearDemo) {
+                $this->clearDemo($base);
+            }
             if ($demo) {
                 $this->loadDemo($base);
             }
@@ -156,6 +161,20 @@ class AutoUpdate extends Command
             }
         } catch (Throwable $e) {
             $this->log('Demo data could not be loaded: '.$e->getMessage().' Create the file again to retry.');
+        }
+    }
+
+    /** Removes the demo data, once per request file. */
+    private function clearDemo(string $base): void
+    {
+        @unlink($base.'/storage/app/clear-demo-data');
+        $this->log('Clearing demo data (storage/app/clear-demo-data)…');
+        try {
+            foreach (app(ClearDemoData::class)->run() as $line) {
+                $this->log($line);
+            }
+        } catch (Throwable $e) {
+            $this->log('Demo data could not be cleared: '.$e->getMessage().' Create the file again to retry.');
         }
     }
 

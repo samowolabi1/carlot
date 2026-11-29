@@ -22,6 +22,7 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Illuminate\Support\HtmlString;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -63,6 +64,8 @@ class AdminPanelProvider extends PanelProvider
             // open in a new tab, and "Log in as" returns a plain redirect, which always loads the whole page.
             // The platform's legal links in the admin too (staff act under the same Terms and Privacy Policy).
             ->renderHook(PanelsRenderHook::FOOTER, fn () => view('filament.legal-footer'))
+            // Phones open with the menu drawer closed (public/js/caryard-admin.js; a file, not inline, for the CSP).
+            ->renderHook(PanelsRenderHook::HEAD_START, fn () => new HtmlString('<script src="'.e(asset('js/caryard-admin.js')).'"></script>'))
             ->spa()
             ->sidebarCollapsibleOnDesktop()
             ->globalSearchKeyBindings(['command+k', 'ctrl+k'])

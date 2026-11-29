@@ -414,7 +414,9 @@ when `.env` is saved and runs `Admin\Actions\EnsureFirstAdmin` (creates the firs
 only while the password is still the one from `.env`; `storage/app/reset-admin-password` resets it and its 2FA) and writes
 `APP_KEY` back into `.env` if it went missing (the running key, else a new one). `storage/app/load-demo-data` makes it run
 `System\Actions\LoadDemoData` once (the demo seeders allow production only with `lotlink.demo_allowed`, set by it; demo
-accounts get `DEMO_PASSWORD` or a random one). Seeding never changes an existing admin. It caches config, so never call `env()` outside `config/` (seeders read `config('lotlink.first_admin')`,
+accounts get `DEMO_PASSWORD` or a random one); `storage/app/clear-demo-data` runs `ClearDemoData`. Admins do both in /admin → System → Demo data
+(`lotlink:demo-data load|clear` with a terminal). `System\Support\DemoData` says what is demo (the seeders' phones/emails, their lots, demo lender
+slugs): add any new demo account there, and make new demo records hang off a demo lot or account so clearing removes them. Seeding never changes an existing admin. It caches config, so never call `env()` outside `config/` (seeders read `config('lotlink.first_admin')`,
 proxies `config/trustedproxy.php`); the seeder creates no admin on a server without `ADMIN_EMAIL` and a 12+ character `ADMIN_PASSWORD`. Keep SQL portable (MySQL 8 and MariaDB; the spatial column is MySQL-only and optional).
 
 Queues: the database queue on Laragon and in tests; Redis + Horizon on the server (`QUEUE_CONNECTION=redis` registers Horizon in

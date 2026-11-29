@@ -30,6 +30,8 @@ class DemoTrustSeeder extends Seeder
         ['+2348035550779', 'Musa Bello', 5, ['quick_replies', 'friendly'], null],
     ];
 
+    public const INSPECTOR_PHONE = '+2348000000200';
+
     public function run(): void
     {
         // On a server only through LoadDemoData (storage/app/load-demo-data), which sets lotlink.demo_allowed.
@@ -65,7 +67,7 @@ class DemoTrustSeeder extends Seeder
             app(SaveInspection::class)->run($camry, $lot->owner, InspectorType::Dealer, $checklist, 'Serviced before listing. Duty paid, papers ready.', [], 'Allen Avenue Auto Clinic');
         }
 
-        $inspector = User::firstOrCreate(['phone' => '+2348000000200'], ['name' => 'Tayo Bello', 'phone_verified_at' => now()]);
+        $inspector = User::firstOrCreate(['phone' => self::INSPECTOR_PHONE], ['name' => 'Tayo Bello', 'phone_verified_at' => now()]);
         $inspector->forceFill(['inspector_since' => $inspector->inspector_since ?? now(), 'inspector_company' => 'AutoCheck NG'])->save();
     }
 }
