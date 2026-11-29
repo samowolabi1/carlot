@@ -9,6 +9,7 @@ use App\Domain\Finance\Models\Lender;
 use App\Domain\Inventory\Models\Vehicle;
 use App\Domain\Leads\Actions\StartConversation;
 use App\Domain\Leads\Models\Conversation;
+use App\Domain\Leads\Models\Lead;
 use App\Domain\LotManager\Models\Commission;
 use App\Domain\LotManager\Models\SalesOrder;
 use App\Domain\LotManager\Models\Supplier;
@@ -59,7 +60,7 @@ it('loads a working day at Ade Motors that every Sales Manager and Books screen 
     app(LoadDemoData::class)->run();
     $lot = Lot::withoutGlobalScopes()->where('name', 'Ade Motors')->sole();
 
-    expect(SalesOrder::withoutGlobalScopes()->where('lot_id', $lot->id)->pluck('status')->map->value->sort()->values()->all())->toBe(['deposit_paid', 'delivered'])
+    expect(SalesOrder::withoutGlobalScopes()->where('lot_id', $lot->id)->pluck('status')->map->value->sort()->values()->all())->toBe(['delivered', 'deposit_paid'])
         ->and(WalkIn::withoutGlobalScopes()->where('lot_id', $lot->id)->count())->toBe(3)
         ->and(Supplier::withoutGlobalScopes()->where('lot_id', $lot->id)->count())->toBe(2)
         ->and(Commission::withoutGlobalScopes()->where('lot_id', $lot->id)->count())->toBe(2)
@@ -99,7 +100,8 @@ it('clears only the demo: real sellers, buyers and their data stay', function ()
         ->and(Lender::query()->count())->toBe(0)
         ->and(SalesOrder::withoutGlobalScopes()->count())->toBe(0)
         ->and(User::whereKey($realBuyer->id)->exists())->toBeTrue()
-        ->and(Conversation::withoutGlobalScopes()->where('customer_id', $realBuyer->id)->pluck('lot_id')->all())->toBe([$realLot->id])
+        ->and(Lead::withoutGlobalScopes()->where('customer_id', $realBuyer->id)->pluck('lot_id')->all())->toBe([$realLot->id])
+        ->and(Conversation::withoutGlobalScopes()->count())->toBe(1)
         ->and($media->directories('vehicles'))->toBe([])
         ->and(DemoData::lastLoad())->toBeNull()
         ->and(AuditLog::where('action', 'admin.demo_data_cleared')->exists())->toBeTrue();
@@ -107,9 +109,12 @@ it('clears only the demo: real sellers, buyers and their data stay', function ()
     expect(app(ClearDemoData::class)->run())->toBe(['There is no demo data to clear.']);
 });
 
-it('lets System admins load and clear demo data in /admin, and nobody else', function () {
-    $owner = User::factory()->admin()->create();
+it('keeps the Demo data page from admins without System', function () {
     $this->actingAs(User::factory()->adminAs(AdminRole::Support)->create())->get('/admin/demo-data')->assertForbidden();
+});
+
+it('lets System admins load and clear demo data in /admin', function () {
+    $owner = User::factory()->admin()->create();
     $this->actingAs($owner)->get('/admin/demo-data')->assertOk()->assertSee('No demo data');
 
     @unlink(storage_path('app/load-demo-data'));
