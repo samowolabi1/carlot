@@ -25,9 +25,9 @@ use RuntimeException;
 class DemoTrustSeeder extends Seeder
 {
     public const REVIEWS = [
-        ['+2348035550777', 'Tunde Adebayo', 5, ['as_described', 'friendly', 'on_time'], 'Kemi had the car ready when I arrived and let me drive on the expressway.'],
-        ['+2348035550778', 'Ada Obi', 4, ['honest_price'], 'Fair price and no pressure. Paperwork took a little while.'],
-        ['+2348035550779', 'Musa Bello', 5, ['quick_replies', 'friendly'], null],
+        ['+2348000000311', 'Tunde Adebayo', 5, ['as_described', 'friendly', 'on_time'], 'Kemi had the car ready when I arrived and let me drive on the expressway.'],
+        ['+2348000000312', 'Ada Obi', 4, ['honest_price'], 'Fair price and no pressure. Paperwork took a little while.'],
+        ['+2348000000313', 'Musa Bello', 5, ['quick_replies', 'friendly'], null],
     ];
 
     public const INSPECTOR_PHONE = '+2348000000200';
@@ -35,7 +35,13 @@ class DemoTrustSeeder extends Seeder
     public const INSPECTOR_EMAIL = 'inspector@demo.test';
 
     /** Emails to sign in with (phone sign-in is off by default). */
-    public const EMAILS = ['+2348035550777' => 'tunde@demo.test', '+2348035550778' => 'ada.obi@demo.test', '+2348035550779' => 'musa@demo.test'];
+    public const EMAILS = ['+2348000000311' => 'tunde@demo.test', '+2348000000312' => 'ada.obi@demo.test', '+2348000000313' => 'musa@demo.test'];
+
+    /**
+     * Earlier loads gave the reviewers real-looking 0803 numbers that a real person could own. Those accounts move to the
+     * 0800 numbers above, and only when they are clearly the demo's (same name, no email or the demo email).
+     */
+    public const LEGACY_PHONES = ['+2348035550777' => '+2348000000311', '+2348035550778' => '+2348000000312', '+2348035550779' => '+2348000000313'];
 
     public function run(): void
     {
@@ -50,6 +56,10 @@ class DemoTrustSeeder extends Seeder
         $lot = Lot::whereIn('name', ['Ade Motors', 'Demo Seller Ikeja'])->first() ?? throw new RuntimeException('Run DemoMarketplaceSeeder first.');
 
         foreach (self::REVIEWS as $i => [$phone, $name, $rating, $tags, $body]) {
+            $legacy = array_search($phone, self::LEGACY_PHONES, true);
+            if (is_string($legacy) && User::where('phone', $phone)->doesntExist()) {
+                self::legacyReviewer($legacy, $name)?->forceFill(['phone' => $phone])->save();
+            }
             $buyer = User::firstOrCreate(['phone' => $phone], ['name' => $name, 'phone_verified_at' => now()]);
             self::giveEmail($buyer, self::EMAILS[$phone]);
             $start = now()->subDays(10 + $i * 4)->setTime(10, 0);
@@ -76,6 +86,15 @@ class DemoTrustSeeder extends Seeder
         $inspector = User::firstOrCreate(['phone' => self::INSPECTOR_PHONE], ['name' => 'Tayo Bello', 'phone_verified_at' => now()]);
         $inspector->forceFill(['inspector_since' => $inspector->inspector_since ?? now(), 'inspector_company' => 'AutoCheck NG'])->save();
         self::giveEmail($inspector, self::INSPECTOR_EMAIL);
+    }
+
+    /** The account an earlier load made for this reviewer on an old 0803 number, if it is clearly the demo's. */
+    public static function legacyReviewer(string $phone, string $name): ?User
+    {
+        $email = self::EMAILS[self::LEGACY_PHONES[$phone]];
+
+        return User::withTrashed()->where('phone', $phone)->where('name', $name)
+            ->where(fn ($q) => $q->whereNull('email')->orWhere('email', $email))->first();
     }
 
     private static function giveEmail(User $user, string $email): void

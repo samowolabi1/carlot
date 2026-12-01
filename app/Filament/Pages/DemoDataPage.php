@@ -69,7 +69,7 @@ class DemoDataPage extends Page
     protected function getHeaderActions(): array
     {
         return [
-            Action::make('load')->label(fn () => DemoData::present() ? 'Load demo data again' : 'Load demo data')->icon('heroicon-o-arrow-down-tray')
+            Action::make('load')->authorize(fn (): bool => static::canAccess())->label(fn () => DemoData::present() ? 'Load demo data again' : 'Load demo data')->icon('heroicon-o-arrow-down-tray')
                 ->requiresConfirmation()
                 ->modalHeading('Load the demo data?')
                 ->modalDescription('Adds 4 made-up sellers with 16 cars and photos, 2 lenders, demo buyers, reviews, and a working day at Ade Motors (sales, books, chats, bookings). Real data is not changed, and loading again adds nothing twice. It takes about a minute: keep this page open until it says it\'s done.')
@@ -86,13 +86,13 @@ class DemoDataPage extends Page
                     }
                     Notification::make()->title('Demo data loaded')->body($lines[0] ?? null)->success()->send();
                 }),
-            Action::make('cancel')->label('Cancel the waiting request')->color('gray')
+            Action::make('cancel')->authorize(fn (): bool => static::canAccess())->label('Cancel the waiting request')->color('gray')
                 ->visible(fn () => is_file(self::loadRequest()))
                 ->action(function (): void {
                     @unlink(self::loadRequest());
                     Notification::make()->title('Request cancelled')->success()->send();
                 }),
-            Action::make('clear')->label('Clear demo data')->icon('heroicon-o-trash')->color('danger')
+            Action::make('clear')->authorize(fn (): bool => static::canAccess())->label('Clear demo data')->icon('heroicon-o-trash')->color('danger')
                 ->visible(fn () => DemoData::present())
                 ->requiresConfirmation()
                 ->modalHeading('Clear all demo data?')

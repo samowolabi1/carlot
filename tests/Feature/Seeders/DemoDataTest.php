@@ -39,6 +39,8 @@ it('loads the demo on a server and gives the demo accounts DEMO_PASSWORD', funct
     Storage::fake('local');
     config(['lotlink.demo_password' => 'demo-password-2026', 'lotlink.share_cards' => false]);
     $queue = config('queue.default');
+    $whatsapp = config('lotlink.whatsapp_driver');
+    $mail = config('mail.default');
 
     $lines = app(LoadDemoData::class)->run();
 
@@ -48,6 +50,8 @@ it('loads the demo on a server and gives the demo accounts DEMO_PASSWORD', funct
         ->and(Hash::check('demo-password-2026', User::where('email', 'lender@lotlink.test')->sole()->password))->toBeTrue()
         ->and(implode("\n", $lines))->toContain('ade@demo.test (seller, Ade Motors)')->not->toContain('demo-password-2026')
         ->and(config('queue.default'))->toBe($queue)
+        ->and(config('lotlink.whatsapp_driver'))->toBe($whatsapp)
+        ->and(config('mail.default'))->toBe($mail)
         ->and(config('lotlink.demo_allowed'))->toBeFalse();
 });
 
@@ -142,4 +146,26 @@ it('loads the demo straight from /admin, without the cron job', function () {
     expect(DemoData::present())->toBeTrue()
         ->and(Lot::withoutGlobalScopes()->where('name', 'Ade Motors')->exists())->toBeTrue()
         ->and(is_file(storage_path('app/load-demo-data')))->toBeFalse();
+});
+
+it('never takes over or clears a real person on a number the demo reviewers used to have', function () {
+    $this->app['env'] = 'production';
+    Storage::fake(config('lotlink.media_disk'));
+    Storage::fake('local');
+    config(['lotlink.share_cards' => false]);
+    // A real buyer now owns 0803 555 0777; an older demo load left Ada Obi on 0803 555 0778 without an email.
+    $real = User::factory()->create(['name' => 'Tunde A.', 'phone' => '+2348035550777', 'email' => 'tunde@example.com']);
+    $oldDemo = User::factory()->create(['name' => 'Ada Obi', 'phone' => '+2348035550778', 'email' => null]);
+
+    app(LoadDemoData::class)->run();
+
+    expect($real->refresh()->email)->toBe('tunde@example.com')
+        ->and($real->phone)->toBe('+2348035550777')
+        ->and($oldDemo->refresh()->phone)->toBe('+2348000000312')
+        ->and($oldDemo->email)->toBe('ada.obi@demo.test');
+
+    app(ClearDemoData::class)->run();
+
+    expect(User::whereKey($real->id)->exists())->toBeTrue()
+        ->and(User::withTrashed()->whereKey($oldDemo->id)->exists())->toBeFalse();
 });

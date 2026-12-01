@@ -12,6 +12,7 @@ use Database\Seeders\PlanSeeder;
 use Database\Seeders\VehicleCatalogueSeeder;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
 use RuntimeException;
@@ -41,9 +42,19 @@ final class LoadDemoData
         @set_time_limit(0);
         @ignore_user_abort(true);
 
+        // The demo books a visit, starts chats and records sales, which normally message the people involved. They are made
+        // up (0800 numbers, *.test emails), so nothing leaves the server while it loads: paid WhatsApp/SMS and bouncing
+        // emails would cost money and hurt the sender's reputation. Notifications still land in the demo accounts' bell.
+        $real = ['mail.default' => config('mail.default'), 'lotlink.whatsapp_driver' => config('lotlink.whatsapp_driver'),
+            'lotlink.sms_driver' => config('lotlink.sms_driver'), 'services.webpush.public_key' => config('services.webpush.public_key')];
+        config(['mail.default' => 'log', 'lotlink.whatsapp_driver' => 'log', 'lotlink.sms_driver' => 'log', 'services.webpush.public_key' => null]);
+        Mail::forgetMailers();
+
         try {
             return $this->load();
         } finally {
+            config($real);
+            Mail::forgetMailers();
             $lock->release();
         }
     }

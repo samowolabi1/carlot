@@ -50,7 +50,16 @@ final class DemoData
     /** @return Builder<User> */
     public static function users(): Builder
     {
-        return User::withTrashed()->where(fn (Builder $q) => $q->whereIn('phone', self::phones())->orWhereIn('email', self::emails()));
+        // Reviewers from loads before they moved to 0800 numbers: only accounts that are clearly the demo's.
+        $legacy = [];
+        foreach (DemoTrustSeeder::REVIEWS as [$phone, $name]) {
+            $old = array_search($phone, DemoTrustSeeder::LEGACY_PHONES, true);
+            if (is_string($old) && ($user = DemoTrustSeeder::legacyReviewer($old, $name)) !== null) {
+                $legacy[] = $user->id;
+            }
+        }
+
+        return User::withTrashed()->where(fn (Builder $q) => $q->whereIn('phone', self::phones())->orWhereIn('email', self::emails())->orWhereIn('id', $legacy));
     }
 
     /** @return Builder<Lot> */
