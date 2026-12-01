@@ -31,15 +31,15 @@ use RuntimeException;
  */
 class DemoMarketplaceSeeder extends Seeder
 {
-    // Phones match the earlier demo, so existing logins keep working (0800 000 0101, password lagos2026cars).
+    // Phones match the earlier demo; each seller also gets a *.test email to sign in with (phone sign-in is off by default).
     public const LOTS = [
-        ['name' => 'Ade Motors', 'owner' => 'Adebayo Ogunleye', 'phone' => '+2348000000101', 'city' => 'Ikeja', 'state' => 'Lagos', 'address' => '14 Allen Avenue', 'lat' => 6.6018, 'lng' => 3.3515, 'color' => '#16302B',
+        ['name' => 'Ade Motors', 'owner' => 'Adebayo Ogunleye', 'phone' => '+2348000000101', 'email' => 'ade@demo.test', 'city' => 'Ikeja', 'state' => 'Lagos', 'address' => '14 Allen Avenue', 'lat' => 6.6018, 'lng' => 3.3515, 'color' => '#16302B',
             'tagline' => 'Clean Tokunbo and Nigerian-used cars on Allen Avenue since 2009', 'old' => ['Demo Seller Ikeja', 'Demo Lot Ikeja']],
-        ['name' => 'Lekki Prestige Autos', 'owner' => 'Chukwuemeka Obi', 'phone' => '+2348000000102', 'city' => 'Lekki', 'state' => 'Lagos', 'address' => '22 Admiralty Way', 'lat' => 6.4474, 'lng' => 3.4723, 'color' => '#1E3A8A',
+        ['name' => 'Lekki Prestige Autos', 'owner' => 'Chukwuemeka Obi', 'phone' => '+2348000000102', 'email' => 'lekki@demo.test', 'city' => 'Lekki', 'state' => 'Lagos', 'address' => '22 Admiralty Way', 'lat' => 6.4474, 'lng' => 3.4723, 'color' => '#1E3A8A',
             'tagline' => 'SUVs and executive cars, every one inspected', 'old' => ['Demo Seller Lekki', 'Demo Lot Lekki']],
-        ['name' => 'Capital Car Mart', 'owner' => 'Hauwa Abdullahi', 'phone' => '+2348000000103', 'city' => 'Wuse', 'state' => 'FCT', 'address' => 'Plot 9, Aminu Kano Crescent', 'lat' => 9.0765, 'lng' => 7.3986, 'color' => '#7C2D12',
+        ['name' => 'Capital Car Mart', 'owner' => 'Hauwa Abdullahi', 'phone' => '+2348000000103', 'email' => 'capital@demo.test', 'city' => 'Wuse', 'state' => 'FCT', 'address' => 'Plot 9, Aminu Kano Crescent', 'lat' => 9.0765, 'lng' => 7.3986, 'color' => '#7C2D12',
             'tagline' => 'Family cars and 4x4s in the heart of Abuja', 'old' => ['Demo Seller Abuja', 'Demo Lot Abuja']],
-        ['name' => 'Garden City Autos', 'owner' => 'Tamunotonye Briggs', 'phone' => '+2348000000104', 'city' => 'Port Harcourt', 'state' => 'Rivers', 'address' => '5 Aba Road', 'lat' => 4.8156, 'lng' => 7.0498, 'color' => '#0F766E',
+        ['name' => 'Garden City Autos', 'owner' => 'Tamunotonye Briggs', 'phone' => '+2348000000104', 'email' => 'gardencity@demo.test', 'city' => 'Port Harcourt', 'state' => 'Rivers', 'address' => '5 Aba Road', 'lat' => 4.8156, 'lng' => 7.0498, 'color' => '#0F766E',
             'tagline' => 'Pickups, SUVs and work vehicles for the South-South', 'old' => []],
     ];
 
@@ -104,6 +104,10 @@ class DemoMarketplaceSeeder extends Seeder
     {
         $owner = User::firstOrCreate(['phone' => $data['phone']], ['name' => $data['owner'], 'phone_verified_at' => now()]);
         $owner->update(['name' => $data['owner']]);
+        // An email too: with phone sign-in off (the default), demo sellers sign in with email and password.
+        if ($owner->email === null && User::where('email', $data['email'])->doesntExist()) {
+            $owner->forceFill(['email' => $data['email'], 'email_verified_at' => now()])->save();
+        }
 
         // Databases seeded earlier have "Demo Seller …" (or "Demo Lot …"): rename those rather than add a second set.
         $lot = Lot::whereIn('name', [$data['name'], ...$data['old']])->first()

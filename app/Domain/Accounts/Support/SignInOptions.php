@@ -13,6 +13,8 @@ use Throwable;
  * (`lotlink.otp.whatsapp`, OTP_WHATSAPP) and an admin turns it on in /admin → Settings → Sign-in once the WhatsApp
  * account is set up. While it's off, codes go by email only (free): SendOtp::run refuses, and the sign-in pages and
  * the API offer only email (and passwords, Google). Other WhatsApp messages (bookings, receipts) aren't affected.
+ * Phone numbers sign people in only while it is on (phoneSignIn()): with it off, sign-in is by email (a free code, or
+ * email and password) everywhere.
  */
 final class SignInOptions
 {
@@ -33,6 +35,12 @@ final class SignInOptions
         }
 
         return (bool) ($saved['whatsapp'] ?? config('lotlink.otp.whatsapp', false));
+    }
+
+    /** Whether a phone number can be used to sign in (WhatsApp codes, or phone and password): only with WhatsApp codes on. */
+    public static function phoneSignIn(): bool
+    {
+        return self::whatsappCodes();
     }
 
     public static function setWhatsappCodes(bool $on, ?User $by = null): void

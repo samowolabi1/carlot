@@ -38,7 +38,13 @@ final class DemoData
     /** @return list<string> */
     public static function emails(): array
     {
-        return ['lender@lotlink.test', ...array_column(DemoActivitySeeder::BUYERS, 'email')];
+        return array_values(array_unique([
+            'lender@lotlink.test',
+            ...array_column(DemoMarketplaceSeeder::LOTS, 'email'),
+            ...array_values(DemoTrustSeeder::EMAILS),
+            DemoTrustSeeder::INSPECTOR_EMAIL,
+            ...array_column(DemoActivitySeeder::BUYERS, 'email'),
+        ]));
     }
 
     /** @return Builder<User> */

@@ -58,8 +58,8 @@ class SignInSettings extends Page implements HasForms
             Forms\Components\Section::make('Sign-in codes')
                 ->description('People sign in, and create their account, with a 6-digit code. Email codes are free and always on.')
                 ->schema([
-                    Forms\Components\Toggle::make('whatsapp')->label('Also send codes by WhatsApp')
-                        ->helperText('Each code is a paid WhatsApp message from Meta. Off: the sign-in page asks for an email address only.'),
+                    Forms\Components\Toggle::make('whatsapp')->label('Let people sign in with their phone number (codes by WhatsApp)')
+                        ->helperText('Each code is a paid WhatsApp message from Meta. Off: people sign in with their email only, by a free email code or email and password; phone numbers can\'t be used to sign in.'),
                     Forms\Components\Placeholder::make('note')->hiddenLabel()->content(new HtmlString(self::note())),
                 ]),
         ]);
@@ -84,10 +84,10 @@ class SignInSettings extends Page implements HasForms
         $connected = config('lotlink.whatsapp_driver') === 'meta'
             ? 'WhatsApp is connected (Meta Cloud API).'
             : '<strong>WhatsApp isn\'t connected yet</strong> (WHATSAPP_DRIVER=log): keep this off until the Meta account, number and the <code>login_code</code> template are approved.';
-        $phoneOnly = User::query()->whereNotNull('phone')->whereNull('email')->whereNull('password')->whereNull('google_id')->count();
+        $phoneOnly = User::query()->whereNotNull('phone')->whereNull('email')->count();
 
         return '<div style="display:grid;gap:8px;font-size:14px"><div>'.$connected.'</div>'
-            .'<div>While it\'s off, people who signed up with only a WhatsApp number can\'t get a code: '
-            .$phoneOnly.' '.str('account')->plural($phoneOnly).' have no email, password or Google. Other WhatsApp messages (bookings, receipts, alerts) are not affected by this switch.</div></div>';
+            .'<div>While it\'s off, people who signed up with only a WhatsApp number can\'t sign in until they have an email: '
+            .$phoneOnly.' '.str('account')->plural($phoneOnly).' have no email. Other WhatsApp messages (bookings, receipts, alerts) are not affected by this switch.</div></div>';
     }
 }

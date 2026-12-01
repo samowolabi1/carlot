@@ -1,5 +1,6 @@
 <?php
 
+use App\Domain\Accounts\Actions\LogInWithPassword;
 use App\Domain\Accounts\Models\OtpCode;
 use App\Domain\Accounts\Models\User;
 use App\Domain\Accounts\Support\SignInOptions;
@@ -27,6 +28,27 @@ it('sends no WhatsApp code while it is off, on the web and in the API', function
     $this->postJson('/api/v1/auth/code', ['phone' => '0803 123 4412'])->assertUnprocessable()->assertJsonValidationErrors('phone');
 
     expect($this->whatsapp->sent)->toBeEmpty()->and($this->sms->sent)->toBeEmpty()->and(OtpCode::count())->toBe(0);
+});
+
+it('signs people in with email and password only while it is off, on the web and in the API', function () {
+    $ada = User::factory()->create(['email' => 'ada@example.com', 'phone' => '+2348031234412', 'password' => 'lagos2026cars']);
+
+    $this->post(route('login.password'), ['login' => '0803 123 4412', 'password' => 'lagos2026cars'])
+        ->assertSessionHasErrors(['login' => LogInWithPassword::EMAIL_ONLY]);
+    $this->postJson('/api/v1/auth/password', ['login' => '0803 123 4412', 'password' => 'lagos2026cars', 'device_name' => 'iPhone'])
+        ->assertUnprocessable()->assertJsonValidationErrors('login');
+    $this->assertGuest();
+
+    $this->post(route('login.password'), ['login' => 'ada@example.com', 'password' => 'lagos2026cars'])->assertRedirect();
+    $this->assertAuthenticatedAs($ada);
+});
+
+it('lets phone numbers sign in again when an admin turns WhatsApp sign-in on', function () {
+    SignInOptions::setWhatsappCodes(true);
+    $ada = User::factory()->create(['email' => 'ada@example.com', 'phone' => '+2348031234412', 'password' => 'lagos2026cars']);
+
+    $this->post(route('login.password'), ['login' => '0803 123 4412', 'password' => 'lagos2026cars'])->assertRedirect();
+    $this->assertAuthenticatedAs($ada);
 });
 
 it('still signs people up by email while it is off', function () {
@@ -58,7 +80,7 @@ it('lets an admin switch WhatsApp codes on and off, audit-logged', function () {
 
 it('keeps the sign-in settings page for admins only', function () {
     $this->actingAs(User::factory()->create())->get('/admin/settings/sign-in')->assertForbidden();
-    $this->actingAs(User::factory()->admin()->create())->get('/admin/settings/sign-in')->assertOk()->assertSee('Also send codes by WhatsApp');
+    $this->actingAs(User::factory()->admin()->create())->get('/admin/settings/sign-in')->assertOk()->assertSee('Let people sign in with their phone number');
 });
 
 it('onboards sellers by email while WhatsApp codes are off', function () {

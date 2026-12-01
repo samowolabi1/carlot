@@ -109,8 +109,34 @@ function submitPassword() {
         <template v-else>
             <form class="flex flex-col gap-4" @submit.prevent="submitPassword">
                 <label class="field-label">
-                    {{ whatsapp ? 'Email or WhatsApp number' : 'Email or phone number' }}
-                    <input v-field="{ kind: 'text', max: 190 }" ref="loginInput" v-model="passwordForm.login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus class="field" placeholder="you@example.com or 0803 123 4567" />
+                    {{ whatsapp ? 'Email or WhatsApp number' : 'Email' }}
+                    <input
+                        v-if="whatsapp"
+                        v-field="{ kind: 'text', max: 190 }"
+                        ref="loginInput"
+                        v-model="passwordForm.login"
+                        type="text"
+                        autocomplete="username"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        required
+                        autofocus
+                        class="field"
+                        placeholder="you@example.com or 0803 123 4567"
+                    />
+                    <input
+                        v-else
+                        v-field="'email'"
+                        ref="loginInput"
+                        v-model="passwordForm.login"
+                        type="email"
+                        inputmode="email"
+                        autocomplete="username"
+                        required
+                        autofocus
+                        class="field"
+                        placeholder="you@example.com"
+                    />
                     <InputError :message="passwordForm.errors.login" />
                 </label>
                 <label class="field-label">

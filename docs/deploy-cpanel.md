@@ -103,8 +103,9 @@ To fill the site with example sellers, cars (with photos), buyers, lenders and r
 application): optionally set `DEMO_PASSWORD="…"` (12+ characters) in `.env`, then open **/admin → System → Demo data**
 and press **Load demo data** (or create an empty file `caryard/storage/app/load-demo-data` in File Manager). Within a
 few minutes the cron job loads it; the page (and `storage/logs/auto-update.log`) then lists the demo sign-ins: sellers
-`0800 000 0101` to `0800 000 0104`, buyers `buyer@demo.test`, `buyer2@demo.test` and `0803 555 0777`, inspector
-`0800 000 0200` and lender `lender@lotlink.test`, all with `DEMO_PASSWORD` (or the random password shown there). Sign in
+`ade@demo.test`, `lekki@demo.test`, `capital@demo.test` and `gardencity@demo.test`, buyers `buyer@demo.test`,
+`buyer2@demo.test` and `tunde@demo.test`, inspector `inspector@demo.test` and lender `lender@lotlink.test`, all with
+`DEMO_PASSWORD` (or the random password shown there). Sign in
 at `/login` → **Sign in with a password**; admins can also use **Log in as** on a seller. The people and businesses are
 made up.
 

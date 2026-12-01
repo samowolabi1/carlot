@@ -44,13 +44,13 @@ final class LoadDemoData
 
         $accounts = [];
         foreach (DemoMarketplaceSeeder::LOTS as $lot) {
-            $accounts[] = [$lot['phone'], "seller, {$lot['name']}"];
+            $accounts[] = [$lot['email'], "seller, {$lot['name']}"];
         }
-        $accounts[] = [DemoTrustSeeder::REVIEWS[0][0], 'buyer, '.DemoTrustSeeder::REVIEWS[0][1]];
+        $accounts[] = [DemoTrustSeeder::EMAILS[DemoTrustSeeder::REVIEWS[0][0]], 'buyer, '.DemoTrustSeeder::REVIEWS[0][1]];
         foreach (DemoActivitySeeder::BUYERS as $buyer) {
             $accounts[] = [$buyer['email'], "buyer, {$buyer['name']}"];
         }
-        $accounts[] = [DemoTrustSeeder::INSPECTOR_PHONE, 'independent inspector'];
+        $accounts[] = [DemoTrustSeeder::INSPECTOR_EMAIL, 'independent inspector'];
         $accounts[] = ['lender@lotlink.test', 'lender, Kobo Motor Finance portal'];
 
         $lines = ['Demo data loaded: 4 sellers, their cars with photos, 2 lenders, reviews, an inspection, and sales, books, chats and bookings at Ade Motors.'];

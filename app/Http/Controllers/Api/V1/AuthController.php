@@ -63,7 +63,7 @@ class AuthController extends Controller
         return $this->issue($user, $data['device_name']);
     }
 
-    /** POST /api/v1/auth/password: email or phone and password (accounts that added one). */
+    /** POST /api/v1/auth/password: email (or phone, while phone sign-in is on) and password (accounts that added one). */
     public function password(Request $request, LogInWithPassword $logIn): JsonResponse
     {
         $data = $request->validate([

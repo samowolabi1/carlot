@@ -32,6 +32,11 @@ class DemoTrustSeeder extends Seeder
 
     public const INSPECTOR_PHONE = '+2348000000200';
 
+    public const INSPECTOR_EMAIL = 'inspector@demo.test';
+
+    /** Emails to sign in with (phone sign-in is off by default). */
+    public const EMAILS = ['+2348035550777' => 'tunde@demo.test', '+2348035550778' => 'ada.obi@demo.test', '+2348035550779' => 'musa@demo.test'];
+
     public function run(): void
     {
         // On a server only through LoadDemoData (storage/app/load-demo-data), which sets lotlink.demo_allowed.
@@ -46,6 +51,7 @@ class DemoTrustSeeder extends Seeder
 
         foreach (self::REVIEWS as $i => [$phone, $name, $rating, $tags, $body]) {
             $buyer = User::firstOrCreate(['phone' => $phone], ['name' => $name, 'phone_verified_at' => now()]);
+            self::giveEmail($buyer, self::EMAILS[$phone]);
             $start = now()->subDays(10 + $i * 4)->setTime(10, 0);
             $visit = Appointment::withoutGlobalScopes()->where('lot_id', $lot->id)->where('customer_id', $buyer->id)->where('status', AppointmentStatus::Completed)->first()
                 ?? tap(new Appointment, fn (Appointment $a) => $a->forceFill([
@@ -69,5 +75,13 @@ class DemoTrustSeeder extends Seeder
 
         $inspector = User::firstOrCreate(['phone' => self::INSPECTOR_PHONE], ['name' => 'Tayo Bello', 'phone_verified_at' => now()]);
         $inspector->forceFill(['inspector_since' => $inspector->inspector_since ?? now(), 'inspector_company' => 'AutoCheck NG'])->save();
+        self::giveEmail($inspector, self::INSPECTOR_EMAIL);
+    }
+
+    private static function giveEmail(User $user, string $email): void
+    {
+        if ($user->email === null && User::where('email', $email)->doesntExist()) {
+            $user->forceFill(['email' => $email, 'email_verified_at' => now()])->save();
+        }
     }
 }

@@ -17,7 +17,7 @@ JSON API for the CarYard mobile app, at `/api/v1`. Authentication is a Sanctum b
 |---|---|---|---|
 | POST | `/auth/code` | `phone` (e.g. `0803 123 4567`), or `method: "email"` + `email`; optional `channel: "sms"` | Sends a 6-digit code. `202 {sent_to, channel}`. While WhatsApp codes are off (/admin → Settings → Sign-in, the default) a `phone` gets `422` on `phone`: ask for an email. |
 | POST | `/auth/token` | the same `phone`/`email` + `code` + `device_name` | Checks the code (creates the account if new). `201 {token, token_type, expires_at, data: user, needs_name}` |
-| POST | `/auth/password` | `login` (email or phone), `password`, `device_name` | For accounts that added a password. 5 tries a minute. |
+| POST | `/auth/password` | `login` (email; a phone number only while WhatsApp sign-in is on in /admin → Settings → Sign-in), `password`, `device_name` | For accounts that added a password. 5 tries a minute. |
 | DELETE | `/auth/token` | | Signs this device out. |
 | GET | `/me` | | The user: `ulid, name, phone, email, role, has_password, google_connected, lots[{slug, name, role, status}]` |
 | PATCH | `/me` | `name` | New accounts add their name (`needs_name`). |
