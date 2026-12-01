@@ -2,6 +2,10 @@
 <style>
     /* Long links and references wrap instead of spilling past the screen. */
     .fi-main { overflow-wrap: break-word; }
+    /* A thin, quiet scrollbar on the menu instead of the system's wide one. */
+    .fi-sidebar-nav { scrollbar-width: thin; scrollbar-color: rgb(0 0 0 / 0.14) transparent; }
+    .fi-sidebar-nav:hover { scrollbar-color: rgb(0 0 0 / 0.28) transparent; }
+    .dark .fi-sidebar-nav { scrollbar-color: rgb(255 255 255 / 0.16) transparent; }
     /* 44 px tap targets on phones (Filament's controls are 36 px). */
     @media (max-width: 639px) {
         .fi-icon-btn { min-width: 44px; min-height: 44px; }

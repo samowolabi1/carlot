@@ -77,6 +77,30 @@
     }
 }
 
+/* The forest side menus (seller and lender): a thin scrollbar in the menu's own colours instead of the system's wide grey one
+   with arrow buttons. It brightens a little while the pointer is over the menu. Phones keep their overlay scrollbars. */
+@utility scroll-dark {
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.16) transparent;
+    &:hover {
+        scrollbar-color: rgb(255 255 255 / 0.32) transparent;
+    }
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: rgb(255 255 255 / 0.16);
+    }
+    &:hover::-webkit-scrollbar-thumb {
+        background: rgb(255 255 255 / 0.32);
+    }
+}
+
 /* A sideways-scrolling row of chips or cards: no scrollbar, and never a vertical scroll. Chips with `tap` reach 4 px above
    and below a 36 px row, which made such rows scroll up and down too (a small scrollbar beside them); the padding keeps
    that touch area inside the row. Not for wide tables, which keep their scrollbar. */
