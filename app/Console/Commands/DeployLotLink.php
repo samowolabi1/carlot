@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Domain\System\Support\MediaLocation;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 use Throwable;
@@ -49,6 +50,9 @@ class DeployLotLink extends Command
             $this->call('filament:optimize');
             $this->call('queue:restart');
             $this->call('sitemap:generate');
+            if (($moved = MediaLocation::relocate()) > 0) {
+                $this->info("Copied {$moved} photo files into the folder the site serves.");
+            }
         } catch (Throwable $e) {
             $this->error($e->getMessage());
             $this->call('up');

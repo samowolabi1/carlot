@@ -9,6 +9,7 @@ use App\Domain\Inventory\Actions\PublishVehicle;
 use App\Domain\Inventory\Actions\SaveVehicleDetails;
 use App\Domain\Inventory\Actions\SaveVehicleIdentity;
 use App\Domain\Inventory\Actions\SaveVehiclePrice;
+use App\Domain\Inventory\Enums\MediaStatus;
 use App\Domain\Inventory\Models\Feature;
 use App\Domain\Inventory\Models\Make;
 use App\Domain\Inventory\Models\Vehicle;
@@ -18,6 +19,7 @@ use App\Domain\Lots\Enums\LotStatus;
 use App\Domain\Lots\Models\Lot;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use RuntimeException;
 
@@ -146,12 +148,17 @@ class DemoMarketplaceSeeder extends Seeder
             // Already there (it may have orders and chats): refresh its details, and swap drawn photos for real ones.
             app(SaveVehicleDetails::class)->run($vehicle, $details);
             // Drawn placeholders are exactly 1600x1000; anything else is already a real photo.
-            $drawn = $vehicle->media()->get()->every(fn ($m) => (int) $m->width === 1600 && (int) $m->height === 1000);
-            if ($photos !== [] && $drawn) {
-                foreach ($vehicle->media()->get() as $media) {
-                    app(ArrangeVehicleMedia::class)->delete($vehicle, $media);
+            $media = $vehicle->media()->get();
+            $drawn = $media->every(fn ($m) => (int) $m->width === 1600 && (int) $m->height === 1000);
+            // Photos that never finished, or whose files aren't in the image folder (an earlier load saved them where the site
+            // couldn't serve them): put them back.
+            $disk = Storage::disk(config('lotlink.media_disk'));
+            $broken = $media->isEmpty() || $media->contains(fn ($m) => $m->status !== MediaStatus::Ready || $m->path === null || ! $disk->exists($m->path));
+            if (($photos !== [] && $drawn) || $broken) {
+                foreach ($media as $old) {
+                    app(ArrangeVehicleMedia::class)->delete($vehicle, $old);
                 }
-                $this->attach($vehicle, $photos);
+                $this->attach($vehicle, $photos ?: [$this->photo($c['rgb'], 0), $this->photo($c['rgb'], 1)]);
             }
 
             return;

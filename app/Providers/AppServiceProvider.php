@@ -43,6 +43,7 @@ use App\Domain\Social\Gateways\LogSocialPublisher;
 use App\Domain\Social\Gateways\MetaSocialPublisher;
 use App\Domain\Social\Gateways\SocialPublisher;
 use App\Domain\System\AppVersion;
+use App\Domain\System\Support\MediaLocation;
 use App\Domain\Trust\Models\FraudSignal;
 use App\Domain\Trust\Models\LotVerification;
 use App\Domain\Trust\Models\Report;
@@ -123,6 +124,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Model::preventLazyLoading(! $this->app->isProduction());
+
+        // cPanel "method C" (site served from public_html): car photos go where the site can serve them, from web requests,
+        // the cron job and the queue alike (see MediaLocation).
+        MediaLocation::apply();
 
         Notification::extend('phone', fn ($app) => $app->make(PhoneChannel::class));
         Notification::extend('push', fn ($app) => $app->make(PushChannel::class));

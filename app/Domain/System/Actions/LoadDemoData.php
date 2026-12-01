@@ -5,6 +5,7 @@ namespace App\Domain\System\Actions;
 use App\Domain\Accounts\Models\User;
 use App\Domain\Support\PhoneNumber;
 use App\Domain\System\Support\DemoData;
+use App\Domain\System\Support\MediaLocation;
 use Database\Seeders\DemoActivitySeeder;
 use Database\Seeders\DemoMarketplaceSeeder;
 use Database\Seeders\DemoTrustSeeder;
@@ -51,6 +52,8 @@ final class LoadDemoData
         Mail::forgetMailers();
 
         try {
+            MediaLocation::relocate(); // photos an earlier load saved where the site couldn't serve them
+
             return $this->load();
         } finally {
             config($real);

@@ -5,6 +5,8 @@ namespace App\Domain\System;
 use App\Domain\Accounts\Enums\UserRole;
 use App\Domain\Accounts\Models\User;
 use App\Domain\Admin\Actions\EnsureFirstAdmin;
+use App\Domain\Inventory\Enums\MediaStatus;
+use App\Domain\Inventory\Models\VehicleMedia;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -108,9 +110,40 @@ final class ServerHealth
                 $add('Images', 'Image repository URL', self::OK, Storage::disk($disk)->url('vehicles/…'));
                 $guard = is_file($root.'/.htaccess');
                 $add('Images', 'Scripts blocked in the image folder', $guard ? self::OK : self::WARN, $guard ? '' : 'public/media/.htaccess is missing: re-upload it.');
+
+                // On a web request, the folder the site really serves: photos saved anywhere else never show.
+                $docRoot = request()->server('DOCUMENT_ROOT');
+                $docRoot = is_string($docRoot) ? $docRoot : '';
+                if (! app()->runningInConsole() && $docRoot !== '' && ($web = realpath($docRoot)) !== false) {
+                    $media = realpath($root) ?: $root;
+                    $served = str_starts_with($media.'/', rtrim($web, '/').'/');
+                    $add('Images', 'Photos saved where the site serves them', $served ? self::OK : self::FAIL,
+                        $served ? '' : "Photos are saved in {$media}, but the site serves {$web}. Set MEDIA_ROOT={$web}/media in .env.");
+                    $host = (string) parse_url(Storage::disk($disk)->url('x'), PHP_URL_HOST);
+                    $same = $host === '' || strcasecmp($host, request()->getHost()) === 0;
+                    $add('Images', 'Photo links point at this site', $same ? self::OK : self::FAIL,
+                        $same ? '' : "Photo links use {$host}, but this site is ".request()->getHost().'. Set APP_URL in .env to this site\'s address (https://…).');
+                }
             } else {
                 $add('Images', 'Image repository', self::OK, "{$disk} ({$driver})");
             }
+        }
+
+        // WebP: every car photo is saved as WebP; without it the photos never appear.
+        $webp = function_exists('imagewebp') && (bool) (gd_info()['WebP Support'] ?? false);
+        $add('Images', 'WebP support (GD)', $webp ? self::OK : self::FAIL, $webp ? '' : 'Car photos can\'t be processed: in cPanel → Select PHP Version, turn on the gd extension (with WebP), or ask the host.');
+
+        // Photos whose files are missing from the image folder (first 200 checked).
+        try {
+            $mediaDisk = Storage::disk($disk);
+            $checked = VehicleMedia::query()->where('status', MediaStatus::Ready)->whereNotNull('path')->latest('id')->limit(200)->pluck('path');
+            $missing = $checked->reject(fn ($path) => $mediaDisk->exists((string) $path))->count();
+            if ($checked->isNotEmpty()) {
+                $add('Images', 'Car photo files present', $missing === 0 ? self::OK : self::FAIL,
+                    $missing === 0 ? '' : "{$missing} of the last {$checked->count()} photos have no file in the image folder. Check the two image checks above; for the demo cars, Load demo data again puts them back.");
+            }
+        } catch (Throwable) {
+            // No media table yet (fresh install).
         }
 
         // Cron and queue
