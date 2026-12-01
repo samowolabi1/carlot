@@ -11,8 +11,10 @@ use Database\Seeders\DemoTrustSeeder;
 use Database\Seeders\PlanSeeder;
 use Database\Seeders\VehicleCatalogueSeeder;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 /**
  * Demo data on a server without a terminal: an empty storage/app/load-demo-data makes the cron job (lotlink:auto-update)
@@ -23,8 +25,31 @@ use Illuminate\Support\Str;
  */
 final class LoadDemoData
 {
-    /** @return list<string> lines for the log: what was loaded and how to sign in */
+    /**
+     * From the admin page (in the request) or the cron job. One load at a time: a second one waits for nothing and says so.
+     *
+     * @return list<string> lines for the log: what was loaded and how to sign in
+     */
     public function run(): array
+    {
+        $lock = Cache::lock('lotlink:demo-data', 900);
+        if (! $lock->get()) {
+            throw new RuntimeException('The demo data is already loading. Give it a minute or two, then refresh.');
+        }
+
+        // Photos for 16 cars take a minute or two on shared hosting: don't stop half way if the page is closed.
+        @set_time_limit(0);
+        @ignore_user_abort(true);
+
+        try {
+            return $this->load();
+        } finally {
+            $lock->release();
+        }
+    }
+
+    /** @return list<string> */
+    private function load(): array
     {
         // The seeders process photos straight away (sync queue); put the queue back afterwards for the rest of the cron run.
         $queue = (string) config('queue.default');

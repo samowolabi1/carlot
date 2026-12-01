@@ -117,14 +117,29 @@ it('lets System admins load and clear demo data in /admin', function () {
     $owner = User::factory()->admin()->create();
     $this->actingAs($owner)->get('/admin/demo-data')->assertOk()->assertSee('No demo data');
 
-    @unlink(storage_path('app/load-demo-data'));
-    Livewire::test(DemoDataPage::class)->callAction('load');
-    expect(is_file(storage_path('app/load-demo-data')))->toBeTrue();
-    @unlink(storage_path('app/load-demo-data'));
+    // A request left for a cron job that isn't running can be cancelled.
+    touch(storage_path('app/load-demo-data'));
+    $this->get('/admin/demo-data')->assertSee('A load is waiting for the cron job')->assertSee("The cron job isn't running", false);
+    Livewire::test(DemoDataPage::class)->callAction('cancel');
+    expect(is_file(storage_path('app/load-demo-data')))->toBeFalse();
 
     (new DemoLenderSeeder)->run();
     Livewire::test(DemoDataPage::class)->assertActionVisible('clear')->callAction('clear');
     expect(Lender::query()->count())->toBe(0)
         ->and(User::where('email', 'lender@lotlink.test')->exists())->toBeFalse()
         ->and(User::whereKey($owner->id)->exists())->toBeTrue();
+});
+
+it('loads the demo straight from /admin, without the cron job', function () {
+    Storage::fake(config('lotlink.media_disk'));
+    Storage::fake('local');
+    config(['lotlink.share_cards' => false]);
+    $this->actingAs(User::factory()->admin()->create());
+    touch(storage_path('app/load-demo-data'));
+
+    Livewire::test(DemoDataPage::class)->callAction('load')->assertNotified('Demo data loaded');
+
+    expect(DemoData::present())->toBeTrue()
+        ->and(Lot::withoutGlobalScopes()->where('name', 'Ade Motors')->exists())->toBeTrue()
+        ->and(is_file(storage_path('app/load-demo-data')))->toBeFalse();
 });

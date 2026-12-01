@@ -5,10 +5,22 @@
         only the demo records go, real sellers, buyers and lenders are never touched.
     </p>
 
+    @if ($status['waiting'])
+        <x-filament::section heading="A load is waiting for the cron job">
+            <p class="text-sm">
+                Requested {{ $status['waiting'] }} with <code>storage/app/load-demo-data</code>.
+                @if ($status['cron'])
+                    The cron job is running (last run {{ $status['cron'] }}), so it should start within a minute.
+                @else
+                    <strong>The cron job isn't running</strong>, so it won't start by itself. Press <strong>Load demo data</strong> above to load it now,
+                    and see <em>System health</em> for how to set up the cron job (it also sends emails and processes photos).
+                @endif
+            </p>
+        </x-filament::section>
+    @endif
+
     <x-filament::section heading="What's here now">
-        @if ($status['loading'])
-            <p class="text-sm"><x-filament::badge color="warning">Loading</x-filament::badge> The cron job is loading the demo data. Refresh in a few minutes.</p>
-        @elseif ($status['present'])
+        @if ($status['present'])
             <ul class="grid gap-1 text-sm">
                 <li><strong>{{ $status['sellers'] }}</strong> demo sellers with <strong>{{ $status['cars'] }}</strong> cars</li>
                 <li><strong>{{ $status['lenders'] }}</strong> demo lenders</li>
@@ -30,6 +42,7 @@
     @endif
 
     <p class="text-sm text-gray-500 dark:text-gray-400">
+        Loading runs straight away and takes about a minute; keep the page open until it says it's done.
         Without this page: an empty file <code>storage/app/load-demo-data</code> loads the demo and <code>storage/app/clear-demo-data</code> clears it
         (the cron job does it within a minute; see <code>storage/logs/auto-update.log</code>). With a terminal: <code>php artisan lotlink:demo-data load|clear</code>.
     </p>
