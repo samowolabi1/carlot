@@ -84,7 +84,13 @@ class DemoDataPage extends Page
 
                         return;
                     }
-                    Notification::make()->title('Demo data loaded')->body($lines[0] ?? null)->success()->send();
+                    $photos = collect($lines)->first(fn (string $line) => str_starts_with($line, 'Photos:')) ?? '';
+                    if (str_contains($photos, "couldn't be made")) {
+                        Notification::make()->title('Demo data loaded, but the car photos could not be made')->body($photos)->warning()->persistent()->send();
+
+                        return;
+                    }
+                    Notification::make()->title('Demo data loaded')->body(trim(($lines[0] ?? '').' '.$photos))->success()->send();
                 }),
             Action::make('cancel')->authorize(fn (): bool => static::canAccess())->label('Cancel the waiting request')->color('gray')
                 ->visible(fn () => is_file(self::loadRequest()))

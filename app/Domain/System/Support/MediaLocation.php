@@ -21,7 +21,11 @@ final class MediaLocation
         try {
             $web = self::webPublicPath(); // first: a web request notes its folder for the cron job and queue
             $disk = (string) config('lotlink.media_disk');
-            if (config("filesystems.disks.{$disk}.driver") !== 'local' || ! self::isDefault((string) config("filesystems.disks.{$disk}.root"))) {
+            if (config("filesystems.disks.{$disk}.driver") !== 'local') {
+                return;
+            }
+            self::followLocalAddress($disk);
+            if (! self::isDefault((string) config("filesystems.disks.{$disk}.root"))) {
                 return;
             }
 
@@ -30,6 +34,23 @@ final class MediaLocation
             }
         } catch (Throwable) {
             // Never stop the site over this: photos keep the configured folder.
+        }
+    }
+
+    /**
+     * On a computer (APP_ENV=local), photo links follow the address in the browser: APP_URL is often http://localhost
+     * while the site is opened at http://127.0.0.1:8000 or http://carlot.test, and then every photo link was broken.
+     * Only when MEDIA_URL isn't set. Live sites keep APP_URL (System health flags a mismatch there).
+     */
+    private static function followLocalAddress(string $disk): void
+    {
+        if (app()->runningInConsole() || ! app()->environment('local')) {
+            return;
+        }
+        $url = rtrim((string) config("filesystems.disks.{$disk}.url"), '/');
+        $here = request()->getSchemeAndHttpHost();
+        if ($url === rtrim((string) config('app.url'), '/').'/media' && $url !== $here.'/media') {
+            config(["filesystems.disks.{$disk}.url" => $here.'/media']);
         }
     }
 

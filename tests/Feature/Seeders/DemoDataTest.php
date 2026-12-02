@@ -48,7 +48,7 @@ it('loads the demo on a server and gives the demo accounts DEMO_PASSWORD', funct
         ->and(Vehicle::withoutGlobalScopes()->count())->toBe(16)
         ->and(Hash::check('demo-password-2026', User::where('phone', '+2348000000101')->sole()->password))->toBeTrue()
         ->and(Hash::check('demo-password-2026', User::where('email', 'lender@lotlink.test')->sole()->password))->toBeTrue()
-        ->and(implode("\n", $lines))->toContain('ade@demo.test (seller, Ade Motors)')->not->toContain('demo-password-2026')
+        ->and(implode("\n", $lines))->toContain('ade@demo.test (seller, Ade Motors)')->toContain('Photos: ')->not->toContain("couldn't be made")->not->toContain('demo-password-2026')
         ->and(config('queue.default'))->toBe($queue)
         ->and(config('lotlink.whatsapp_driver'))->toBe($whatsapp)
         ->and(config('mail.default'))->toBe($mail)

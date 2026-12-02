@@ -119,10 +119,11 @@ final class ServerHealth
                     $served = str_starts_with($media.'/', rtrim($web, '/').'/');
                     $add('Images', 'Photos saved where the site serves them', $served ? self::OK : self::FAIL,
                         $served ? '' : "Photos are saved in {$media}, but the site serves {$web}. Set MEDIA_ROOT={$web}/media in .env.");
-                    $host = (string) parse_url(Storage::disk($disk)->url('x'), PHP_URL_HOST);
-                    $same = $host === '' || strcasecmp($host, request()->getHost()) === 0;
+                    $link = parse_url(Storage::disk($disk)->url('x'));
+                    $host = ($link['host'] ?? '').(isset($link['port']) ? ':'.$link['port'] : '');
+                    $same = $host === '' || strcasecmp($host, request()->getHttpHost()) === 0;
                     $add('Images', 'Photo links point at this site', $same ? self::OK : self::FAIL,
-                        $same ? '' : "Photo links use {$host}, but this site is ".request()->getHost().'. Set APP_URL in .env to this site\'s address (https://…).');
+                        $same ? '' : "Photo links use {$host}, but this site is ".request()->getHttpHost().'. Set APP_URL in .env to this site\'s address (as it appears in the browser).');
                 }
             } else {
                 $add('Images', 'Image repository', self::OK, "{$disk} ({$driver})");

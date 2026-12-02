@@ -1,5 +1,7 @@
-# LotLink image repository: uploaded images only. Never run scripts from here, never list folders.
-Options -Indexes -ExecCGI
+# CarYard image repository: uploaded images only. Never run scripts from here, never list folders.
+# Only -Indexes here: many cPanel hosts don't allow other Options in .htaccess and then answer 500 for every image.
+# Scripts are stopped by the handler and file rules below instead.
+Options -Indexes
 <IfModule mod_php.c>
     php_flag engine off
 </IfModule>

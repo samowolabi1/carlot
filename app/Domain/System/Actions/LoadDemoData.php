@@ -3,6 +3,9 @@
 namespace App\Domain\System\Actions;
 
 use App\Domain\Accounts\Models\User;
+use App\Domain\Inventory\Enums\MediaStatus;
+use App\Domain\Inventory\Models\Vehicle;
+use App\Domain\Inventory\Models\VehicleMedia;
 use App\Domain\Support\PhoneNumber;
 use App\Domain\System\Support\DemoData;
 use App\Domain\System\Support\MediaLocation;
@@ -62,6 +65,21 @@ final class LoadDemoData
         }
     }
 
+    /** How the demo cars' photos came out, with the reason when some couldn't be made (the admin page shows it as a warning). */
+    public static function photoReport(): string
+    {
+        $vehicleIds = Vehicle::withoutGlobalScopes()->whereIn('lot_id', DemoData::lots()->select('id'))->pluck('id');
+        $media = VehicleMedia::query()->whereIn('vehicle_id', $vehicleIds)->get(['status', 'error']);
+        $ready = $media->where('status', MediaStatus::Ready)->count();
+        $failed = $media->where('status', MediaStatus::Failed);
+
+        if ($failed->isEmpty()) {
+            return "Photos: {$ready} ready.";
+        }
+
+        return "Photos: {$failed->count()} of {$media->count()} couldn't be made. ".($failed->first()->error ?? '');
+    }
+
     /** @return list<string> */
     private function load(): array
     {
@@ -103,6 +121,7 @@ final class LoadDemoData
         $lines[] = mb_strlen($chosen) >= 12
             ? 'Sign in with the password at /login → "Sign in with a password": DEMO_PASSWORD from .env.'
             : "Sign in with the password at /login → \"Sign in with a password\": {$password} (set DEMO_PASSWORD in .env to choose your own).";
+        $lines[] = self::photoReport();
         $lines[] = 'Clear it all in /admin → System → Demo data when the real sellers are in.';
         DemoData::rememberLoad($lines);
 

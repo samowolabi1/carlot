@@ -31,6 +31,14 @@ class ProcessVehicleMedia implements ShouldQueue
 
     public int $timeout = 120;
 
+    public const CANNOT_PROCESS = 'This server can\'t process photos: PHP\'s GD extension with WebP support is off. Turn it on (php.ini: extension=gd; on cPanel: Select PHP Version), then add the photo again.';
+
+    /** PHP can read photos and save them as WebP (GD with WebP support). */
+    public static function canProcess(): bool
+    {
+        return extension_loaded('gd') && function_exists('imagewebp') && (bool) (gd_info()['WebP Support'] ?? false);
+    }
+
     public function __construct(public readonly int $mediaId)
     {
         $this->onQueue('media');
@@ -41,6 +49,13 @@ class ProcessVehicleMedia implements ShouldQueue
         $media = VehicleMedia::with('vehicle')->find($this->mediaId);
 
         if ($media === null || $media->status !== MediaStatus::Processing || $media->original_path === null) {
+            return;
+        }
+
+        // Without PHP's GD extension (with WebP) no photo can be made: say so instead of "could not read that photo".
+        if (! self::canProcess()) {
+            $this->markFailed($media, self::CANNOT_PROCESS);
+
             return;
         }
 
