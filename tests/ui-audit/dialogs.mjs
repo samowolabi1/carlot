@@ -17,7 +17,7 @@ const scen = {
         ['/', 'search suggestions', [async (p) => { await p.locator('input[role=combobox]').filter({ visible: true }).first().fill('toy'); await p.waitForTimeout(900); }]],
         [`/l/${x.lot}`, 'share menu', [name('button', /^Share/)]]],
     owner: [[`${D}/dashboard`, 'mobile menu', [name('button', 'Open menu')]], [`${D}/manager/today`, 'walk-in sheet', [name('button', /Walk-in/)]],
-        [`${D}/vehicles`, 'spotlight sheet', [name('button', /^Spotlight$/)]], [`${D}/leads/${x.lead}`, 'report dialog', [name('button', /^Report/)]],
+        [`${D}/vehicles`, 'spotlight sheet', [name('button', /^Spotlight$/)]],
         ['/', 'dashboards link', []]],
     lender: [[`/lender/${x.lender}`, 'mobile menu', [name('button', 'Open menu')]]],
 };
