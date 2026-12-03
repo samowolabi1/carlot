@@ -31,3 +31,5 @@ Thumbs.db
 
 # Version stamp written into cPanel packages (AppVersion)
 /VERSION
+
+/storage/ui-audit

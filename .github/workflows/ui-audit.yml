@@ -6,6 +6,8 @@ name: UI audit
 # labels that wrap. Findings are shown as annotations on the run, and the full reports are kept as a download.
 on:
   workflow_dispatch:
+  # Also run from CI: Actions -> CI -> Run workflow -> tick "Also run the UI audit".
+  workflow_call:
 
 jobs:
   audit:
