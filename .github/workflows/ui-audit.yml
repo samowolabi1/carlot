@@ -71,16 +71,17 @@ jobs:
       - name: Start the app
         run: |
           # Restarted if it ever stops, and each stop is reported in the findings.
-          nohup bash -c 'while true; do PHP_CLI_SERVER_WORKERS=4 php artisan serve --host=127.0.0.1 --port=8000 >> storage/logs/serve.log 2>&1; echo "SERVER STOPPED (exit $?) at $(date -u +%T)" >> storage/logs/serve.log; sleep 1; done' > /dev/null 2>&1 &
+          # PHP's plain built-in server, one process (its multi-worker mode corrupted memory under a long crawl).
+          nohup bash -c 'while true; do php -d memory_limit=512M -S 127.0.0.1:8000 -t public vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php >> storage/logs/serve.log 2>&1; echo "SERVER STOPPED (exit $?) at $(date -u +%T)" >> storage/logs/serve.log; sleep 1; done' > /dev/null 2>&1 &
           for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:8000/login && break; sleep 1; done
 
       - name: Crawl every page
         run: |
+          node tests/ui-audit/dialogs.mjs > "$RUNNER_TEMP/dialogs.log" 2>&1 || echo "::error title=UI audit: dialogs::$(tail -25 "$RUNNER_TEMP/dialogs.log" | sed ':a;N;$!ba;s/\n/%0A/g')"
           for role in guest buyer owner lender admin; do
             node tests/ui-audit/crawl.mjs $role > "$RUNNER_TEMP/crawl.log" 2>&1 || echo "::error title=UI audit: crawl $role::$(tail -25 "$RUNNER_TEMP/crawl.log" | sed ':a;N;$!ba;s/\n/%0A/g')"
             cat "$RUNNER_TEMP/crawl.log"
           done
-          node tests/ui-audit/dialogs.mjs > "$RUNNER_TEMP/dialogs.log" 2>&1 || echo "::error title=UI audit: dialogs::$(tail -25 "$RUNNER_TEMP/dialogs.log" | sed ':a;N;$!ba;s/\n/%0A/g')"
 
       - name: Findings
         if: always()

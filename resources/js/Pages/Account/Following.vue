@@ -28,7 +28,7 @@ function unfollow(slug: string) {
                 <li v-for="lot in lots" :key="lot.slug" class="flex items-center gap-3 px-4 py-3">
                     <img v-if="lot.logo_url" :src="lot.logo_url" alt="" class="h-11 w-11 rounded-xl object-cover" />
                     <span v-else class="flex h-11 w-11 items-center justify-center rounded-xl bg-forest text-[14px] font-bold text-white">{{ lot.initials }}</span>
-                    <Link :href="lot.url" class="flex min-w-0 grow flex-col text-ink no-underline">
+                    <Link :href="lot.url" class="flex min-h-11 min-w-0 grow flex-col justify-center text-ink no-underline">
                         <span class="truncate font-semibold">{{ lot.name }}</span>
                         <span v-if="lot.city" class="text-[13px] text-muted">{{ lot.city }}</span>
                     </Link>

@@ -75,7 +75,7 @@ function task(t: TaskRow, action: 'done' | 'tomorrow') {
                 <ul v-else class="divide-y divide-divider">
                     <li v-for="w in walkIns" :key="w.ulid" class="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3">
                         <span class="w-12 text-[14px] font-semibold text-muted">{{ w.time }}</span>
-                        <Link v-if="w.customer" :href="route('dealer.manager.customers.show', [lot.slug, w.customer.ulid])" class="flex min-w-0 grow flex-col text-ink no-underline">
+                        <Link v-if="w.customer" :href="route('dealer.manager.customers.show', [lot.slug, w.customer.ulid])" class="flex min-h-11 min-w-0 grow flex-col justify-center text-ink no-underline">
                             <span class="truncate text-[15px] font-semibold">{{ w.customer.name }}</span>
                             <span class="truncate text-[13px] text-muted">{{ w.cars.join(', ') || w.customer.phone_display }}</span>
                         </Link>

@@ -52,7 +52,7 @@ watch(search, () => list.later(() => ({ q: search.value.trim() || undefined })))
             <ul class="divide-y divide-divider">
                 <li v-for="w in walkIns.data" :key="w.ulid" class="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 md:flex-nowrap">
                     <span class="w-32 shrink-0 text-[13px] text-muted">{{ w.when }}</span>
-                    <Link v-if="w.customer" :href="route('dealer.manager.customers.show', [lot.slug, w.customer.ulid])" class="flex min-w-0 grow flex-col text-ink no-underline">
+                    <Link v-if="w.customer" :href="route('dealer.manager.customers.show', [lot.slug, w.customer.ulid])" class="flex min-h-11 min-w-0 grow flex-col justify-center text-ink no-underline">
                         <span class="truncate text-[15px] font-semibold">{{ w.customer.name }}</span>
                         <span class="truncate text-[13px] text-muted">{{ w.customer.phone_display }}<template v-if="w.cars.length"> · {{ w.cars.join(', ') }}</template></span>
                     </Link>
