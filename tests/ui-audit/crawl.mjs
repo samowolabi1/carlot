@@ -1,7 +1,7 @@
 // Full UI audit: every page, every role, phone to desktop. Usage: node audit3.mjs <role>  (WIDTHS env)
 import { createRequire } from 'module';
 import fs from 'fs';
-const require = createRequire(process.cwd() + '/package.json');
+const require = createRequire((process.env.PLAYWRIGHT_DIR || process.cwd()) + '/package.json');
 const { chromium } = require('playwright');
 const S = process.env.AUDIT_DIR || 'storage/ui-audit';
 const B = 'http://127.0.0.1:8000';

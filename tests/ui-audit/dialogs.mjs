@@ -2,7 +2,7 @@
 import { createRequire } from 'module';
 import fs from 'fs';
 import { login } from './crawl.mjs';
-const require = createRequire(process.cwd() + '/package.json');
+const require = createRequire((process.env.PLAYWRIGHT_DIR || process.cwd()) + '/package.json');
 const { chromium } = require('playwright');
 const S = process.env.AUDIT_DIR || 'storage/ui-audit';
 const B = 'http://127.0.0.1:8000';

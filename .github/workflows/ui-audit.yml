@@ -15,6 +15,7 @@ jobs:
     timeout-minutes: 90
     env:
       AUDIT_DIR: ${{ github.workspace }}/storage/ui-audit
+      PLAYWRIGHT_DIR: ${{ github.workspace }}/../playwright
     steps:
       - uses: actions/checkout@v4
 
@@ -29,13 +30,18 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install
+      - name: Install PHP packages
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Build the front end
         run: |
-          composer install --no-interaction --prefer-dist --no-progress
           npm ci
           npm run build
-          npm install --no-save playwright@1.52.0
-          npx playwright install --with-deps chromium
+
+      - name: Install the browser (its own folder, so the app's packages are untouched)
+        run: |
+          npm install --prefix "$PLAYWRIGHT_DIR" playwright@1.52.0 > "$RUNNER_TEMP/pw.log" 2>&1 || { echo "::error title=UI audit: playwright install::$(tail -20 "$RUNNER_TEMP/pw.log" | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
+          "$PLAYWRIGHT_DIR/node_modules/.bin/playwright" install --with-deps chromium > "$RUNNER_TEMP/pwb.log" 2>&1 || { echo "::error title=UI audit: chromium install::$(tail -20 "$RUNNER_TEMP/pwb.log" | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
 
       - name: Set up the app with the demo data
         run: |
@@ -56,9 +62,10 @@ jobs:
             echo "DEMO_PASSWORD=audit-demo-2026"
           } >> .env
           php artisan key:generate
-          php artisan migrate --seed --force
-          php artisan lotlink:demo-data load
-          php artisan tinker --execute "require 'tests/ui-audit/ids.php';"
+          run() { "$@" > "$RUNNER_TEMP/step.log" 2>&1 || { echo "::error title=UI audit: $*::$(tail -25 "$RUNNER_TEMP/step.log" | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }; cat "$RUNNER_TEMP/step.log"; }
+          run php artisan migrate --seed --force
+          run php artisan lotlink:demo-data load
+          run php artisan tinker --execute "require 'tests/ui-audit/ids.php';"
 
       - name: Start the app
         run: |
@@ -67,8 +74,11 @@ jobs:
 
       - name: Crawl every page
         run: |
-          for role in guest buyer owner lender admin; do node tests/ui-audit/crawl.mjs $role; done
-          node tests/ui-audit/dialogs.mjs
+          for role in guest buyer owner lender admin; do
+            node tests/ui-audit/crawl.mjs $role > "$RUNNER_TEMP/crawl.log" 2>&1 || echo "::error title=UI audit: crawl $role::$(tail -25 "$RUNNER_TEMP/crawl.log" | sed ':a;N;$!ba;s/\n/%0A/g')"
+            cat "$RUNNER_TEMP/crawl.log"
+          done
+          node tests/ui-audit/dialogs.mjs > "$RUNNER_TEMP/dialogs.log" 2>&1 || echo "::error title=UI audit: dialogs::$(tail -25 "$RUNNER_TEMP/dialogs.log" | sed ':a;N;$!ba;s/\n/%0A/g')"
 
       - name: Findings
         if: always()
