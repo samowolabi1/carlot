@@ -72,7 +72,7 @@ jobs:
         run: |
           # Restarted if it ever stops, and each stop is reported in the findings.
           # PHP's plain built-in server, one process (its multi-worker mode corrupted memory under a long crawl).
-          nohup bash -c 'while true; do php -d memory_limit=512M -S 127.0.0.1:8000 -t public vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php >> storage/logs/serve.log 2>&1; echo "SERVER STOPPED (exit $?) at $(date -u +%T)" >> storage/logs/serve.log; sleep 1; done' > /dev/null 2>&1 &
+          nohup bash -c 'while true; do (cd public && php -d memory_limit=512M -S 127.0.0.1:8000 ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php) >> storage/logs/serve.log 2>&1; echo "SERVER STOPPED (exit $?) at $(date -u +%T)" >> storage/logs/serve.log; sleep 1; done' > /dev/null 2>&1 &
           for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:8000/login && break; sleep 1; done
 
       - name: Crawl every page
