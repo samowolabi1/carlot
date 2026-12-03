@@ -6,6 +6,8 @@ use App\Domain\Accounts\Models\User;
 use App\Domain\Inventory\Enums\MediaStatus;
 use App\Domain\Inventory\Models\Vehicle;
 use App\Domain\Inventory\Models\VehicleMedia;
+use App\Domain\Legal\Actions\AcceptTerms;
+use App\Domain\Legal\LegalDocuments;
 use App\Domain\Support\PhoneNumber;
 use App\Domain\System\Support\DemoData;
 use App\Domain\System\Support\MediaLocation;
@@ -115,6 +117,10 @@ final class LoadDemoData
             $user = str_contains($login, '@') ? User::where('email', $login)->first() : User::where('phone', $login)->first();
             if ($user) {
                 $user->forceFill(['password' => $password])->save();
+                // Made-up people: accept the Terms for them, so signing in as one opens the app, not the Terms page.
+                if ($user->terms_version !== LegalDocuments::userVersion()) {
+                    app(AcceptTerms::class)->run($user);
+                }
                 $lines[] = '  '.(str_contains($login, '@') ? $login : PhoneNumber::display($login))." ({$who})";
             }
         }

@@ -70,7 +70,8 @@ jobs:
 
       - name: Start the app
         run: |
-          PHP_CLI_SERVER_WORKERS=4 nohup php artisan serve --host=127.0.0.1 --port=8000 > storage/logs/serve.log 2>&1 &
+          # Restarted if it ever stops, and each stop is reported in the findings.
+          nohup bash -c 'while true; do PHP_CLI_SERVER_WORKERS=4 php artisan serve --host=127.0.0.1 --port=8000 >> storage/logs/serve.log 2>&1; echo "SERVER STOPPED (exit $?) at $(date -u +%T)" >> storage/logs/serve.log; sleep 1; done' > /dev/null 2>&1 &
           for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:8000/login && break; sleep 1; done
 
       - name: Crawl every page
@@ -85,6 +86,7 @@ jobs:
         if: always()
         run: |
           python3 tests/ui-audit/annotate.py
+          if grep -q "SERVER STOPPED" storage/logs/serve.log; then echo "::warning title=UI audit: the test server stopped::$(grep -B12 'SERVER STOPPED' storage/logs/serve.log | grep -v 'Accepted\|Closing\|\[200\]\|\[302\]' | tail -30 | sed ':a;N;$!ba;s/\n/%0A/g')"; fi
           grep -E '\.(ERROR|CRITICAL)' storage/logs/laravel.log | cut -c1-400 | sort | uniq -c | head -40 > "$AUDIT_DIR/server-errors.txt" || true
           if [ -s "$AUDIT_DIR/server-errors.txt" ]; then echo "::warning title=UI audit: server errors::$(sed ':a;N;$!ba;s/\n/%0A/g' "$AUDIT_DIR/server-errors.txt")"; fi
 

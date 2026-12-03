@@ -41,7 +41,7 @@ function submit() {
             </template>
             <p class="text-[12px] text-muted">
                 Don't agree? You can still close your account from Account → Privacy and my data, or
-                <Link :href="route('logout')" method="post" as="button" class="font-semibold text-forest underline">sign out</Link>.
+                <Link :href="route('logout')" method="post" as="button" class="tap font-semibold text-forest underline">sign out</Link>.
             </p>
         </form>
     </div>

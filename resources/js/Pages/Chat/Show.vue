@@ -28,14 +28,14 @@ const quick = ['Is the price negotiable?', 'Can I see the papers?', 'Is it still
     <div class="mx-auto flex h-dvh max-w-2xl flex-col bg-ivory md:border-x md:border-line">
         <header class="flex flex-col gap-2.5 border-b border-line bg-white px-4 py-3">
             <div class="flex items-center gap-2.5">
-                <Link :href="route('conversations.index')" aria-label="Back to messages" class="-ml-2 flex h-11 w-11 items-center justify-center text-ink"><Icon name="chevronLeft" :size="22" :stroke-width="2" /></Link>
+                <Link :href="route('conversations.index')" aria-label="Back to messages" class="-ml-2 flex h-11 w-11 shrink-0 items-center justify-center text-ink"><Icon name="chevronLeft" :size="22" :stroke-width="2" /></Link>
                 <img v-if="lot.logo_url" :src="lot.logo_url" alt="" class="h-10 w-10 rounded-xl object-cover" />
                 <span v-else class="flex h-10 w-10 items-center justify-center rounded-xl bg-clay text-[14px] font-bold text-white">{{ lot.initials }}</span>
                 <Link :href="lot.url" class="flex min-h-11 grow flex-col justify-center text-ink no-underline">
                     <h1 class="m-0 font-sans text-[15px] leading-tight font-semibold">{{ lot.name }}</h1>
                     <span class="text-[12px] text-success">{{ chat.typing.value ? 'typing…' : 'Usually replies in minutes' }}</span>
                 </Link>
-                <a v-if="lot.phone" :href="`tel:${lot.phone}`" class="flex h-11 w-11 items-center justify-center text-ink" aria-label="Call the seller"><Icon name="phone" :size="20" /></a>
+                <a v-if="lot.phone" :href="`tel:${lot.phone}`" class="flex h-11 w-11 shrink-0 items-center justify-center text-ink" aria-label="Call the seller"><Icon name="phone" :size="20" /></a>
             </div>
             <div v-if="car" class="flex items-center gap-2.5 rounded-xl bg-ivory p-2">
                 <Link :href="car.url" class="flex min-h-11 min-w-0 grow items-center gap-2.5 text-ink no-underline">
