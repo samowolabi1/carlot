@@ -11,7 +11,8 @@ on:
 
 jobs:
   audit:
-    runs-on: ubuntu-latest
+    # Playwright's browser needs a Ubuntu release it supports (24.04).
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
       AUDIT_DIR: ${{ github.workspace }}/storage/ui-audit
