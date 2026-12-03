@@ -1,0 +1,84 @@
+name: UI audit
+
+# Loads the demo data, then visits every page as a visitor, buyer, seller, lender and admin at seven widths
+# (320 to 1366 px) and opens the phone menus and dialogs. It reports page errors, broken images, sideways
+# scrolling, text spilling out of its box, text under 12 px, tap targets under 44 px on phones and button
+# labels that wrap. Findings are shown as annotations on the run, and the full reports are kept as a download.
+on:
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      AUDIT_DIR: ${{ github.workspace }}/storage/ui-audit
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, intl, gd, zip, sqlite3, pdo_sqlite
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          npm ci
+          npm run build
+          npm install --no-save playwright@1.52.0
+          npx playwright install --with-deps chromium
+
+      - name: Set up the app with the demo data
+        run: |
+          cp .env.example .env
+          touch database/audit.sqlite
+          {
+            echo "APP_ENV=local"
+            echo "APP_URL=http://127.0.0.1:8000"
+            echo "DB_CONNECTION=sqlite"
+            echo "DB_DATABASE=${{ github.workspace }}/database/audit.sqlite"
+            echo "MAIL_MAILER=log"
+            echo "QUEUE_CONNECTION=sync"
+            echo "SCOUT_DRIVER=null"
+            echo "LOTLINK_SHARE_CARDS=false"
+            echo "ADMIN_2FA=false"
+            echo "ADMIN_EMAIL=admin@caryard.test"
+            echo "ADMIN_PASSWORD=audit-password-2026"
+            echo "DEMO_PASSWORD=audit-demo-2026"
+          } >> .env
+          php artisan key:generate
+          php artisan migrate --seed --force
+          php artisan lotlink:demo-data load
+          php artisan tinker --execute "require 'tests/ui-audit/ids.php';"
+
+      - name: Start the app
+        run: |
+          PHP_CLI_SERVER_WORKERS=4 nohup php artisan serve --host=127.0.0.1 --port=8000 > storage/logs/serve.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:8000/login && break; sleep 1; done
+
+      - name: Crawl every page
+        run: |
+          for role in guest buyer owner lender admin; do node tests/ui-audit/crawl.mjs $role; done
+          node tests/ui-audit/dialogs.mjs
+
+      - name: Findings
+        if: always()
+        run: |
+          python3 tests/ui-audit/annotate.py
+          grep -E '\.(ERROR|CRITICAL)' storage/logs/laravel.log | cut -c1-400 | sort | uniq -c | head -40 > "$AUDIT_DIR/server-errors.txt" || true
+          if [ -s "$AUDIT_DIR/server-errors.txt" ]; then echo "::warning title=UI audit: server errors::$(sed ':a;N;$!ba;s/\n/%0A/g' "$AUDIT_DIR/server-errors.txt")"; fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-audit
+          path: |
+            storage/ui-audit
+            storage/logs
