@@ -79,6 +79,21 @@ final class ServerHealth
             $admins = User::where('role', UserRole::Admin)->count();
             $add('App', 'Admin account', $admins > 0 ? self::OK : self::FAIL, $admins > 0 ? "{$admins} admin".($admins > 1 ? 's' : '')
                 : EnsureFirstAdmin::why(Str::lower(trim((string) config('lotlink.first_admin.email'))), (string) config('lotlink.first_admin.password')));
+            // A secret saved under another APP_KEY can't be read: that admin can't pass two-step sign-in until it's reset.
+            $unreadable = User::where('role', UserRole::Admin)->whereNotNull('two_factor_secret')->get(['id', 'email', 'two_factor_secret'])
+                ->reject(function (User $u) {
+                    try {
+                        decrypt((string) $u->two_factor_secret);
+
+                        return true;
+                    } catch (Throwable) {
+                        return false;
+                    }
+                })->pluck('email')->filter()->values()->all();
+            if ($unreadable !== []) {
+                $add('App', 'Admin two-step sign-in', self::FAIL, 'APP_KEY changed since '.implode(', ', $unreadable).' set up the authenticator app, so it cannot be checked. '
+                    .'Reset it in Admin team, or create storage/app/reset-admin-2fa holding that email. Keep APP_KEY the same from now on: it also protects sign-ins and loan applicants\' details.');
+            }
         } catch (Throwable $e) {
             $add('App', 'Database', self::FAIL, $e->getMessage());
         }

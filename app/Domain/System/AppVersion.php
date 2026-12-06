@@ -97,6 +97,12 @@ final class AppVersion
         return is_file($base.'/storage/app/reset-admin-password');
     }
 
+    /** storage/app/reset-admin-2fa (empty, or an admin's email) asks the cron job to clear that admin's two-step sign-in. */
+    public static function twoFactorResetRequested(string $base): bool
+    {
+        return is_file($base.'/storage/app/reset-admin-2fa');
+    }
+
     /** An empty storage/app/load-demo-data asks the cron job to load the demo data (LoadDemoData). */
     public static function demoRequested(string $base): bool
     {
@@ -113,7 +119,7 @@ final class AppVersion
     public static function needsAttention(string $base): bool
     {
         return self::current($base) !== null
-            && (self::pending($base) || self::envChanged($base) || self::envKeyMissing($base) || self::adminResetRequested($base) || self::demoRequested($base) || self::demoClearRequested($base));
+            && (self::pending($base) || self::envChanged($base) || self::envKeyMissing($base) || self::adminResetRequested($base) || self::twoFactorResetRequested($base) || self::demoRequested($base) || self::demoClearRequested($base));
     }
 
     /** Once per upload: forget the previous release's bootstrap caches (they can name classes the new code no longer has). */

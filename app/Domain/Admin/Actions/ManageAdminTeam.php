@@ -14,7 +14,7 @@ use Illuminate\Validation\ValidationException;
 
 /**
  * The admin team, run by owners: invite someone (a new account for their work email), change their role, resend the
- * invite, or remove them (signed out everywhere at once). There is always at least one owner, nobody changes or
+ * invite, reset their two-step sign-in, or remove them (signed out everywhere at once). There is always at least one owner, nobody changes or
  * removes themselves, and every step is audit-logged.
  */
 class ManageAdminTeam
@@ -66,6 +66,18 @@ class ManageAdminTeam
 
         $admin->forceFill(['admin_role' => $role])->save();
         AuditLog::record('admin.team_role_changed', $admin, ['from' => $from?->value, 'to' => $role->value], $owner);
+    }
+
+    /** A lost phone: their authenticator is cleared and they set it up again at the next sign-in (password unchanged). */
+    public function resetTwoFactor(User $owner, User $admin): void
+    {
+        $this->authorise($owner);
+        $this->notSelf($owner, $admin);
+        if (! $admin->isAdmin()) {
+            throw ValidationException::withMessages(['admin' => 'They are not on the admin team.']);
+        }
+
+        app(ResetAdminTwoFactor::class)->run($admin, $owner);
     }
 
     public function remove(User $owner, User $admin): void

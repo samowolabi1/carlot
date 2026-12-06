@@ -12,6 +12,7 @@ use App\Domain\Lots\Actions\CreateLot;
 use App\Filament\Resources\AdminTeamResource\Pages\ListAdminTeam;
 use App\Filament\Resources\LotResource\Pages\ListLots;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Validation\ValidationException;
@@ -152,4 +153,20 @@ it('shows the platform figures (sales, MRR, churn) to owners and finance only', 
         $this->flushSession();
         $this->actingAs(User::factory()->adminAs($role)->create())->get('/admin')->assertOk()->assertDontSee('MRR')->assertDontSee('Platform, last 30 days')->assertSee('Review queue');
     }
+});
+
+it('lets an owner reset another admin\'s two-step sign-in for a lost phone, keeping the password', function () {
+    $ops = User::factory()->adminAs(AdminRole::Operations)->create(['password' => 'kept-password-2026']);
+    $ops->forceFill(['two_factor_secret' => encrypt('SECRET'), 'two_factor_recovery_codes' => encrypt('[]'), 'two_factor_confirmed_at' => now()])->save();
+
+    expect(fn () => app(ManageAdminTeam::class)->resetTwoFactor($this->owner, $this->owner))->toThrow(ValidationException::class)
+        ->and(fn () => app(ManageAdminTeam::class)->resetTwoFactor(User::factory()->adminAs(AdminRole::Support)->create(), $ops))->toThrow(ValidationException::class);
+
+    $this->actingAs($this->owner);
+    Livewire::test(ListAdminTeam::class)->callTableAction('reset2fa', $ops)->assertHasNoTableActionErrors();
+
+    $ops->refresh();
+    expect($ops)->two_factor_secret->toBeNull()->two_factor_recovery_codes->toBeNull()->two_factor_confirmed_at->toBeNull()
+        ->and(Hash::check('kept-password-2026', $ops->password))->toBeTrue()
+        ->and(AuditLog::where('action', 'admin.two_factor_reset')->exists())->toBeTrue();
 });

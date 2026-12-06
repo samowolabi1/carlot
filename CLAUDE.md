@@ -412,7 +412,8 @@ disable `proc_open`, and then they run inside the cron job's process. `ServerHea
 `CommandStarting` hook on `schedule:run`) whenever the package's `VERSION` (written by `build-cpanel.sh`) differs from
 `storage/app/deployed-version`; `AppVersion` also clears stale bootstrap caches and serves an "updating" page meanwhile. The same hook re-caches config
 when `.env` is saved and runs `Admin\Actions\EnsureFirstAdmin` (creates the first admin; takes a corrected `ADMIN_PASSWORD`
-only while the password is still the one from `.env`; `storage/app/reset-admin-password` resets it and its 2FA) and writes
+only while the password is still the one from `.env`; `storage/app/reset-admin-password` resets it and its 2FA; `storage/app/reset-admin-2fa` (empty or an admin's email) clears only 2FA through
+`Admin\Actions\ResetAdminTwoFactor`, which owners also run from Admin team) and writes
 `APP_KEY` back into `.env` if it went missing (the running key, else a new one). `storage/app/load-demo-data` makes it run
 `System\Actions\LoadDemoData` once (the demo seeders allow production only with `lotlink.demo_allowed`, set by it; demo
 accounts get `DEMO_PASSWORD` or a random one); `storage/app/clear-demo-data` runs `ClearDemoData`. Admins do both in /admin → System → Demo data

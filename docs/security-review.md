@@ -48,7 +48,8 @@ On cPanel without a terminal, the cron job (`lotlink:auto-update`) creates the f
 `ADMIN_PASSWORD` (`EnsureFirstAdmin`: 12+ characters outside local, never a default). A corrected `ADMIN_PASSWORD` is applied
 only while the admin's hash is still the one set from `.env` (remembered in `storage/app/first-admin-password`), so a password
 changed in the app is never overwritten. An empty `storage/app/reset-admin-password` resets the password from `.env` and clears
-TOTP, then is deleted. Both need write access to the app's files or `.env`, which already means full control of the site, so
+TOTP, then is deleted; `storage/app/reset-admin-2fa` (empty = `ADMIN_EMAIL`, or an admin's email) clears only TOTP
+(`ResetAdminTwoFactor`, audit-logged, sessions dropped). All need write access to the app's files or `.env`, which already means full control of the site, so
 they add no new attacker capability. Keep `storage/` outside the web root (it is: the document root is `public/`).
 
 ### Things to do outside the code before launch

@@ -72,6 +72,11 @@ You can edit `.env` at any time: within a minute the cron job notices, refreshes
 puts a corrected `ADMIN_PASSWORD` in place, as long as you haven't changed the password in the app yet). Locked out of
 /admin later? Create an empty file `caryard/storage/app/reset-admin-password` in File Manager: on its next run the cron
 job sets the admin's password back to `ADMIN_PASSWORD` and clears two-step sign-in so you can set it up again.
+Only the authenticator app is the problem (a lost phone, or "Your authenticator can't be checked any more" after `APP_KEY`
+changed)? Create `caryard/storage/app/reset-admin-2fa` instead, empty for the `ADMIN_EMAIL` admin or holding another admin's
+email: within a minute that admin's two-step sign-in is cleared and the password stays. Owners can also do it for other admins
+in /admin → System → Admin team → **Reset two-step sign-in**. Keep `APP_KEY` the same across updates: it protects saved
+authenticators, sign-ins and loan applicants' details.
 
 ## 5. The cron job (required, and it does the install)
 

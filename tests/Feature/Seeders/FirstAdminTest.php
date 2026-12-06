@@ -3,6 +3,7 @@
 use App\Domain\Accounts\Enums\UserRole;
 use App\Domain\Accounts\Models\User;
 use App\Domain\Admin\Actions\EnsureFirstAdmin;
+use App\Domain\Admin\Actions\ResetAdminTwoFactor;
 use App\Domain\Admin\AdminRole;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Support\Facades\Hash;
@@ -40,6 +41,7 @@ it('creates the first admin from the settings and keeps their password when seed
 afterEach(function () {
     @unlink(storage_path('app/first-admin-password'));
     @unlink(storage_path('app/reset-admin-password'));
+    @unlink(storage_path('app/reset-admin-2fa'));
 });
 
 it('takes a corrected ADMIN_PASSWORD from .env until the admin changes it in the app', function () {
@@ -84,4 +86,31 @@ it('explains a password cut short by an unquoted #', function () {
     file_put_contents($env, "ADMIN_PASSWORD=\"Lagos#2026Cars!\"\n");
     expect(EnsureFirstAdmin::why('boss@caryardng.com', 'short', $env))->not->toContain('double quotes');
     unlink($env);
+});
+
+it('clears an admin\'s two-step sign-in when asked with a file, keeping the password', function () {
+    $boss = User::factory()->create(['email' => 'boss@caryardng.com', 'role' => UserRole::Admin, 'admin_role' => AdminRole::Owner, 'password' => 'kept-password-2026']);
+    $ops = User::factory()->create(['email' => 'ops@caryardng.com', 'role' => UserRole::Admin, 'admin_role' => AdminRole::Operations]);
+    foreach ([$boss, $ops] as $admin) {
+        $admin->forceFill(['two_factor_secret' => 'SECRET', 'two_factor_confirmed_at' => now()])->save();
+    }
+    config(['lotlink.first_admin.email' => 'boss@caryardng.com']);
+    $file = storage_path(ResetAdminTwoFactor::FILE);
+
+    expect(app(ResetAdminTwoFactor::class)->fromFile())->toBeNull();
+
+    // An email in the file picks that admin; an empty file means ADMIN_EMAIL's.
+    file_put_contents($file, " Ops@CarYardNG.com\n");
+    expect(app(ResetAdminTwoFactor::class)->fromFile())->toContain('ops@caryardng.com')
+        ->and($ops->fresh()->two_factor_confirmed_at)->toBeNull()
+        ->and($boss->fresh()->two_factor_confirmed_at)->not->toBeNull()
+        ->and(is_file($file))->toBeFalse();
+
+    touch($file);
+    app(ResetAdminTwoFactor::class)->fromFile();
+    expect($boss->fresh()->two_factor_secret)->toBeNull()
+        ->and(Hash::check('kept-password-2026', $boss->fresh()->password))->toBeTrue();
+
+    file_put_contents($file, 'nobody@example.com');
+    expect(app(ResetAdminTwoFactor::class)->fromFile())->toContain('skipped');
 });

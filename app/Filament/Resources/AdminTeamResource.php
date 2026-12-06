@@ -102,6 +102,10 @@ class AdminTeamResource extends Resource
                 Tables\Actions\Action::make('resend')->label('Resend invite')->icon('heroicon-o-envelope')->color('gray')
                     ->visible(fn (User $u) => $u->password === null)->requiresConfirmation()
                     ->action(fn (User $u) => self::team(fn (ManageAdminTeam $t, User $owner) => $t->resend($owner, $u), 'Invite sent again')),
+                Tables\Actions\Action::make('reset2fa')->label('Reset two-step sign-in')->icon('heroicon-o-device-phone-mobile')->color('gray')
+                    ->hidden($me)->visible(fn (User $u) => $u->two_factor_confirmed_at !== null)->requiresConfirmation()
+                    ->modalDescription('For a lost or replaced phone. They are signed out and set up their authenticator app again the next time they sign in; their password stays the same.')
+                    ->action(fn (User $u) => self::team(fn (ManageAdminTeam $t, User $owner) => $t->resetTwoFactor($owner, $u), 'Two-step sign-in reset')),
                 Tables\Actions\Action::make('remove')->icon('heroicon-o-user-minus')->color('danger')
                     ->hidden($me)->requiresConfirmation()
                     ->modalDescription('They lose admin access straight away and are signed out everywhere. Their past actions stay in the audit log.')

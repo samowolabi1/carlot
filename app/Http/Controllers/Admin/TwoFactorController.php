@@ -9,6 +9,7 @@ use App\Domain\Sharing\Support\QrCode;
 use App\Domain\Support\Input;
 use App\Http\Controllers\Controller;
 use App\Http\Middleware\RequireAdminTwoFactor;
+use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -18,6 +19,10 @@ use Illuminate\Validation\ValidationException;
 /** Admin two-factor sign-in: set up an authenticator app once, then a code each session. */
 class TwoFactorController extends Controller
 {
+    public const UNREADABLE = 'Your authenticator can\'t be checked any more: the site\'s APP_KEY in .env changed since you set it up. '
+        .'Ask another owner to use "Reset two-step sign-in" in Admin team, or create the file storage/app/reset-admin-2fa '
+        .'in cPanel\'s File Manager (with your admin email in it, or empty for ADMIN_EMAIL); within a minute you can sign in and set it up again.';
+
     public function setup(Request $request): View|RedirectResponse
     {
         $user = $this->admin($request);
@@ -72,7 +77,12 @@ class TwoFactorController extends Controller
         $this->throttle($request, $user);
         $input = trim(Input::text($request, 'code'));
 
-        $ok = Totp::verify((string) decrypt((string) $user->two_factor_secret), $input) || $this->useRecoveryCode($user, $input);
+        try {
+            $ok = Totp::verify((string) decrypt((string) $user->two_factor_secret), $input) || $this->useRecoveryCode($user, $input);
+        } catch (DecryptException) {
+            // Saved under another APP_KEY (a new .env or key): the authenticator can't be checked, only reset.
+            throw ValidationException::withMessages(['code' => self::UNREADABLE]);
+        }
 
         if (! $ok) {
             throw ValidationException::withMessages(['code' => 'That code didn\'t work.']);

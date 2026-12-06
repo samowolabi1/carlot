@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Domain\Admin\Actions\EnsureFirstAdmin;
+use App\Domain\Admin\Actions\ResetAdminTwoFactor;
 use App\Domain\Lots\Models\Plan;
 use App\Domain\System\Actions\ClearDemoData;
 use App\Domain\System\Actions\LoadDemoData;
@@ -36,10 +37,11 @@ class AutoUpdate extends Command
         $pending = AppVersion::pending($base);
         $envChanged = AppVersion::envChanged($base);
         $reset = AppVersion::adminResetRequested($base);
+        $reset2fa = AppVersion::twoFactorResetRequested($base);
         $keyMissing = blank(config('app.key')) || AppVersion::envKeyMissing($base);
         $demo = AppVersion::demoRequested($base);
         $clearDemo = AppVersion::demoClearRequested($base);
-        if ($version === null || (! $pending && ! $envChanged && ! $reset && ! $keyMissing && ! $demo && ! $clearDemo)) {
+        if ($version === null || (! $pending && ! $envChanged && ! $reset && ! $reset2fa && ! $keyMissing && ! $demo && ! $clearDemo)) {
             $this->info('Up to date'.($version ? " ({$version})" : '').'.');
 
             return self::SUCCESS;
@@ -69,6 +71,9 @@ class AutoUpdate extends Command
             }
 
             $this->ensureAdmin();
+            if ($reset2fa) {
+                $this->resetTwoFactor();
+            }
             AppVersion::markEnvApplied($base);
             if ($clearDemo) {
                 $this->clearDemo($base);
@@ -222,6 +227,16 @@ class AutoUpdate extends Command
         $this->log("$ php artisan {$command}\n".trim($output->fetch()));
 
         return $code;
+    }
+
+    /** storage/app/reset-admin-2fa: clear an admin's two-step sign-in (ResetAdminTwoFactor). */
+    private function resetTwoFactor(): void
+    {
+        try {
+            $this->log((string) app(ResetAdminTwoFactor::class)->fromFile());
+        } catch (Throwable $e) {
+            $this->log('Could not reset two-step sign-in: '.$e->getMessage());
+        }
     }
 
     private function log(string $message): void

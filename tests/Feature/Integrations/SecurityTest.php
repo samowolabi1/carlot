@@ -5,6 +5,8 @@ use App\Domain\Accounts\Support\Totp;
 use App\Domain\Lots\Actions\CreateLot;
 use App\Domain\Lots\Models\Lot;
 use App\Domain\Marketplace\Models\SavedSearch;
+use App\Http\Controllers\Admin\TwoFactorController;
+use Illuminate\Encryption\Encrypter;
 
 it('sends security headers, and a nonce-based CSP when it is on', function () {
     $lot = Lot::factory()->active()->create();
@@ -84,4 +86,15 @@ it('lets owners delete only after handing over their lot, and cancels deletion o
     $this->post(route('login.send'), ['phone' => '08035550777']);
     $this->post(route('login.check'), ['code' => $this->lastCode('+2348035550777')]);
     expect($buyer->fresh())->trashed()->toBeFalse()->deletion_requested_at->toBeNull();
+});
+
+it('explains how to reset an authenticator saved under another APP_KEY instead of failing', function () {
+    config(['lotlink.admin_2fa' => true]);
+    $admin = User::factory()->admin()->create();
+    $other = new Encrypter(random_bytes(32), 'AES-256-CBC');
+    $admin->forceFill(['two_factor_secret' => $other->encrypt('SECRET'), 'two_factor_recovery_codes' => $other->encrypt('[]'), 'two_factor_confirmed_at' => now()])->save();
+
+    $this->actingAs($admin)->get(route('admin.2fa.challenge'))->assertOk()->assertSee('Lost your phone or the app?');
+    $this->actingAs($admin)->post(route('admin.2fa.verify'), ['code' => '123456'])
+        ->assertSessionHasErrors(['code' => TwoFactorController::UNREADABLE]);
 });
