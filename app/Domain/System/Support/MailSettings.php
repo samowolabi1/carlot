@@ -191,14 +191,10 @@ final class MailSettings
         $e = Str::lower($error);
 
         return match (true) {
-            Str::contains($e, ['connection could not be established', 'timed out', 'connection refused', 'network is unreachable', 'getaddrinfo'])
-                => 'The site could not reach the mail server: check the host and port, and ask your host whether outgoing mail to other servers (ports 587/465) is blocked. A cPanel email account on this server always works.',
-            Str::contains($e, ['535', 'authentication', 'auth', 'credentials', 'username and password'])
-                => 'The username or password was refused: copy them again from your mail provider (Mailtrap: username "api", password = the domain\'s API token).',
-            Str::contains($e, ['550', '553', '554', 'sender', 'not allowed', 'domain', 'verify'])
-                => 'The sender was refused: the "From" address must be on a domain your mail provider has verified.',
-            Str::contains($e, ['certificate', 'ssl', 'tls', 'crypto'])
-                => 'A secure-connection problem: use TLS with port 587 or SSL with port 465 (not mixed), and the host name the provider gives.',
+            Str::contains($e, ['connection could not be established', 'timed out', 'connection refused', 'network is unreachable', 'getaddrinfo']) => 'The site could not reach the mail server: check the host and port, and ask your host whether outgoing mail to other servers (ports 587/465) is blocked. A cPanel email account on this server always works.',
+            Str::contains($e, ['535', 'authentication', 'auth', 'credentials', 'username and password']) => 'The username or password was refused: copy them again from your mail provider (Mailtrap: username "api", password = the domain\'s API token).',
+            Str::contains($e, ['550', '553', '554', 'sender', 'not allowed', 'domain', 'verify']) => 'The sender was refused: the "From" address must be on a domain your mail provider has verified.',
+            Str::contains($e, ['certificate', 'ssl', 'tls', 'crypto']) => 'A secure-connection problem: use TLS with port 587 or SSL with port 465 (not mixed), and the host name the provider gives.',
             default => '',
         };
     }
