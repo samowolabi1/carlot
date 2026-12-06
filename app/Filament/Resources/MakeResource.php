@@ -27,9 +27,11 @@ class MakeResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-truck';
 
-    protected static ?string $navigationGroup = 'Catalogue';
+    protected static ?string $navigationGroup = 'Marketplace';
 
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 4;
+
+    protected static ?string $navigationLabel = 'Car makes';
 
     public static function form(Form $form): Form
     {

@@ -48,15 +48,14 @@ class AdminPanelProvider extends PanelProvider
                 'gray' => Color::Stone,
             ])
             ->font('DM Sans')
-            // What needs doing first, then the platform, people, money, and setup at the bottom (collapsed).
+            // What needs doing first, then the marketplace (sellers, cars, people and the car catalogue), car loans, talking
+            // to sellers, money (payments, plans and their prices), and the setup groups at the bottom (collapsed).
             ->navigationGroups([
                 NavigationGroup::make('Review queue'),
                 NavigationGroup::make('Marketplace'),
                 NavigationGroup::make('Car loans'),
-                NavigationGroup::make('Support'),
-                NavigationGroup::make('Engagement'),
+                NavigationGroup::make('Support and messages'),
                 NavigationGroup::make('Billing'),
-                NavigationGroup::make('Catalogue')->collapsed(),
                 NavigationGroup::make('Settings')->collapsed(),
                 NavigationGroup::make('System')->collapsed(),
             ])

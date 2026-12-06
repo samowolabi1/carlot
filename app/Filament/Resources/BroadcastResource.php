@@ -42,11 +42,11 @@ class BroadcastResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-megaphone';
 
-    protected static ?string $navigationGroup = 'Engagement';
+    protected static ?string $navigationGroup = 'Support and messages';
 
     protected static ?string $navigationLabel = 'Broadcasts';
 
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 2;
 
     public static function form(Form $form): Form
     {

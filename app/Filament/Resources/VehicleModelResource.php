@@ -32,9 +32,11 @@ class VehicleModelResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-list-bullet';
 
-    protected static ?string $navigationGroup = 'Catalogue';
+    protected static ?string $navigationGroup = 'Marketplace';
 
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 5;
+
+    protected static ?string $navigationLabel = 'Car models';
 
     protected static ?string $modelLabel = 'model';
 

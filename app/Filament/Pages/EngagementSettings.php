@@ -37,7 +37,7 @@ class EngagementSettings extends Page implements HasForms
 
     protected static ?string $navigationIcon = 'heroicon-o-envelope';
 
-    protected static ?string $navigationGroup = 'Engagement';
+    protected static ?string $navigationGroup = 'Support and messages';
 
     protected static ?string $navigationLabel = 'Automated emails';
 
@@ -45,7 +45,7 @@ class EngagementSettings extends Page implements HasForms
 
     protected static ?string $slug = 'engagement/automated-emails';
 
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 3;
 
     protected static string $view = 'filament.pages.engagement-settings';
 
