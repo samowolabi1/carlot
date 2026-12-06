@@ -3,6 +3,7 @@ import LegalFooter from '@/components/LegalFooter.vue';
 import FlashMessage from '@/components/FlashMessage.vue';
 import Icon from '@/components/Icon.vue';
 import Logo from '@/components/Logo.vue';
+import { Link } from '@inertiajs/vue3';
 
 const props = defineProps<{ steps: { key: string; label: string }[]; current: string }>();
 
@@ -12,7 +13,7 @@ const currentIndex = () => props.steps.findIndex((s) => s.key === props.current)
 <template>
     <div class="flex min-h-dvh flex-col bg-ivory lg:flex-row">
         <aside class="flex shrink-0 flex-col gap-7 bg-forest px-6 py-6 text-mist lg:sticky lg:top-0 lg:h-dvh lg:w-[340px] lg:px-9 lg:py-9">
-            <Logo inverse />
+            <Link :href="route('home')" class="inline-flex self-start min-h-11 items-center no-underline" aria-label="CarYard home"><Logo inverse /></Link>
             <div class="flex flex-col gap-1.5">
                 <span class="font-display text-2xl font-bold text-white">Set up your business</span>
                 <span class="text-[14px]">About 10 minutes. You can keep going while we verify you.</span>

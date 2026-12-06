@@ -16,7 +16,7 @@ function submit() {
     <Head title="Terms and privacy" />
     <div class="flex min-h-dvh items-center justify-center bg-ivory px-5 py-10">
         <form class="card flex w-full max-w-md flex-col gap-4 p-6" @submit.prevent="submit">
-            <Logo />
+            <Link :href="route('home')" class="inline-flex self-start min-h-11 items-center no-underline" aria-label="CarYard home"><Logo /></Link>
             <h1 class="text-[26px] leading-tight font-bold">{{ updated ? "We've updated our terms" : 'Before you continue' }}</h1>
             <p class="text-[15px] text-[#4A4D53]">
                 {{ updated ? `Our Terms of Use and Privacy Policy changed on ${effective}.` : 'Please read and accept our Terms of Use and Privacy Policy.' }}

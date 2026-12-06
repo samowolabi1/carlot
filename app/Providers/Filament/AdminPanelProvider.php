@@ -65,7 +65,9 @@ class AdminPanelProvider extends PanelProvider
             // The platform's legal links in the admin too (staff act under the same Terms and Privacy Policy).
             ->renderHook(PanelsRenderHook::FOOTER, fn () => view('filament.legal-footer'))
             // Phones open with the menu drawer closed (public/js/caryard-admin.js; a file, not inline, for the CSP).
-            ->renderHook(PanelsRenderHook::HEAD_START, fn () => new HtmlString('<script src="'.e(asset('js/caryard-admin.js')).'"></script>'))
+            // It also points the logo at the CarYard home page, like everywhere else (homeUrl() would also change where
+            // admins land after signing in); the menu's Dashboard still opens /admin.
+            ->renderHook(PanelsRenderHook::HEAD_START, fn () => new HtmlString('<script src="'.e(asset('js/caryard-admin.js')).'" data-home="'.e(route('home')).'"></script>'))
             ->spa()
             ->sidebarCollapsibleOnDesktop()
             ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
