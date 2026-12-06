@@ -41,7 +41,7 @@ class DemoDataPage extends Page
 
     protected static ?string $slug = 'demo-data';
 
-    protected static ?int $navigationSort = 5;
+    protected static ?int $navigationSort = 4;
 
     protected static string $view = 'filament.pages.demo-data';
 

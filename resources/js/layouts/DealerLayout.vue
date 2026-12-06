@@ -20,38 +20,61 @@ const lot = computed(() => currentLot.value!);
 
 type NavItem = { label: string; icon: IconName; route?: string; match?: string; badge?: () => number; managers?: boolean };
 
-// Items without a route are later sprints; they stay visible so the dashboard matches the designs.
-const nav: NavItem[] = [
-    { label: 'Dashboard', icon: 'grid', route: 'dealer.dashboard' },
-    { label: 'Stock', icon: 'car', route: 'dealer.vehicles.index', match: 'dealer.vehicles.*' },
-    { label: 'Calendar', icon: 'calendar', route: 'dealer.calendar' },
-    { label: 'Leads', icon: 'leads', route: 'dealer.leads.index', match: 'dealer.leads.*', badge: () => currentLot.value?.leads_badge ?? 0 },
-    { label: 'Offers & trade-ins', icon: 'tag', route: 'dealer.offers.index', match: 'dealer.offers.*', badge: () => currentLot.value?.deals_badge ?? 0 },
-    { label: 'Analytics', icon: 'chart', route: 'dealer.analytics', managers: true },
-    { label: 'Advertise', icon: 'megaphone', route: 'dealer.ads.index', match: 'dealer.ads.*', managers: true },
-    { label: 'Reviews', icon: 'star', route: 'dealer.reviews' },
-    { label: 'Mini-site & QR', icon: 'qr', route: 'dealer.minisite' },
-    { label: 'Staff', icon: 'user', route: 'dealer.staff' },
-    { label: 'Billing', icon: 'card', route: 'dealer.billing' },
-    { label: 'Settings', icon: 'settings', route: 'dealer.settings' },
-];
+// The menu in sections, the way a seller's day goes: selling, the Sales Manager for walk-ins and orders, the books (Pro),
+// growing the business, then running it. Items without a route are later sprints shown as "Soon".
+type NavSection = { title?: string; items: NavItem[]; show?: () => boolean };
 
-// Sales Manager (M19): the everyday tools for walk-ins, orders and payments.
-const manager: NavItem[] = [
-    { label: 'Today', icon: 'sun', route: 'dealer.manager.today' },
-    { label: 'Walk-ins', icon: 'walkIn', route: 'dealer.manager.walk-ins.index' },
-    { label: 'Customers', icon: 'book', route: 'dealer.manager.customers.index', match: 'dealer.manager.customers.*' },
-    { label: 'Orders', icon: 'receipt', route: 'dealer.manager.orders.index', match: 'dealer.manager.orders.*' },
-    { label: 'Reports', icon: 'receipt', route: 'dealer.manager.reports', match: 'dealer.manager.reports', managers: true },
-];
-
-// The seller's books (Pro, owners and managers): who cars are bought from, shop expenses, commissions, consignments.
-const books: NavItem[] = [
-    { label: 'Suppliers', icon: 'file', route: 'dealer.books.suppliers.index', match: 'dealer.books.suppliers.*' },
-    { label: 'Expenses', icon: 'clipboard', route: 'dealer.books.expenses.index', match: 'dealer.books.expenses.*' },
-    { label: 'Commissions', icon: 'user', route: 'dealer.books.commissions.index', match: 'dealer.books.commissions.*' },
-    { label: 'Consignments', icon: 'swap', route: 'dealer.books.consignments.index', match: 'dealer.books.consignments.*' },
-];
+const sections = computed<NavSection[]>(() => [
+    { items: [{ label: 'Dashboard', icon: 'grid', route: 'dealer.dashboard' }] },
+    {
+        title: 'Selling',
+        items: [
+            { label: 'Stock', icon: 'car', route: 'dealer.vehicles.index', match: 'dealer.vehicles.*' },
+            { label: 'Leads', icon: 'leads', route: 'dealer.leads.index', match: 'dealer.leads.*', badge: () => currentLot.value?.leads_badge ?? 0 },
+            { label: 'Offers & trade-ins', icon: 'tag', route: 'dealer.offers.index', match: 'dealer.offers.*', badge: () => currentLot.value?.deals_badge ?? 0 },
+            { label: 'Calendar', icon: 'calendar', route: 'dealer.calendar' },
+        ],
+    },
+    {
+        // Sales Manager (M19): the everyday tools for walk-ins, orders and payments.
+        title: 'Sales Manager',
+        items: [
+            { label: 'Today', icon: 'sun', route: 'dealer.manager.today' },
+            { label: 'Walk-ins', icon: 'walkIn', route: 'dealer.manager.walk-ins.index' },
+            { label: 'Customers', icon: 'book', route: 'dealer.manager.customers.index', match: 'dealer.manager.customers.*' },
+            { label: 'Orders', icon: 'receipt', route: 'dealer.manager.orders.index', match: 'dealer.manager.orders.*' },
+            { label: 'Reports', icon: 'receipt', route: 'dealer.manager.reports', match: 'dealer.manager.reports', managers: true },
+        ],
+    },
+    {
+        // The seller's books (Pro, owners and managers): who cars are bought from, shop expenses, commissions, consignments.
+        title: 'Books',
+        show: () => !!lot.value.can_costs,
+        items: [
+            { label: 'Suppliers', icon: 'file', route: 'dealer.books.suppliers.index', match: 'dealer.books.suppliers.*' },
+            { label: 'Expenses', icon: 'clipboard', route: 'dealer.books.expenses.index', match: 'dealer.books.expenses.*' },
+            { label: 'Commissions', icon: 'user', route: 'dealer.books.commissions.index', match: 'dealer.books.commissions.*' },
+            { label: 'Consignments', icon: 'swap', route: 'dealer.books.consignments.index', match: 'dealer.books.consignments.*' },
+        ],
+    },
+    {
+        title: 'Grow',
+        items: [
+            { label: 'Analytics', icon: 'chart', route: 'dealer.analytics', managers: true },
+            { label: 'Advertise', icon: 'megaphone', route: 'dealer.ads.index', match: 'dealer.ads.*', managers: true },
+            { label: 'Mini-site & QR', icon: 'qr', route: 'dealer.minisite' },
+            { label: 'Reviews', icon: 'star', route: 'dealer.reviews' },
+        ],
+    },
+    {
+        title: 'Business',
+        items: [
+            { label: 'Staff', icon: 'user', route: 'dealer.staff' },
+            { label: 'Billing', icon: 'card', route: 'dealer.billing' },
+            { label: 'Settings', icon: 'settings', route: 'dealer.settings' },
+        ],
+    },
+]);
 
 const queue = useOfflineQueue(() => currentLot.value?.slug);
 const install = usePwaInstall();
@@ -59,6 +82,12 @@ const install = usePwaInstall();
 // Analytics and reports are for owners and managers.
 const visible = (item: NavItem) => !item.managers || ['owner', 'manager'].includes(lot.value.role ?? '');
 const isActive = (item: NavItem) => !!item.route && route().current(item.match ?? item.route);
+const shownSections = computed(() =>
+    sections.value
+        .filter((section) => !section.show || section.show())
+        .map((section) => ({ ...section, items: section.items.filter(visible) }))
+        .filter((section) => section.items.length > 0),
+);
 const otherLots = computed(() => lots.value.filter((l) => l.slug !== lot.value.slug));
 const showPendingBanner = computed(() => lot.value.status !== 'active' && !page.url.includes('/onboarding'));
 </script>
@@ -109,8 +138,9 @@ const showPendingBanner = computed(() => lot.value.status !== 'active' && !page.
                 </div>
             </div>
 
-            <div class="flex flex-col gap-0.5">
-                <template v-for="item in nav.filter(visible)" :key="item.label">
+            <div v-for="section in shownSections" :key="section.title ?? 'main'" class="flex flex-col gap-0.5">
+                <span v-if="section.title" class="px-2.5 pb-1 text-[12px] font-semibold tracking-wider text-sage uppercase">{{ section.title }}</span>
+                <template v-for="item in section.items" :key="item.label">
                     <Link
                         v-if="item.route"
                         :href="route(item.route, lot.slug)"
@@ -126,34 +156,6 @@ const showPendingBanner = computed(() => lot.value.status !== 'active' && !page.
                         <span class="ml-auto shrink-0 rounded-full bg-forest-800 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-mist/70 uppercase">Soon</span>
                     </span>
                 </template>
-            </div>
-
-            <div class="flex flex-col gap-0.5">
-                <span class="px-2.5 pb-1 text-[12px] font-semibold tracking-wider text-sage uppercase">Sales Manager</span>
-                <Link
-                    v-for="item in manager.filter(visible)"
-                    :key="item.label"
-                    :href="route(item.route!, lot.slug)"
-                    class="flex h-11 items-center gap-3 rounded-[10px] px-2.5 text-[14px] no-underline"
-                    :class="isActive(item) ? 'bg-forest-700 font-semibold text-white' : 'text-mist hover:text-white'"
-                    :aria-current="isActive(item) ? 'page' : undefined"
-                >
-                    <Icon :name="item.icon" :size="18" /><span class="truncate">{{ item.label }}</span>
-                </Link>
-            </div>
-
-            <div v-if="lot.can_costs" class="flex flex-col gap-0.5">
-                <span class="px-2.5 pb-1 text-[12px] font-semibold tracking-wider text-sage uppercase">Books</span>
-                <Link
-                    v-for="item in books"
-                    :key="item.label"
-                    :href="route(item.route!, lot.slug)"
-                    class="flex h-11 items-center gap-3 rounded-[10px] px-2.5 text-[14px] no-underline"
-                    :class="isActive(item) ? 'bg-forest-700 font-semibold text-white' : 'text-mist hover:text-white'"
-                    :aria-current="isActive(item) ? 'page' : undefined"
-                >
-                    <Icon :name="item.icon" :size="18" /><span class="truncate">{{ item.label }}</span>
-                </Link>
             </div>
 
             <div class="mt-auto flex flex-col gap-0.5 border-t border-forest-600 pt-3">

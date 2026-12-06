@@ -38,7 +38,7 @@ class FinanceSettings extends Page implements HasForms
 
     protected static ?string $navigationGroup = 'Settings';
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 5;
 
     protected static ?string $navigationLabel = 'Finance rates';
 

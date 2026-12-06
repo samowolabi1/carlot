@@ -42,7 +42,7 @@ class AdminTeamResource extends Resource
 
     protected static ?string $slug = 'admin-team';
 
-    protected static ?int $navigationSort = -1;
+    protected static ?int $navigationSort = 0;
 
     protected static ?string $recordRouteKeyName = 'ulid';
 
