@@ -7,6 +7,8 @@ use App\Domain\Accounts\Models\User;
 use App\Domain\Admin\Actions\EnsureFirstAdmin;
 use App\Domain\Inventory\Enums\MediaStatus;
 use App\Domain\Inventory\Models\VehicleMedia;
+use App\Domain\System\Support\ErrorLog;
+use App\Domain\System\Support\MailSettings;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -96,6 +98,17 @@ final class ServerHealth
             }
         } catch (Throwable $e) {
             $add('App', 'Database', self::FAIL, $e->getMessage());
+        }
+        $logFile = ErrorLog::currentFile();
+        $add('App', 'Error log', ErrorLog::writable() ? self::OK : self::FAIL, ErrorLog::writable()
+            ? str_replace(base_path().'/', '', $logFile).' (see System → Error log)'
+            : 'The site can\'t write '.str_replace(base_path().'/', '', $logFile).': errors go to PHP\'s error_log instead. Set storage/logs to 755 and the file to 644, or delete it.');
+        // Saved .env changes only count once the cron job has refreshed the cached settings.
+        $cached = app()->getCachedConfigPath();
+        $envFile = base_path('.env');
+        if (app()->configurationIsCached() && is_file($envFile) && (int) @filemtime($envFile) > (int) @filemtime($cached) + 5) {
+            $add('App', 'Latest .env in use', self::WARN, 'You saved .env after the settings were cached, so the old values are still in use. The cron job applies it within a minute; '
+                .'if it isn\'t running, delete bootstrap/cache/config.php in File Manager.');
         }
         foreach (['storage/app', 'storage/framework/cache', 'storage/framework/sessions', 'storage/framework/views', 'storage/logs', 'bootstrap/cache'] as $dir) {
             $add('App', "{$dir} writable", is_writable(base_path($dir)) ? self::OK : self::FAIL, is_writable(base_path($dir)) ? '' : 'Set the folder to 755 (owned by your cPanel user).');
@@ -197,7 +210,10 @@ final class ServerHealth
 
         // Services
         $mailer = (string) config('mail.default');
-        $add('Services', 'Mail', $mailer === 'log' && $production ? self::FAIL : ($mailer === 'log' ? self::WARN : self::OK), $mailer === 'log' ? 'log: emails (and email sign-in codes) only go to the log. Use smtp with a cPanel email account.' : $mailer);
+        $add('Services', 'Mail', $mailer === 'log' && $production ? self::FAIL : ($mailer === 'log' ? self::WARN : self::OK), $mailer === 'log' ? 'log: emails (and email sign-in codes) only go to the log. Enter a mail server in Settings → Email.' : MailSettings::describe().' Check it with "Send a test email".');
+        if (MailSettings::passwordUnreadable()) {
+            $add('Services', 'Mail password', self::FAIL, 'The password saved in Settings → Email can\'t be read since APP_KEY changed: enter it again.');
+        }
         $scout = (string) config('scout.driver');
         if ($scout === 'meilisearch') {
             try {

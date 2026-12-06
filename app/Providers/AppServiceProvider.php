@@ -43,6 +43,7 @@ use App\Domain\Social\Gateways\LogSocialPublisher;
 use App\Domain\Social\Gateways\MetaSocialPublisher;
 use App\Domain\Social\Gateways\SocialPublisher;
 use App\Domain\System\AppVersion;
+use App\Domain\System\Support\MailSettings;
 use App\Domain\System\Support\MediaLocation;
 use App\Domain\Trust\Models\FraudSignal;
 use App\Domain\Trust\Models\LotVerification;
@@ -135,9 +136,12 @@ class AppServiceProvider extends ServiceProvider
         // Finance rates and advert prices an admin changed in /admin; re-read before each job so long-running workers keep up.
         FinanceRates::apply();
         AdvertPricing::apply();
+        // Outgoing email entered in /admin → Settings → Email (else .env's MAIL_*).
+        MailSettings::apply();
         Queue::before(function (): void {
             FinanceRates::apply();
             AdvertPricing::apply();
+            MailSettings::apply();
         });
 
         // cPanel without a terminal: after a new package is uploaded, the cron job's schedule:run finishes the update

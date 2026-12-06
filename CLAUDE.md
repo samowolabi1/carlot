@@ -408,6 +408,11 @@ MySQL, chat polls, cache/sessions use the database. Public images go only to the
 `.htaccess` there blocks scripts), always through `config('lotlink.media_disk')`; never the `public` disk or `storage:link`. Private
 files stay on `local`. Schedule artisan commands with `System\ScheduledTask::command()` (not `Schedule::command()`): many hosts
 disable `proc_open`, and then they run inside the cron job's process. `ServerHealth` backs `lotlink:doctor` and /admin → System health: add a check when you add a server requirement.
+Outgoing email can be set in /admin → Settings → Email (`System\Support\MailSettings`: laid over `config('mail')` at boot and before
+each job like `FinanceRates`, password encrypted with APP_KEY, `sendTest()` explains the server's reply); off, `.env`'s MAIL_* apply.
+Email sent while a page waits (sign-in codes, reset links) catches mail errors and says so, never a 500. Logs: the single/daily
+channels tap `Logging\FallBackToPhpErrorLog` (an unwritable file falls back to PHP's error_log); `System\Support\ErrorLog` backs
+/admin → System → Error log.
 `lotlink:deploy` is the post-upload command; without a terminal the cron job runs it (`lotlink:auto-update`, from a
 `CommandStarting` hook on `schedule:run`) whenever the package's `VERSION` (written by `build-cpanel.sh`) differs from
 `storage/app/deployed-version`; `AppVersion` also clears stale bootstrap caches and serves an "updating" page meanwhile. The same hook re-caches config

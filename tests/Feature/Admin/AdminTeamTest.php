@@ -31,6 +31,8 @@ it('opens only each role\'s part of /admin, on the server, not just the menu', f
         '/admin/message-templates' => ['owner'],
         '/admin/audit-logs' => ['owner'],
         '/admin/system-health' => ['owner'],
+        '/admin/error-log' => ['owner'],
+        '/admin/settings/email' => ['owner'],
         '/admin/lot-verifications' => ['owner', 'operations'],
         '/admin/vehicles' => ['owner', 'operations'],
         '/admin/reports' => ['owner', 'operations'],
