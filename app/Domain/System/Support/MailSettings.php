@@ -41,7 +41,7 @@ final class MailSettings
         $value = [];
         try {
             /** @var array<string, mixed> $value */
-            $value = Cache::rememberForever(self::CACHE, fn (): array => PlatformSetting::query()->where('key', self::KEY)->first()?->value ?? []);
+            $value = Cache::rememberForever(self::CACHE, fn (): array => PlatformSetting::query()->where('key', self::KEY)->first()->value ?? []);
         } catch (Throwable) {
             // Before migrations (fresh install) or with the database down: .env.
         }
@@ -71,7 +71,7 @@ final class MailSettings
     public static function passwordUnreadable(): bool
     {
         try {
-            $raw = PlatformSetting::query()->where('key', self::KEY)->first()?->value['password'] ?? null;
+            $raw = PlatformSetting::query()->where('key', self::KEY)->first()->value['password'] ?? null;
         } catch (Throwable) {
             return false;
         }

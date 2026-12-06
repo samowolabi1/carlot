@@ -47,7 +47,7 @@ final class ErrorLog
         $files = glob(storage_path('logs/laravel*.log')) ?: [];
         usort($files, fn (string $a, string $b) => (int) @filemtime($b) <=> (int) @filemtime($a));
 
-        return array_values($files);
+        return $files;
     }
 
     /**
