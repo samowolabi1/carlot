@@ -24,7 +24,7 @@ final class MailSettings
 
     private const CACHE = 'lotlink.settings.mail';
 
-    public const SCHEMES = ['smtp' => 'TLS (STARTTLS), usually port 587', 'smtps' => 'SSL, usually port 465'];
+    public const SCHEMES = ['smtp' => 'TLS (STARTTLS), usually port 587 or 2525', 'smtps' => 'SSL, usually port 465'];
 
     /** @var array<string, mixed>|null config('mail') before any override */
     private static ?array $defaults = null;
@@ -35,7 +35,7 @@ final class MailSettings
      *  change, e.g. LoadDemoData switching mail to log while it loads, isn't undone by the next queued job). */
     private static ?string $seen = null;
 
-    /** @return array{enabled: bool, host: string, port: int, scheme: string, username: string, password: string, from_address: string, from_name: string} */
+    /** @return array{enabled: bool, host: string, port: int, scheme: string, username: string, password: string, from_address: string, from_name: string, skip_certificate_check: bool} */
     public static function current(): array
     {
         $value = [];
@@ -64,6 +64,7 @@ final class MailSettings
             'password' => $password,
             'from_address' => (string) ($value['from_address'] ?? ''),
             'from_name' => (string) ($value['from_name'] ?? ''),
+            'skip_certificate_check' => (bool) ($value['skip_certificate_check'] ?? false),
         ];
     }
 
@@ -101,6 +102,7 @@ final class MailSettings
                     'port' => $mail['port'],
                     'username' => $mail['username'] !== '' ? $mail['username'] : null,
                     'password' => $mail['password'] !== '' ? $mail['password'] : null,
+                    'verify_peer' => ! $mail['skip_certificate_check'],
                 ]],
                 'from' => array_filter(['address' => $mail['from_address'], 'name' => $mail['from_name']]),
             ]);
@@ -137,6 +139,7 @@ final class MailSettings
             'password' => $password !== '' ? Crypt::encryptString($password) : null,
             'from_address' => Str::lower(trim((string) ($values['from_address'] ?? ''))),
             'from_name' => trim((string) ($values['from_name'] ?? '')),
+            'skip_certificate_check' => (bool) ($values['skip_certificate_check'] ?? false),
         ];
 
         PlatformSetting::query()->updateOrCreate(['key' => self::KEY], ['value' => $stored, 'updated_by' => $by?->id]);
@@ -181,7 +184,8 @@ final class MailSettings
         $from = self::current()['enabled'] ? 'Settings → Email' : '.env';
 
         return $mailer === 'smtp'
-            ? sprintf('In use (from %s): host %s, port %s, %s, user %s, from %s.', $from, $smtp['host'] ?? '?', $smtp['port'] ?? '?', ($smtp['scheme'] ?? '') === 'smtps' ? 'SSL' : 'TLS', $smtp['username'] ?? 'none', config('mail.from.address'))
+            ? sprintf('In use (from %s): host %s, port %s, %s, user %s, from %s%s.', $from, $smtp['host'] ?? '?', $smtp['port'] ?? '?', ($smtp['scheme'] ?? '') === 'smtps' ? 'SSL' : 'TLS', $smtp['username'] ?? 'none', config('mail.from.address'),
+                ($smtp['verify_peer'] ?? true) ? '' : ', certificate check skipped')
             : "In use (from .env): MAIL_MAILER={$mailer}.";
     }
 
@@ -191,10 +195,17 @@ final class MailSettings
         $e = Str::lower($error);
 
         return match (true) {
-            Str::contains($e, ['connection could not be established', 'timed out', 'connection refused', 'network is unreachable', 'getaddrinfo']) => 'The site could not reach the mail server: check the host and port, and ask your host whether outgoing mail to other servers (ports 587/465) is blocked. A cPanel email account on this server always works.',
-            Str::contains($e, ['535', 'authentication', 'auth', 'credentials', 'username and password']) => 'The username or password was refused: copy them again from your mail provider (Mailtrap: username "api", password = the domain\'s API token).',
-            Str::contains($e, ['550', '553', '554', 'sender', 'not allowed', 'domain', 'verify']) => 'The sender was refused: the "From" address must be on a domain your mail provider has verified.',
-            Str::contains($e, ['certificate', 'ssl', 'tls', 'crypto']) => 'A secure-connection problem: use TLS with port 587 or SSL with port 465 (not mixed), and the host name the provider gives.',
+            // First: an SSL error also mentions "verify", which isn't a refused sender.
+            Str::contains($e, ['certificate verify failed', 'certificate', 'peer']) => 'The mail server\'s certificate could not be checked. On shared hosting this usually means '
+                .'the host redirects outgoing mail to its own server (so the certificate isn\'t the provider\'s). Try port 2525 (Mailtrap accepts it, with TLS); if that fails, '
+                .'turn on "Skip the certificate check" in Settings → Email, or send through a cPanel email account on this server instead.',
+            Str::contains($e, ['connection could not be established', 'timed out', 'connection refused', 'network is unreachable', 'getaddrinfo']) => 'The site could not reach the mail server: '
+                .'check the host and port, and ask your host whether outgoing mail to other servers is blocked (try port 2525). A cPanel email account on this server always works.',
+            Str::contains($e, ['ssl', 'tls', 'crypto']) => 'A secure-connection problem: use TLS with port 587 or 2525, or SSL with port 465 (not mixed), and the host name the provider gives.',
+            Str::contains($e, ['535', 'authentication failed', 'authenticate', 'credentials', 'username and password']) => 'The username or password was refused: copy them again from '
+                .'your mail provider (Mailtrap: username "api", password = the domain\'s API token).',
+            Str::contains($e, ['550', '553', '554', 'sender', 'not allowed', 'not verified', 'domain']) => 'The sender was refused: the "From" address must be on a domain your mail '
+                .'provider has verified.',
             default => '',
         };
     }

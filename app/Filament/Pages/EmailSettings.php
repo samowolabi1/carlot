@@ -73,12 +73,15 @@ class EmailSettings extends Page implements HasForms
                             ->maxLength(190)->regex('/^[A-Za-z0-9.-]+$/')->requiredIf('enabled', true)->validationAttribute('SMTP host'),
                         Forms\Components\TextInput::make('port')->label('Port')->integer()->minValue(1)->maxValue(65535)->required(),
                         Forms\Components\Select::make('scheme')->label('Security')->options(MailSettings::SCHEMES)->required()->native(false)
-                            ->helperText('Port 587 → TLS. Port 465 → SSL. Don\'t mix them.'),
+                            ->helperText('Port 587 or 2525 → TLS. Port 465 → SSL. Don\'t mix them.'),
                         Forms\Components\TextInput::make('username')->label('Username')->maxLength(190)->autocomplete('off')
                             ->helperText('Mailtrap: api. cPanel: the full email address.'),
                         Forms\Components\TextInput::make('password')->label('Password or API token')->password()->revealable()->maxLength(500)->autocomplete('new-password')
                             ->placeholder($saved['password'] !== '' ? 'Saved: leave empty to keep it' : '')
                             ->helperText(MailSettings::passwordUnreadable() ? 'The saved password can\'t be read since APP_KEY changed: enter it again.' : 'Kept encrypted and never shown again.'),
+                        Forms\Components\Toggle::make('skip_certificate_check')->label('Skip the certificate check')->columnSpanFull()
+                            ->helperText('Only if the test says "certificate verify failed" and port 2525 doesn\'t help: some shared hosts redirect outgoing mail. '
+                                .'The connection is still encrypted, but the server\'s identity isn\'t checked.'),
                     ]),
                 ]),
             Forms\Components\Section::make('Sent from')->schema([
@@ -90,8 +93,8 @@ class EmailSettings extends Page implements HasForms
             ]),
             Forms\Components\Section::make('Common setups')->collapsible()->collapsed()->schema([
                 Forms\Components\Placeholder::make('help')->hiddenLabel()->content(new HtmlString(
-                    '<p><strong>Mailtrap:</strong> host <code>live.smtp.mailtrap.io</code>, port 587, TLS, username <code>api</code>, password = the API token of your '
-                    .'verified sending domain (Sending Domains → Integration → SMTP).</p>'
+                    '<p><strong>Mailtrap:</strong> host <code>live.smtp.mailtrap.io</code>, port 587 (or 2525 if your host blocks 587), TLS, username <code>api</code>, '
+                    .'password = the API token of your verified sending domain (Sending Domains → Integration → SMTP).</p>'
                     .'<p class="mt-2"><strong>cPanel email account:</strong> host <code>mail.yourdomain.com</code> (or the server name under Email Accounts → Connect Devices), '
                     .'port 465, SSL, username = the full email address, its password.</p>'
                     .'<p class="mt-2">"Could not reach the mail server" with correct details usually means the host blocks outgoing mail to other servers: '

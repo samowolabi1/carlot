@@ -103,3 +103,13 @@ it('falls back to PHP\'s error log when the log file can\'t be written', functio
         @unlink($phpLog);
     }
 });
+
+it('explains a certificate that can\'t be checked, and can skip the check when the host redirects mail', function () {
+    Mail::shouldReceive('raw')->andThrow(new RuntimeException('Unable to connect with STARTTLS: stream_socket_enable_crypto(): SSL operation failed with code 1. OpenSSL Error messages: error:1416F086:SSL routines:tls_process_server_certificate:certificate verify failed'));
+    $body = MailSettings::sendTest('boss@caryard.test')['body'];
+    expect($body)->toContain('port 2525')->toContain('Skip the certificate check')->not->toContain('sender was refused');
+
+    MailSettings::save(['enabled' => true, 'host' => 'live.smtp.mailtrap.io', 'port' => 2525, 'scheme' => 'smtp', 'username' => 'api',
+        'password' => 'token', 'from_address' => 'hello@larnexa.com', 'skip_certificate_check' => true], $this->admin);
+    expect(config('mail.mailers.smtp.verify_peer'))->toBeFalse()->and(config('mail.mailers.smtp.port'))->toBe(2525);
+});
