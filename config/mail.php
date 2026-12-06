@@ -51,6 +51,12 @@ return [
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
         ],
 
+        // Mailtrap's HTTPS sending API (port 443), for hosts that block outgoing mail ports: MAIL_MAILER=mailtrap-api.
+        'mailtrap-api' => [
+            'transport' => 'mailtrap-api',
+            'token' => env('MAILTRAP_API_TOKEN'),
+        ],
+
         'ses' => [
             'transport' => 'ses',
         ],

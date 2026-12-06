@@ -409,7 +409,8 @@ MySQL, chat polls, cache/sessions use the database. Public images go only to the
 files stay on `local`. Schedule artisan commands with `System\ScheduledTask::command()` (not `Schedule::command()`): many hosts
 disable `proc_open`, and then they run inside the cron job's process. `ServerHealth` backs `lotlink:doctor` and /admin → System health: add a check when you add a server requirement.
 Outgoing email can be set in /admin → Settings → Email (`System\Support\MailSettings`: laid over `config('mail')` at boot and before
-each job like `FinanceRates`, password encrypted with APP_KEY, `sendTest()` explains the server's reply); off, `.env`'s MAIL_* apply.
+each job like `FinanceRates`, password encrypted with APP_KEY, `sendTest()` explains the server's reply); off, `.env`'s MAIL_* apply. Hosts that block mail ports use
+the `mailtrap-api` mailer (`System\Mail\MailtrapApiTransport`, HTTPS; `MAILTRAP_API_TOKEN` or the page's "Mailtrap API").
 Email sent while a page waits (sign-in codes, reset links) catches mail errors and says so, never a 500. Logs: the single/daily
 channels tap `Logging\FallBackToPhpErrorLog` (an unwritable file falls back to PHP's error_log); `System\Support\ErrorLog` backs
 /admin → System → Error log.

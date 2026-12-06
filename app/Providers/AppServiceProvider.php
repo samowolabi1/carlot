@@ -43,6 +43,7 @@ use App\Domain\Social\Gateways\LogSocialPublisher;
 use App\Domain\Social\Gateways\MetaSocialPublisher;
 use App\Domain\Social\Gateways\SocialPublisher;
 use App\Domain\System\AppVersion;
+use App\Domain\System\Mail\MailtrapApiTransport;
 use App\Domain\System\Support\MailSettings;
 use App\Domain\System\Support\MediaLocation;
 use App\Domain\Trust\Models\FraudSignal;
@@ -58,6 +59,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\RateLimiter;
@@ -131,6 +133,7 @@ class AppServiceProvider extends ServiceProvider
         MediaLocation::apply();
 
         Notification::extend('phone', fn ($app) => $app->make(PhoneChannel::class));
+        Mail::extend('mailtrap-api', fn (array $config) => new MailtrapApiTransport((string) ($config['token'] ?? ''), (string) ($config['host'] ?? 'send.api.mailtrap.io')));
         Notification::extend('push', fn ($app) => $app->make(PushChannel::class));
 
         // Finance rates and advert prices an admin changed in /admin; re-read before each job so long-running workers keep up.

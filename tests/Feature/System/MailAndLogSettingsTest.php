@@ -9,6 +9,7 @@ use App\Domain\System\Support\MailSettings;
 use App\Filament\Pages\EmailSettings;
 use App\Filament\Pages\ErrorLogPage;
 use App\Logging\FallBackToPhpErrorLog;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Livewire;
@@ -55,7 +56,7 @@ it('sends email with the mail server entered in /admin, keeping the password enc
 it('needs a host and sender before switching it on', function () {
     $this->actingAs($this->admin);
     Livewire::test(EmailSettings::class)->fillForm(['enabled' => true, 'host' => '', 'from_address' => ''])->call('save')
-        ->assertHasFormErrors(['host' => 'required_if', 'from_address' => 'required_if']);
+        ->assertHasFormErrors(['host' => 'required', 'from_address' => 'required_if']);
 });
 
 it('explains what a failed test email means', function () {
@@ -105,11 +106,36 @@ it('falls back to PHP\'s error log when the log file can\'t be written', functio
 });
 
 it('explains a certificate that can\'t be checked, and can skip the check when the host redirects mail', function () {
-    Mail::shouldReceive('raw')->andThrow(new RuntimeException('Unable to connect with STARTTLS: stream_socket_enable_crypto(): SSL operation failed with code 1. OpenSSL Error messages: error:1416F086:SSL routines:tls_process_server_certificate:certificate verify failed'));
-    $body = MailSettings::sendTest('boss@caryard.test')['body'];
-    expect($body)->toContain('port 2525')->toContain('Skip the certificate check')->not->toContain('sender was refused');
-
     MailSettings::save(['enabled' => true, 'host' => 'live.smtp.mailtrap.io', 'port' => 2525, 'scheme' => 'smtp', 'username' => 'api',
         'password' => 'token', 'from_address' => 'hello@larnexa.com', 'skip_certificate_check' => true], $this->admin);
     expect(config('mail.mailers.smtp.verify_peer'))->toBeFalse()->and(config('mail.mailers.smtp.port'))->toBe(2525);
+
+    Mail::shouldReceive('raw')->andThrow(new RuntimeException('Unable to connect with STARTTLS: stream_socket_enable_crypto(): SSL operation failed with code 1. OpenSSL Error messages: error:1416F086:SSL routines:tls_process_server_certificate:certificate verify failed'));
+    $body = MailSettings::sendTest('boss@caryard.test')['body'];
+    expect($body)->toContain('Mailtrap API')->not->toContain('sender was refused');
+});
+
+it('sends through Mailtrap\'s HTTPS API when the host blocks mail ports', function () {
+    Http::fake(['send.api.mailtrap.io/*' => Http::sequence()
+        ->push(['success' => true, 'message_ids' => ['abc-123']])
+        ->push(['success' => false, 'errors' => ['Unauthorized']], 401)]);
+
+    $this->actingAs($this->admin);
+    Livewire::test(EmailSettings::class)
+        ->fillForm(['enabled' => true, 'driver' => 'mailtrap_api', 'password' => 'api-token-9', 'from_address' => 'info@caryardng.com', 'from_name' => 'CarYard'])
+        ->call('save')->assertHasNoFormErrors();
+    expect(config('mail.default'))->toBe('mailtrap-api');
+
+    $result = MailSettings::sendTest('boss@caryard.test');
+    expect($result['ok'])->toBeTrue()->and($result['body'])->toContain('Mailtrap API');
+    Http::assertSent(fn ($request) => $request->url() === 'https://send.api.mailtrap.io/api/send'
+        && $request->hasHeader('Authorization', 'Bearer api-token-9')
+        && $request['from'] === ['email' => 'info@caryardng.com', 'name' => 'CarYard']
+        && $request['to'] === [['email' => 'boss@caryard.test']]
+        && $request['subject'] === 'CarYard test email'
+        && str_contains((string) $request['text'], 'test email from CarYard'));
+
+    // Mailtrap's refusal comes back in plain words.
+    $failed = MailSettings::sendTest('boss@caryard.test');
+    expect($failed['ok'])->toBeFalse()->and($failed['body'])->toContain('Unauthorized')->toContain('API token');
 });

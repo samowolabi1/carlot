@@ -24,6 +24,8 @@ final class MailSettings
 
     private const CACHE = 'lotlink.settings.mail';
 
+    public const DRIVERS = ['smtp' => 'SMTP server', 'mailtrap_api' => 'Mailtrap API (HTTPS: works when the host blocks mail ports)'];
+
     public const SCHEMES = ['smtp' => 'TLS (STARTTLS), usually port 587 or 2525', 'smtps' => 'SSL, usually port 465'];
 
     /** @var array<string, mixed>|null config('mail') before any override */
@@ -35,7 +37,7 @@ final class MailSettings
      *  change, e.g. LoadDemoData switching mail to log while it loads, isn't undone by the next queued job). */
     private static ?string $seen = null;
 
-    /** @return array{enabled: bool, host: string, port: int, scheme: string, username: string, password: string, from_address: string, from_name: string, skip_certificate_check: bool} */
+    /** @return array{enabled: bool, driver: string, host: string, port: int, scheme: string, username: string, password: string, from_address: string, from_name: string, skip_certificate_check: bool} */
     public static function current(): array
     {
         $value = [];
@@ -57,6 +59,7 @@ final class MailSettings
 
         return [
             'enabled' => (bool) ($value['enabled'] ?? false),
+            'driver' => ($value['driver'] ?? null) === 'mailtrap_api' ? 'mailtrap_api' : 'smtp',
             'host' => (string) ($value['host'] ?? ''),
             'port' => (int) ($value['port'] ?? 587),
             'scheme' => in_array($value['scheme'] ?? null, array_keys(self::SCHEMES), true) ? (string) $value['scheme'] : 'smtp',
@@ -91,7 +94,14 @@ final class MailSettings
         self::$seen = $signature;
         $wanted = self::$defaults;
 
-        if ($mail['enabled'] && $mail['host'] !== '') {
+        if ($mail['enabled'] && $mail['driver'] === 'mailtrap_api') {
+            $wanted = array_replace_recursive(self::$defaults, [
+                'default' => 'mailtrap-api',
+                'mailers' => ['mailtrap-api' => ['transport' => 'mailtrap-api', 'token' => $mail['password']]],
+                'from' => array_filter(['address' => $mail['from_address'], 'name' => $mail['from_name']]),
+            ]);
+            self::$applied = true;
+        } elseif ($mail['enabled'] && $mail['host'] !== '') {
             $wanted = array_replace_recursive(self::$defaults, [
                 'default' => 'smtp',
                 'mailers' => ['smtp' => [
@@ -119,7 +129,7 @@ final class MailSettings
         config(['mail' => $wanted]);
         // A mailer made before this change keeps its old connection: drop it so the next email uses the new settings.
         if (app()->resolved('mail.manager')) {
-            app('mail.manager')->purge('smtp');
+            app('mail.manager')->forgetMailers();
         }
     }
 
@@ -127,11 +137,14 @@ final class MailSettings
     public static function save(array $values, ?User $by = null): void
     {
         $before = self::current();
+        // Fields the page hides (the SMTP ones while the API is chosen) keep their saved values.
+        $values = array_replace(array_diff_key($before, ['password' => true]), array_filter($values, fn ($v) => $v !== null));
         $password = (string) ($values['password'] ?? '');
         $password = $password !== '' ? $password : $before['password'];
 
         $stored = [
             'enabled' => (bool) ($values['enabled'] ?? false),
+            'driver' => ($values['driver'] ?? null) === 'mailtrap_api' ? 'mailtrap_api' : 'smtp',
             'host' => Str::lower(trim((string) ($values['host'] ?? ''))),
             'port' => (int) ($values['port'] ?? 587),
             'scheme' => (string) ($values['scheme'] ?? 'smtp'),
@@ -183,10 +196,12 @@ final class MailSettings
         $smtp = (array) config('mail.mailers.smtp');
         $from = self::current()['enabled'] ? 'Settings → Email' : '.env';
 
-        return $mailer === 'smtp'
-            ? sprintf('In use (from %s): host %s, port %s, %s, user %s, from %s%s.', $from, $smtp['host'] ?? '?', $smtp['port'] ?? '?', ($smtp['scheme'] ?? '') === 'smtps' ? 'SSL' : 'TLS', $smtp['username'] ?? 'none', config('mail.from.address'),
-                ($smtp['verify_peer'] ?? true) ? '' : ', certificate check skipped')
-            : "In use (from .env): MAIL_MAILER={$mailer}.";
+        return match ($mailer) {
+            'smtp' => sprintf('In use (from %s): host %s, port %s, %s, user %s, from %s%s.', $from, $smtp['host'] ?? '?', $smtp['port'] ?? '?', ($smtp['scheme'] ?? '') === 'smtps' ? 'SSL' : 'TLS',
+                $smtp['username'] ?? 'none', config('mail.from.address'), ($smtp['verify_peer'] ?? true) ? '' : ', certificate check skipped'),
+            'mailtrap-api' => sprintf('In use (from %s): Mailtrap API over HTTPS, from %s.', $from, config('mail.from.address')),
+            default => "In use (from .env): MAIL_MAILER={$mailer}.",
+        };
     }
 
     /** What the usual mail server replies mean. */
@@ -195,13 +210,16 @@ final class MailSettings
         $e = Str::lower($error);
 
         return match (true) {
-            // First: an SSL error also mentions "verify", which isn't a refused sender.
+            Str::contains($e, ['could not reach mailtrap']) => 'The site could not reach Mailtrap over HTTPS: ask your host whether outgoing HTTPS from PHP is allowed.',
+            // An SSL error also mentions "verify", which isn't a refused sender.
             Str::contains($e, ['certificate verify failed', 'certificate', 'peer']) => 'The mail server\'s certificate could not be checked. On shared hosting this usually means '
-                .'the host redirects outgoing mail to its own server (so the certificate isn\'t the provider\'s). Try port 2525 (Mailtrap accepts it, with TLS); if that fails, '
-                .'turn on "Skip the certificate check" in Settings → Email, or send through a cPanel email account on this server instead.',
+                .'the host redirects outgoing mail to its own server (so the certificate isn\'t the provider\'s). Choose "Mailtrap API" in Settings → Email (it uses HTTPS, '
+                .'which hosts don\'t block), or send through a cPanel email account on this server.',
             Str::contains($e, ['connection could not be established', 'timed out', 'connection refused', 'network is unreachable', 'getaddrinfo']) => 'The site could not reach the mail server: '
-                .'check the host and port, and ask your host whether outgoing mail to other servers is blocked (try port 2525). A cPanel email account on this server always works.',
+                .'your host blocks outgoing mail on that port. Choose "Mailtrap API" in Settings → Email (it uses HTTPS, which hosts don\'t block), or use a cPanel email account on this server.',
             Str::contains($e, ['ssl', 'tls', 'crypto']) => 'A secure-connection problem: use TLS with port 587 or 2525, or SSL with port 465 (not mixed), and the host name the provider gives.',
+            Str::contains($e, ['mailtrap api refused', 'no mailtrap api token']) => 'Mailtrap said no: use the API token of your verified sending domain (Sending Domains → your '
+                .'domain → Integration → API) and a From address on that domain.',
             Str::contains($e, ['535', 'authentication failed', 'authenticate', 'credentials', 'username and password']) => 'The username or password was refused: copy them again from '
                 .'your mail provider (Mailtrap: username "api", password = the domain\'s API token).',
             Str::contains($e, ['550', '553', '554', 'sender', 'not allowed', 'not verified', 'domain']) => 'The sender was refused: the "From" address must be on a domain your mail '
