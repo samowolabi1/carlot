@@ -2,6 +2,7 @@
 
 use App\Domain\Accounts\Enums\UserRole;
 use App\Domain\Accounts\Mail\LoginCode;
+use App\Domain\Accounts\Models\OtpCode;
 use App\Domain\Accounts\Models\User;
 use App\Domain\Inventory\Models\Vehicle;
 use App\Domain\LotManager\Models\LotCustomer;
@@ -89,6 +90,6 @@ it('says the email could not be sent instead of a server error when the mail set
         ->assertRedirect(route('login', ['method' => 'email']))
         ->assertSessionHasErrors(['email' => 'We couldn\'t send the email just now. Try again in a few minutes, or sign in with your password if you added one.']);
 
-    expect(App\Domain\Accounts\Models\OtpCode::sole()->consumed_at)->not->toBeNull();
+    expect(OtpCode::sole()->consumed_at)->not->toBeNull();
     $this->assertGuest();
 });

@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\PasswordResetController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Password;
 
 beforeEach(fn () => Notification::fake());
 
@@ -96,7 +97,7 @@ it('signs out remembered devices when the password is reset', function () {
 
 it('says the reset email could not be sent instead of a server error when the mail settings are wrong', function () {
     User::factory()->create(['email' => 'ada@example.com']);
-    Illuminate\Support\Facades\Password::shouldReceive('sendResetLink')->andThrow(new RuntimeException('535 Incorrect authentication data'));
+    Password::shouldReceive('sendResetLink')->andThrow(new RuntimeException('535 Incorrect authentication data'));
 
     $this->from(route('password.request'))->post(route('password.email'), ['email' => 'ada@example.com'])
         ->assertRedirect(route('password.request'))
