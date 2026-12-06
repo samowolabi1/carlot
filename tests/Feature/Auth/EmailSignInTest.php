@@ -80,3 +80,15 @@ it('lets a buyer who signed up by email contact a seller: the customer book matc
     $this->actingAs($owner)->get(route('dealer.manager.customers.show', [$lot, $customer]))->assertOk();
     $this->actingAs($buyer)->get(route('account'))->assertOk();
 });
+
+it('says the email could not be sent instead of a server error when the mail settings are wrong', function () {
+    Mail::shouldReceive('to')->andThrow(new RuntimeException('Connection could not be established with host "mail.example.com:465"'));
+
+    $this->from(route('login', ['method' => 'email']))
+        ->post(route('login.send'), ['method' => 'email', 'email' => 'ada.obi@example.com'])
+        ->assertRedirect(route('login', ['method' => 'email']))
+        ->assertSessionHasErrors(['email' => 'We couldn\'t send the email just now. Try again in a few minutes, or sign in with your password if you added one.']);
+
+    expect(App\Domain\Accounts\Models\OtpCode::sole()->consumed_at)->not->toBeNull();
+    $this->assertGuest();
+});

@@ -151,7 +151,7 @@ After changing `.env` (not uploading code) there's nothing to run: the cron job 
 | 500 error straight after upload | `storage` or `bootstrap/cache` not writable; or `APP_KEY` empty (`php artisan key:generate`). Look in `storage/logs`. |
 | Photos stay "processing" | The cron job isn't running (System health → Cron job running). With `memory_limit` 128M large photos can fail: set 256M. |
 | Errors on every page after re-creating `.env` | `APP_KEY` was lost. The cron job writes it back (or creates one) within a minute; `.env` must be writable. |
-| Emails/sign-in codes by email don't arrive | Check SMTP settings; use port 465 with `MAIL_SCHEME=smtps`, or 587 with `MAIL_SCHEME=smtp`. |
+| Emails/sign-in codes by email don't arrive, or "We couldn't send the email" on sign-in | /admin → System health → **Send a test email** shows the mail server's own error. Check the SMTP settings: port 465 with `MAIL_SCHEME=smtps`, or 587 with `MAIL_SCHEME=smtp`; `MAIL_USERNAME` is the full email address; quote a password with `#` or spaces (`MAIL_PASSWORD="..."`); `MAIL_FROM_ADDRESS` should be that same account. |
 | Images 404 | `LOTLINK_MEDIA_DISK=media`; with method C set `MEDIA_ROOT`. Run `php artisan media:move-to-public` if older images were saved in `storage/app/public`. |
 | Page styles missing | `public/build` wasn't uploaded: rebuild the package. Admin styles: `php artisan filament:assets`. |
 | After changing `.env` nothing changes | `php artisan config:cache` (or `php artisan lotlink:deploy`). |

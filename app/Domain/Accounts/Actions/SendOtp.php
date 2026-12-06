@@ -65,7 +65,16 @@ class SendOtp
     public function toEmail(string $email, OtpPurpose $purpose = OtpPurpose::Login): OtpCode
     {
         [$otp, $code] = $this->issue('email', $email, $purpose);
-        Mail::to($email)->send(new LoginCode($code, (int) config('lotlink.otp.ttl_minutes')));
+
+        try {
+            Mail::to($email)->send(new LoginCode($code, (int) config('lotlink.otp.ttl_minutes')));
+        } catch (Throwable $e) {
+            // Wrong MAIL_* settings (host, port, password) or a mail server that refuses: say so instead of a 500.
+            report($e);
+            $otp->update(['consumed_at' => now()]);
+
+            throw OtpException::emailFailed();
+        }
 
         return $otp;
     }

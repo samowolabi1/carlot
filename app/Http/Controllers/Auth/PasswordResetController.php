@@ -15,6 +15,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use Throwable;
 
 /**
  * "Forgot your password?" by email (Laravel's password broker: hashed one-hour tokens, one email a
@@ -35,7 +36,14 @@ class PasswordResetController extends Controller
     {
         $email = Str::lower(trim((string) $request->validate(['email' => Fields::email()])['email']));
 
-        $status = Password::sendResetLink(['email' => $email]);
+        try {
+            $status = Password::sendResetLink(['email' => $email]);
+        } catch (Throwable $e) {
+            // Wrong MAIL_* settings or a mail server that refuses: a message on the page, not a 500.
+            report($e);
+
+            throw ValidationException::withMessages(['email' => 'We couldn\'t send the email just now. Try again in a few minutes.']);
+        }
 
         // Unknown emails get the same answer; only a too-soon repeat is told to wait.
         if ($status === Password::RESET_THROTTLED) {

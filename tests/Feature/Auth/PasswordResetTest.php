@@ -93,3 +93,12 @@ it('signs out remembered devices when the password is reset', function () {
 
     expect($user->fresh()->remember_token)->not->toBe('old-token');
 });
+
+it('says the reset email could not be sent instead of a server error when the mail settings are wrong', function () {
+    User::factory()->create(['email' => 'ada@example.com']);
+    Illuminate\Support\Facades\Password::shouldReceive('sendResetLink')->andThrow(new RuntimeException('535 Incorrect authentication data'));
+
+    $this->from(route('password.request'))->post(route('password.email'), ['email' => 'ada@example.com'])
+        ->assertRedirect(route('password.request'))
+        ->assertSessionHasErrors(['email' => 'We couldn\'t send the email just now. Try again in a few minutes.']);
+});
