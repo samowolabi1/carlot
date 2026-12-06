@@ -11,10 +11,15 @@ use Throwable;
  * the cron job and the queue don't, and a cached config holds caryard/public/media for both: photos landed where the
  * site can't serve them unless MEDIA_ROOT was set by hand. Web requests now note the web folder in
  * storage/app/web-public-path, and every process saves photos under it while MEDIA_ROOT is left at its default.
- * relocate() copies photos saved in the old place across. With MEDIA_ROOT set, or on R2, nothing changes.
+ * relocate() copies photos saved in the old place across (at once, the first time a new web folder is noted). With MEDIA_ROOT
+ * set, or on R2, nothing changes. A public_html/index.php that doesn't call usePublicPath() (an edited copy of the app's own)
+ * is recognised too: the folder of the index.php actually running is the web folder (detect()).
  */
 final class MediaLocation
 {
+    /** The web folder was noted for the first time (or changed) in this request: copy photos across once. */
+    private static bool $changed = false;
+
     /** Call early on every request and command (AppServiceProvider::boot). */
     public static function apply(): void
     {
@@ -31,6 +36,10 @@ final class MediaLocation
 
             if ($web !== null) {
                 config(["filesystems.disks.{$disk}.root" => $web.'/media']);
+                if (self::$changed) {
+                    self::$changed = false;
+                    self::relocate();
+                }
             }
         } catch (Throwable) {
             // Never stop the site over this: photos keep the configured folder.
@@ -60,15 +69,43 @@ final class MediaLocation
         $own = self::normalise(base_path('public'));
 
         if (! app()->runningInConsole()) {
-            $current = self::normalise(public_path());
-            self::remember($current === $own ? null : $current);
+            $script = request()->server('SCRIPT_FILENAME');
+            $current = self::detect(public_path(), is_string($script) ? $script : null);
+            if ($current !== null && self::normalise(public_path()) === $own) {
+                app()->usePublicPath($current); // built assets, the service worker and the rest are served from there too
+            }
+            self::remember($current);
 
-            return $current === $own ? null : $current;
+            return $current;
         }
 
         $saved = is_file(self::file()) ? trim((string) @file_get_contents(self::file())) : '';
 
         return $saved !== '' && is_dir($saved) && self::normalise($saved) !== $own ? self::normalise($saved) : null;
+    }
+
+    /**
+     * The folder the site serves when it isn't the app's own public/: the public path set by index.php, else the folder of the
+     * index.php that is running (a front controller in public_html that never called usePublicPath()). Null for a normal install.
+     */
+    public static function detect(string $publicPath, ?string $scriptFilename): ?string
+    {
+        $own = self::normalise(base_path('public'));
+        $current = self::normalise($publicPath);
+        if ($current !== $own) {
+            return $current;
+        }
+
+        if ($scriptFilename === null || basename($scriptFilename) !== 'index.php') {
+            return null;
+        }
+        $folder = realpath(dirname($scriptFilename));
+        if ($folder === false || ! is_dir($folder.'/build')) {
+            return null; // not a copy of public/ (no built front end there)
+        }
+        $folder = self::normalise($folder);
+
+        return $folder === $own ? null : $folder;
     }
 
     /**
@@ -111,6 +148,7 @@ final class MediaLocation
             @unlink(self::file());
         } elseif ($path !== null && $saved !== $path) {
             @file_put_contents(self::file(), $path);
+            self::$changed = true;
         }
     }
 

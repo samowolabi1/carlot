@@ -45,3 +45,16 @@ it('copies photos saved in the old place into the served folder, once', function
         ->and(file_get_contents($this->web.'/media/vehicles/test-relocate/a-1600.webp'))->toBe('photo')
         ->and(MediaLocation::relocate())->toBe(0);
 });
+
+it('finds the web folder from the running index.php when public_html\'s index.php never set it', function () {
+    File::ensureDirectoryExists($this->web.'/build');
+    touch($this->web.'/index.php');
+
+    expect(MediaLocation::detect(public_path(), $this->web.'/index.php'))->toBe(realpath($this->web))
+        // A normal install (the app's own public/index.php), a command, or a folder without the built site: nothing changes.
+        ->and(MediaLocation::detect(public_path(), public_path('index.php')))->toBeNull()
+        ->and(MediaLocation::detect(public_path(), null))->toBeNull()
+        ->and(MediaLocation::detect(public_path(), sys_get_temp_dir().'/index.php'))->toBeNull()
+        // index.php that called usePublicPath() wins.
+        ->and(MediaLocation::detect($this->web, public_path('index.php')))->toBe(realpath($this->web));
+});

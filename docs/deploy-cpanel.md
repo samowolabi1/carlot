@@ -52,6 +52,8 @@ your local `.env` before building.
    - **C. Copy into public_html** (if A and B aren't allowed): copy everything *inside* `caryard/public` into
      `public_html`, then copy `caryard/deploy/cpanel/public_html-index.php` over `public_html/index.php`, and add
      `MEDIA_ROOT=/home/myuser/public_html/media` to `.env` so uploaded images land in the web root.
+     (Kept your own edited `index.php`? CarYard notices the folder it runs from and saves photos there anyway, and copies
+     photos saved in `caryard/public/media` across on the first visit.)
    - **D. Last resort:** if the app had to go inside `public_html`, copy `deploy/cpanel/root.htaccess` to
      `public_html/.htaccess`. It sends everything to `public/` and blocks `.env`, `storage` and `vendor`.
 3. Folder permissions: folders **755**, files **644**. `storage`, `bootstrap/cache` and `public/media` must be writable by
