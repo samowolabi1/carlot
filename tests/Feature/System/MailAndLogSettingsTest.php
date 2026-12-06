@@ -20,17 +20,15 @@ beforeEach(function () {
 
 afterEach(fn () => MailSettings::flush());
 
-it('opens the email and error log pages for owners only', function () {
+it('opens the email and error log pages for admins only (roles: AdminTeamTest)', function () {
     $this->actingAs($this->admin)->get('/admin/settings/email')->assertOk()->assertSee('Mail server');
     $this->actingAs($this->admin)->get('/admin/error-log')->assertOk()->assertSee('Latest errors and warnings');
-    $this->actingAs(User::factory()->adminAs(AdminRole::Support)->create())->get('/admin/settings/email')->assertForbidden();
-    $this->actingAs(User::factory()->adminAs(AdminRole::Support)->create())->get('/admin/error-log')->assertForbidden();
     $this->actingAs(User::factory()->create())->get('/admin/settings/email')->assertForbidden();
 });
 
 it('sends email with the mail server entered in /admin, keeping the password encrypted', function () {
-    config(['mail.default' => 'log']);
     MailSettings::flush();
+    config(['mail.default' => 'log']);
 
     $this->actingAs($this->admin);
     Livewire::test(EmailSettings::class)
