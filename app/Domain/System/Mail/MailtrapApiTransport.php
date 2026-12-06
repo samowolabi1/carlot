@@ -8,6 +8,7 @@ use Symfony\Component\Mailer\SentMessage;
 use Symfony\Component\Mailer\Transport\AbstractTransport;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
+use Symfony\Component\Mime\Message;
 use Symfony\Component\Mime\MessageConverter;
 use Throwable;
 
@@ -29,7 +30,11 @@ final class MailtrapApiTransport extends AbstractTransport
             throw new TransportException('No Mailtrap API token: enter it in Settings → Email (or MAILTRAP_API_TOKEN in .env).');
         }
 
-        $email = MessageConverter::toEmail($message->getOriginalMessage());
+        $original = $message->getOriginalMessage();
+        if (! $original instanceof Message) {
+            throw new TransportException('The Mailtrap API can only send complete emails.');
+        }
+        $email = MessageConverter::toEmail($original);
         $envelope = $message->getEnvelope();
 
         try {
