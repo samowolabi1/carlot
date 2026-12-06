@@ -171,6 +171,12 @@ final class ServerHealth
                 $add('Images', 'Car photo files present', $missing === 0 ? self::OK : self::FAIL,
                     $missing === 0 ? '' : "{$missing} of the last {$checked->count()} photos have no file in the image folder. Check the two image checks above; for the demo cars, Load demo data again puts them back.");
             }
+            // End to end, from a web request: load one photo by its link, as a browser would.
+            $sample = VehicleMedia::query()->where('status', MediaStatus::Ready)->whereNotNull('path')->latest('id')->first();
+            if ($sample !== null && ! app()->runningInConsole() && ! app()->runningUnitTests()) {
+                [$status, $detail] = self::fetchPhoto($mediaDisk->url((string) $sample->path), $mediaDisk->exists((string) $sample->path));
+                $add('Images', 'A photo opens in the browser', $status, $detail);
+            }
         } catch (Throwable) {
             // No media table yet (fresh install).
         }
@@ -248,6 +254,38 @@ final class ServerHealth
     }
 
     /** @return array{ok: int, warn: int, fail: int} */
+    /**
+     * Requests one photo the way a browser would. Hosts that block the server calling itself only get a "Check".
+     *
+     * @return array{0: string, 1: string}
+     */
+    private static function fetchPhoto(string $url, bool $fileExists): array
+    {
+        try {
+            $response = Http::timeout(6)->withoutRedirecting()->get($url);
+        } catch (Throwable $e) {
+            return [self::WARN, "Couldn't test {$url} from the server ({$e->getMessage()}). Open it in your browser: it should show a car photo."];
+        }
+
+        $type = strtolower((string) $response->header('Content-Type'));
+        if ($response->successful() && str_starts_with($type, 'image/')) {
+            return [self::OK, $url];
+        }
+        if ($response->successful()) {
+            return [self::FAIL, "{$url} comes back as \"{$type}\", not an image, so browsers won't show it. Ask the host to serve .webp files as image/webp "
+                .'(cPanel → MIME Types: add image/webp with the extension webp).'];
+        }
+
+        return [self::FAIL, match (true) {
+            $response->status() === 404 && $fileExists => "{$url} gives 404 although the file exists: the site serves another folder. Check \"Photos saved where the site serves them\" above, or set MEDIA_ROOT in .env to the media folder inside the site's folder.",
+            $response->status() === 404 => "{$url} gives 404 and the file is missing: load the demo data again (it repairs missing photos).",
+            $response->status() === 403 => "{$url} gives 403 (forbidden): in File Manager set the media folder and its subfolders to 755 and the files to 644.",
+            $response->status() >= 500 => "{$url} gives a server error ({$response->status()}): the .htaccess file in the media folder may use a setting the host doesn't allow. Replace it with one line: Options -Indexes",
+            $response->status() >= 300 && $response->status() < 400 => "{$url} redirects to ".$response->header('Location').': photo links should use the site\'s final address (https, with or without www as in the browser). Set APP_URL to it.',
+            default => "{$url} gives HTTP {$response->status()}.",
+        }];
+    }
+
     public static function summary(): array
     {
         $counts = ['ok' => 0, 'warn' => 0, 'fail' => 0];
